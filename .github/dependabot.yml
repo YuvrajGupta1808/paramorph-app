@@ -1,0 +1,14 @@
+# Synced from paramorph-studio/standards. Do not edit here.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      actions:
+        patterns:
+          - "*"
+    schedule:
+      interval: weekly
+    target-branch: develop

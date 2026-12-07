@@ -1,0 +1,25 @@
+# Synced from paramorph-studio/standards. Do not edit here.
+name: Nightly
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  nightly:
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [develop, main]
+    uses: YuvrajGupta1808/paramorph-studio/.github/workflows/reusable-ci.yml@main
+    with:
+      audit: true
+      dotnet-version: ${{ vars.CI_DOTNET_VERSION }}
+      node-checks: ${{ vars.CI_NODE_CHECKS }}
+      node-version: ${{ vars.CI_NODE_VERSION }}
+      ref: ${{ matrix.branch }}
