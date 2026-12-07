@@ -106,4 +106,5 @@ These rules apply in every Paramorph repo. The full text, with examples, is the 
 11. No secrets, keys or tokens in code, tests, logs or commits. Configuration comes from environment variables.
 12. Use the product vocabulary from the Dev Bible's `naming.md`. Do not name things `Manager`, `Helper`, `Util`, `Data`, `Info` or `Temp`.
 13. Every behaviour change ships with a test, and the test name states the behaviour.
+14. No AI attribution anywhere. Never add an AI tool as author or co-author of a commit, and never add a "generated with" line to a commit, pull request, issue or comment. The work is credited to its human author alone.
 <!-- paramorph-standards:end -->
