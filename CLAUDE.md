@@ -128,6 +128,7 @@ How every Paramorph repo is built. It binds every person and every coding agent.
 - One pull request does one thing and links its issue with `Closes #12`.
 - Work branches are squashed into `develop`. `develop` is merged into `main` with a merge commit once a week.
 - `ci / passed` must be green before any merge.
+- CodeRabbit reviews every pull request against this Bible. It requests changes on blocking findings and approves once they are resolved.
 - No AI attribution anywhere: no AI author or co-author on any commit, and no "generated with" line in a commit, pull request, issue or comment.
 
 ## Planning
