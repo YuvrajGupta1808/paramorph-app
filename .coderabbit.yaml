@@ -1,0 +1,26 @@
+# CodeRabbit review settings, shared by every Paramorph repo.
+# Synced from standards/sync-to-all-repos in paramorph-studio: change it there, never in a repo.
+# Schema: https://coderabbit.ai/integrations/schema.v2.json
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    # CLAUDE.md carries the whole Dev Bible, so reviews follow the same rules as people and agents.
+    filePatterns:
+      - CLAUDE.md
+language: en-US
+reviews:
+  auto_approvals:
+    # Request changes on blocking findings, and approve once they are resolved and the checks pass.
+    enabled: true
+  auto_review:
+    # The default branch, main, is always reviewed; develop gets every work branch.
+    base_branches:
+      - develop
+    drafts: false
+    enabled: true
+  high_level_summary: true
+  path_instructions:
+    - instructions: Check every change against the Dev Bible in CLAUDE.md. Flag functions over 60 lines (90 is the hard limit), nesting deeper than two levels, magic literals, debug code, commented-out code, TODOs without an issue number, unparameterised SQL, secrets, and any AI attribution.
+      path: "**/*"
+  poem: false
+  profile: assertive
