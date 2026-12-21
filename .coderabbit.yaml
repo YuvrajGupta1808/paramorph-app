@@ -1,5 +1,5 @@
 # CodeRabbit review settings, shared by every Paramorph repo.
-# Synced from standards/common in paramorph-studio: change it there, never in a repo.
+# Synced from standards/sync-to-all-repos in paramorph-studio: change it there, never in a repo.
 # Schema: https://coderabbit.ai/integrations/schema.v2.json
 knowledge_base:
   code_guidelines:

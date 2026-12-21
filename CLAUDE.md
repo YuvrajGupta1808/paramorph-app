@@ -93,7 +93,7 @@ Commits: `<emoji> <type>(<scope>): <description>` — ✨ `feat` · 🐛 `fix` �
 
 How every Paramorph repo is built. It binds every person and every coding agent.
 
-- This file lives in `paramorph-studio`, and the sync copies it into every repo's `CLAUDE.md`.
+- This file lives in `paramorph-studio` at `standards/dev-bible.md`, and the sync copies it into every repo's `CLAUDE.md`.
 - Change it through a pull request to `paramorph-studio`, then run the sync in every repo (see the studio README).
 - Load the `technical-writing` skill before writing or editing any document. Each fact lives in one place, and other places link to it.
 
@@ -282,7 +282,7 @@ const leftoverRatio = leftover.volume / original.volume;
 - Regular updates: Dependabot opens updates weekly, the nightly run fails on a high-severity vulnerability, and that failure is fixed the next working day.
 - Logs carry IDs, never tokens, passwords, request bodies, uploaded files or personal data.
 - Workflows pin third-party actions to a full commit SHA, pass untrusted text to `run:` only through environment variables, and never check out a ref taken from a workflow input.
-- Report a vulnerability privately, through `SECURITY.md`. Never in a public issue.
+- Report a vulnerability privately, through `.github/SECURITY.md`. Never in a public issue.
 
 ## Debug code
 
