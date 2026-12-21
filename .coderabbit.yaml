@@ -13,9 +13,9 @@ reviews:
     # Request changes on blocking findings, and approve once they are resolved and the checks pass.
     enabled: true
   auto_review:
-    # The default branch, develop, is always reviewed; main gets the weekly sync and hotfixes.
+    # The default branch, main, is always reviewed; develop gets every work branch.
     base_branches:
-      - main
+      - develop
     drafts: false
     enabled: true
   high_level_summary: true

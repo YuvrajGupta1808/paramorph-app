@@ -123,6 +123,7 @@ How every Paramorph repo is built. It binds every person and every coding agent.
 
 - Branch from `develop` as `chore/`, `docs/`, `feature/`, `fix/`, `refactor/` or `test/`, in lower case with hyphens: `feature/proof-match-score`.
 - A `hotfix/` branch is cut from `main` for an urgent fix to released code, then `main` is merged back into `develop`.
+- `main` is the default branch. It holds released code, the code customers see.
 - Never push to `main` or `develop` directly.
 - The pull request title is a Conventional Commit of at most 100 characters: `feat(proof): show mismatched volume in red`.
 - One pull request does one thing and links its issue with `Closes #12`.
@@ -139,6 +140,7 @@ How every Paramorph repo is built. It binds every person and every coding agent.
 - A plan states the goal, what is out of scope, the approach, the steps, how "done" is checked, and the decisions made on the way.
 - When the approach changes, the plan changes in the same pull request.
 - The last pull request of the feature moves the plan to `.plans/archive/`. An archived plan is never edited.
+- The archive is emptied on `develop` before each weekly merge into `main`, so finished plans never reach `main`. Git history keeps them.
 - Fixes, chores and docs changes need no plan.
 
 ## Development assumptions
