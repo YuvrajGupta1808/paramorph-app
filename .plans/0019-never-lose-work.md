@@ -76,7 +76,7 @@ The browser's own question on leaving the page appears only when a document has 
 
 ### Automatic saving (BASE-4)
 
-Automatic saving never writes to the saved file. It writes a recovery copy to a new `recoveries` table in the existing browser database. `createDBIfNeeded` already adds missing tables.
+Automatic saving never writes to the saved file. It writes a recovery copy to a new `recoveries` table in the existing browser database. `createDBIfNeeded` already adds missing tables. Each opened document gets its own copy id, separate from the document id. A copy left waiting with Later is then never overwritten when its document is opened and edited again.
 
 `AutoSaveService` implements `IService`, is registered in `AppBuilder.getServices()`, and watches each open document:
 
@@ -154,7 +154,7 @@ Each step updates `docs/manual/08-document-files.md`, which today says that file
 7. A restored 10 × 20 × 30 mm box measures 6,000 mm³ and has unsaved changes. The saved file changes only after Save.
 8. A copy that is cut off, has the wrong types or comes from a newer version is refused with a message. It stays stored, and 0 documents are left behind.
 9. The same document in two tabs gives two ids, and saving both keeps both. A running tab's copy is not offered. When two tabs restore one copy, two documents result and no work is lost.
-10. If the saved file changed after the copy was made, the restored document has a new id and the saved file is untouched.
+10. If the saved file changed after the copy was made, the restored document has a new id and the saved file is untouched. Reopening and editing the saved file after choosing Later leaves the waiting copy identical.
 
 A scenario in `packages/parametric/test/scenarios/` repeats the PRD's own test in Chrome: draw a box, wait 20 seconds, kill the page without unload events, open the app again, press Restore and measure 6,000 mm³. The runner gets one new step kind for the kill. CI does not run scenarios, so the pull request for step 4 records the result.
 
