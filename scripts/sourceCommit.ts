@@ -3,6 +3,7 @@
 
 import { execFileSync } from "node:child_process";
 
+const BUILD_INPUT_DIRECTORIES = ["packages", "plugins", "public"];
 const COMMIT_PATTERN = /^[0-9a-f]{40}$/;
 const COMMIT_VARIABLE = "PARAMORPH_SOURCE_COMMIT";
 const GIT_TIMEOUT_MILLISECONDS = 10_000;
@@ -62,6 +63,14 @@ function validateCommit(commit: string): string {
 function readPublishedCommit(runGit: GitRunner, warn: (message: string) => void): string {
     if (runGit(["status", "--porcelain", "--untracked-files=no"]) !== "") {
         warnMissingCommit(warn, "tracked files have uncommitted changes", "Commit and push them first.");
+        return "";
+    }
+    if (runGit(["ls-files", "--others", "--exclude-standard", "--", ...BUILD_INPUT_DIRECTORIES]) !== "") {
+        warnMissingCommit(
+            warn,
+            `${BUILD_INPUT_DIRECTORIES.join(", ")} hold files that are not in git`,
+            "Commit and push them, or delete them.",
+        );
         return "";
     }
     // A commit that was never pushed has no page on GitHub, so its link would be a 404.

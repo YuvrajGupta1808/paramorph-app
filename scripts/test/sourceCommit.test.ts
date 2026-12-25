@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, rs, test } from "@rstest/core";
@@ -13,6 +13,7 @@ const HEAD_COMMIT = "b".repeat(40);
 function createFakeGit(overrides: Record<string, string> = {}): GitRunner {
     const outputs: Record<string, string> = {
         "for-each-ref": `${HEAD_COMMIT} commit refs/remotes/origin/develop`,
+        "ls-files": "",
         "rev-parse": HEAD_COMMIT,
         status: "",
         ...overrides,
@@ -66,15 +67,16 @@ describe("resolveSourceCommit", () => {
 
     test.each([
         ["tracked files changed", { status: " M package.json" }, "Commit and push them first"],
+        ["a build folder holds an untracked file", { "ls-files": "public/new.svg" }, "or delete them"],
         ["the commit is not pushed", { "for-each-ref": "" }, "Push it first"],
-    ])("should warn and return no commit when %s", (_description, overrides, reason) => {
+    ])("should warn and return no commit when %s", (_description, overrides, remedy) => {
         const warn = createWarn();
 
         const commit = resolveSourceCommit({}, createFakeGit(overrides), warn);
 
         expect(commit).toBe("");
         expect(warn).toHaveBeenCalledTimes(1);
-        expect(warn.mock.calls[0][0]).toContain(reason);
+        expect(warn.mock.calls[0][0]).toContain(remedy);
     });
 
     test("should warn and return no commit when git fails", () => {
@@ -96,6 +98,10 @@ describe("resolveSourceCommit in a real repository", () => {
     let runGit: GitRunner;
 
     beforeEach(() => {
+        // Git sets GIT_DIR and others for its hooks, and they would point these commands at the real repository.
+        for (const name of Object.keys(process.env).filter((key) => key.startsWith("GIT_"))) {
+            rs.stubEnv(name, undefined);
+        }
         directory = mkdtempSync(join(tmpdir(), "source-commit-"));
         runGit = createGitRunner(directory);
         writeFileSync(join(directory, TRACKED_FILE), "original");
@@ -109,6 +115,7 @@ describe("resolveSourceCommit in a real repository", () => {
 
     afterEach(() => {
         rmSync(directory, { force: true, recursive: true });
+        rs.unstubAllEnvs();
     });
 
     function publishHead(): string {
@@ -116,7 +123,7 @@ describe("resolveSourceCommit in a real repository", () => {
         return runGit(["rev-parse", "HEAD"]);
     }
 
-    test("should return the commit when a remote branch contains it, ignoring untracked files", () => {
+    test("should return the commit when a remote branch contains it, ignoring untracked files the build does not read", () => {
         const publishedCommit = publishHead();
         writeFileSync(join(directory, "untracked.txt"), "new");
 
@@ -128,6 +135,16 @@ describe("resolveSourceCommit in a real repository", () => {
     test("should return no commit when only a local branch contains it", () => {
         publishHead();
         runGit(["commit", "--quiet", "--no-verify", "--allow-empty", "--message", "second"]);
+
+        const commit = resolveSourceCommit({}, runGit, createWarn());
+
+        expect(commit).toBe("");
+    });
+
+    test("should return no commit when a folder the build reads holds an untracked file", () => {
+        publishHead();
+        mkdirSync(join(directory, "public"));
+        writeFileSync(join(directory, "public", "untracked.txt"), "new");
 
         const commit = resolveSourceCommit({}, runGit, createWarn());
 
