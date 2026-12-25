@@ -234,7 +234,7 @@ The C++ WASM module (`cpp/`) is licensed under LGPL-3.0.
 
 ## Analytics
 
-This app contains no analytics script and sends no usage data to its authors or to Chili3D's.
+The code in this repository contains no analytics script and sends no usage data to Paramorph or to Chili3D's authors. This says nothing about sites that other people run, such as chili3d.com.
 
 ## Disclaimer
 
