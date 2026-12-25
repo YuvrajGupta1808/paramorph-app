@@ -215,11 +215,11 @@ Each Paramorph release adds its own file when it is tagged, and the same README 
 
 ## Decisions
 
-- Waiting for the owner's answer: "any earlier public version" means every released Paramorph version, plus Chili3D 0.7.0, 0.7.1 and 0.8.0. The PRD uses "First public version" for a Paramorph milestone, and none is released yet. The three Chili3D releases are included because the fork inherits their document version `0.7.1`. Shape files made with each, and a 0.8.0 part with history, opened on `develop` with equal volumes.
-- Chili3D 0.6 and older are refused with a message. Their files use another outer structure (`classKey` and `properties`), 0.7.0 already refused them, and Paramorph never wrote one.
+- Settled on 2026-12-25, agreed by the owner: "any earlier public version" means every released Paramorph version, plus Chili3D 0.7.0, 0.7.1 and 0.8.0. Older files are refused with a clear message. The PRD uses "First public version" for a Paramorph milestone, and none is released yet. The three Chili3D releases are included because the fork inherits their document version `0.7.1`. Shape files made with each, and a 0.8.0 part with history, opened on `develop` with equal volumes.
+- Chili3D 0.6 and older are left out because their files use another outer structure (`classKey` and `properties`), 0.7.0 already refused them, and Paramorph never wrote one.
 - The file format keeps its own version number. It changes only when the saved shape changes, so most releases need no upgrade step.
-- Waiting for the owner's answer: "save by itself" writes a separate recovery copy and does not update the saved file. The last deliberate Save stays the version a person can go back to, and "Don't save" can discard for real.
-- Waiting for the owner's answer: closing asks only when something would be lost. Asking about an unchanged file teaches people to dismiss the question.
+- Settled on 2026-12-25 by the lead, not the owner, who may still change it: "save by itself" writes a separate recovery copy and never updates the saved file. This passes the PRD's own test for BASE-4. The last deliberate Save stays the version a person can go back to, and "Don't save" can discard for real.
+- Settled on 2026-12-25, agreed by the owner: closing asks Save, Don't save or Cancel only when something is unsaved. Asking about an unchanged file teaches people to dismiss the question.
 - Save To File does not count as saved, because the app cannot see whether the download was kept.
 - 15 seconds leaves room for one failed write within the minute.
 - Undo now reverts one trim cut at a time. The alternative, copying during an open transaction, could store a half-made step.
