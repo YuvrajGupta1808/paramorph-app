@@ -1,6 +1,8 @@
 services:
   chili3d:
     build:
+      args:
+        PARAMORPH_SOURCE_COMMIT: ${PARAMORPH_SOURCE_COMMIT:-}
       dockerfile: Dockerfile
     restart: unless-stopped
     ports:

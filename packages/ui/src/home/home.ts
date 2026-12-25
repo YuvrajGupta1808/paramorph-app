@@ -13,6 +13,7 @@ import {
     type RecentDocumentDTO,
 } from "@chili3d/core";
 import { a, button, collection, div, img, label, span, svg } from "@chili3d/element";
+import { buildSourceCodeUrl } from "../sourceCodeUrl";
 import style from "./home.module.css";
 import { LanguageSelector } from "./languageSelector";
 import { Navigation3DSelector } from "./navigation3DSelector";
@@ -196,7 +197,7 @@ export class Home extends HTMLElement {
             a(
                 {
                     className: style.socialItem,
-                    href: "https://github.com/xiangechen/chili3d",
+                    href: buildSourceCodeUrl(__SOURCE_COMMIT__),
                     target: "_blank",
                     rel: "noopener noreferrer",
                 },

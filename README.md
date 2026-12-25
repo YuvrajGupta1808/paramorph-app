@@ -163,6 +163,14 @@ Build the application:
 npm run build
 ```
 
+The GitHub links in the app open the exact commit the build was made from, so users can get the source the AGPL-3.0 entitles them to. The build picks the commit in this order:
+
+1. `PARAMORPH_SOURCE_COMMIT`, when set to a full commit SHA. Any other value stops the build.
+2. The checked-out commit, when no tracked file has uncommitted changes and a remote branch contains it.
+3. No commit. The links open the repository page, and the build prints a warning.
+
+Set `PARAMORPH_SOURCE_COMMIT` when publishing a build made without git, such as a Docker image, or from a checkout with no remote branches, such as a tag-only checkout in CI.
+
 ### WASM Build (Optional)
 
 The prebuilt WASM module is included in the repository. If you want to build it from source:
@@ -194,7 +202,8 @@ npm run format           # Biome + clang-format across all files
 You can also deploy with Docker:
 
 ```bash
-docker compose up -d   # Builds and serves the app at http://localhost:8080
+# Builds and serves the app at http://localhost:8080
+PARAMORPH_SOURCE_COMMIT=$(git rev-parse HEAD) docker compose up -d
 ```
 
 ## Code Style
@@ -232,9 +241,9 @@ Full license details: [LICENSE](LICENSE)
 
 The C++ WASM module (`cpp/`) is licensed under LGPL-3.0.
 
-## Analytics Notice
+## Analytics
 
-Chili3D uses [Microsoft Clarity](https://clarity.microsoft.com) for growth analytics. To disable data collection, remove the Clarity script from `public/index.html`.
+This app contains no analytics script and sends no usage data to its authors or to Chili3D's.
 
 ## Disclaimer
 
