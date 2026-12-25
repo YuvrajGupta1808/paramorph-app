@@ -241,9 +241,9 @@ Full license details: [LICENSE](LICENSE)
 
 The C++ WASM module (`cpp/`) is licensed under LGPL-3.0.
 
-## Analytics
+## Analytics Notice
 
-This app contains no analytics script and sends no usage data to its authors or to Chili3D's.
+Chili3D uses [Microsoft Clarity](https://clarity.microsoft.com) for growth analytics. To disable data collection, remove the Clarity script from `public/index.html`.
 
 ## Disclaimer
 
