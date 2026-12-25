@@ -1,8 +1,11 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { describe, expect, rs, test } from "@rstest/core";
-import { type GitRunner, resolveSourceCommit } from "../sourceCommit";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, rs, test } from "@rstest/core";
+import { createGitRunner, type GitRunner, resolveSourceCommit } from "../sourceCommit";
 
 const CONFIGURED_COMMIT = "a".repeat(40);
 const HEAD_COMMIT = "b".repeat(40);
@@ -39,8 +42,17 @@ describe("resolveSourceCommit", () => {
         expect(commit).toBe(CONFIGURED_COMMIT);
     });
 
+    test("should use git when the configured commit is empty, as in a Docker build that sets none", () => {
+        const environment = { PARAMORPH_SOURCE_COMMIT: "" };
+
+        const commit = resolveSourceCommit(environment, createFakeGit(), createWarn());
+
+        expect(commit).toBe(HEAD_COMMIT);
+    });
+
     test.each([
         ["a branch name", "main"],
+        ["in upper case", "A".repeat(40)],
         ["one character short", "a".repeat(39)],
         ["one character long", "a".repeat(41)],
         ["a path", `../${CONFIGURED_COMMIT}`],
@@ -53,8 +65,8 @@ describe("resolveSourceCommit", () => {
     });
 
     test.each([
-        ["tracked files changed", { status: " M package.json" }, "uncommitted changes"],
-        ["the commit is not pushed", { "for-each-ref": "" }, "no remote branch"],
+        ["tracked files changed", { status: " M package.json" }, "Commit and push them first"],
+        ["the commit is not pushed", { "for-each-ref": "" }, "Push it first"],
     ])("should warn and return no commit when %s", (_description, overrides, reason) => {
         const warn = createWarn();
 
@@ -75,5 +87,59 @@ describe("resolveSourceCommit", () => {
 
         expect(commit).toBe("");
         expect(warn.mock.calls[0][0]).toContain("not a git repository");
+    });
+});
+
+describe("resolveSourceCommit in a real repository", () => {
+    const TRACKED_FILE = "tracked.txt";
+    let directory: string;
+    let runGit: GitRunner;
+
+    beforeEach(() => {
+        directory = mkdtempSync(join(tmpdir(), "source-commit-"));
+        runGit = createGitRunner(directory);
+        writeFileSync(join(directory, TRACKED_FILE), "original");
+        runGit(["init", "--quiet"]);
+        runGit(["config", "user.name", "Ada"]);
+        runGit(["config", "user.email", "ada@example.invalid"]);
+        runGit(["config", "commit.gpgsign", "false"]);
+        runGit(["add", TRACKED_FILE]);
+        runGit(["commit", "--quiet", "--no-verify", "--message", "first"]);
+    });
+
+    afterEach(() => {
+        rmSync(directory, { force: true, recursive: true });
+    });
+
+    function publishHead(): string {
+        runGit(["update-ref", "refs/remotes/origin/develop", "HEAD"]);
+        return runGit(["rev-parse", "HEAD"]);
+    }
+
+    test("should return the commit when a remote branch contains it, ignoring untracked files", () => {
+        const publishedCommit = publishHead();
+        writeFileSync(join(directory, "untracked.txt"), "new");
+
+        const commit = resolveSourceCommit({}, runGit, createWarn());
+
+        expect(commit).toBe(publishedCommit);
+    });
+
+    test("should return no commit when only a local branch contains it", () => {
+        publishHead();
+        runGit(["commit", "--quiet", "--no-verify", "--allow-empty", "--message", "second"]);
+
+        const commit = resolveSourceCommit({}, runGit, createWarn());
+
+        expect(commit).toBe("");
+    });
+
+    test("should return no commit when a tracked file changed", () => {
+        publishHead();
+        writeFileSync(join(directory, TRACKED_FILE), "changed");
+
+        const commit = resolveSourceCommit({}, runGit, createWarn());
+
+        expect(commit).toBe("");
     });
 });

@@ -11,7 +11,7 @@ describe("Home", () => {
         const emptyVideos = { cases: { items: [] }, recent: { items: [] } };
         rs.stubGlobal(
             "fetch",
-            rs.fn(async () => new Response(JSON.stringify(emptyVideos))),
+            rs.fn(async (_url: string) => new Response(JSON.stringify(emptyVideos))),
         );
     });
 

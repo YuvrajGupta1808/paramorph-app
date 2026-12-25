@@ -165,7 +165,7 @@ npm run build
 
 The GitHub links in the app open the exact commit the build was made from, so users can get the source the AGPL-3.0 entitles them to. The build picks the commit in this order:
 
-1. `PARAMORPH_SOURCE_COMMIT`, when set to a full commit SHA. Any other value stops the build.
+1. `PARAMORPH_SOURCE_COMMIT`, when set to a full commit SHA in lower case. Any other value stops the build, except an empty one, which counts as unset.
 2. The checked-out commit, when no tracked file has uncommitted changes and a remote branch contains it.
 3. No commit. The links open the repository page, and the build prints a warning.
 
@@ -199,7 +199,7 @@ npm run format           # Biome + clang-format across all files
 
 ### Docker
 
-You can also deploy with Docker:
+You can also deploy with Docker. Commit and push your changes first: the image is built from your working files, and nothing checks that they match the commit you pass in.
 
 ```bash
 # Builds and serves the app at http://localhost:8080

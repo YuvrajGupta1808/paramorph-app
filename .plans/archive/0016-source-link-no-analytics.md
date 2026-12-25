@@ -38,4 +38,5 @@ The app sends no usage data to Chili3D's authors, and its GitHub links open the 
 
 - A build with uncommitted changes, or from a commit no remote branch contains, links to the repository page and prints a warning. An exact link would show different source or a missing page.
 - `PARAMORPH_SOURCE_COMMIT` overrides git, for builds made without a repository. A malformed value stops the build, because a wrong source link is worse than a failed build.
+- The removal of Clarity and the source link ship in one pull request, as the owner asked.
 - The variable is optional, so existing builds keep working without an edit.
