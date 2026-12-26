@@ -1,6 +1,6 @@
-# <Feature name>
+# Name of the plan
 
-- Issue: #12, or none
+- Issue: #NUMBER, or none
 - Status: Active
 - Started: YYYY-MM-DD
 
