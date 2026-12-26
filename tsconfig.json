@@ -17,6 +17,6 @@
         "plugins": [{ "name": "typescript-plugin-css-modules" }],
         "types": ["@rstest/core/globals"]
     },
-    "include": ["packages", "plugins/*/src"],
+    "include": ["packages", "plugins/*/src", "scripts"],
     "exclude": ["packages/chili-wasm/lib"]
 }

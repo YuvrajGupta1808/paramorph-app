@@ -38,3 +38,5 @@ declare namespace jest {
 declare var __APP_VERSION__: string;
 declare var __DOCUMENT_VERSION__: string;
 declare var __IS_PRODUCTION__: boolean;
+/** Full SHA of the published commit this build was made from, or an empty string when there is none. */
+declare var __SOURCE_COMMIT__: string;

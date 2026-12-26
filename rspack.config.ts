@@ -3,9 +3,11 @@ import { defineConfig } from "@rspack/cli";
 import rspack from "@rspack/core";
 import { TsCheckerRspackPlugin } from "ts-checker-rspack-plugin";
 import packages from "./package.json" with { type: "json" };
+import { createGitRunner, resolveSourceCommit } from "./scripts/sourceCommit.ts";
 
 const isProduction = process.env.NODE_ENV === "production";
 const configDir = import.meta.dirname;
+const sourceCommit = resolveSourceCommit(process.env, createGitRunner(configDir), console.warn);
 const developmentServiceWorker = `
 self.addEventListener("install", (event) => event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate", (event) => {
@@ -108,6 +110,7 @@ export default defineConfig({
             __APP_VERSION__: JSON.stringify(packages.version),
             __DOCUMENT_VERSION__: JSON.stringify(packages.documentVersion),
             __IS_PRODUCTION__: JSON.stringify(process.env.NODE_ENV === "production"),
+            __SOURCE_COMMIT__: JSON.stringify(sourceCommit),
         }),
         new rspack.HtmlRspackPlugin({
             template: resolve(configDir, "public/index.html"),

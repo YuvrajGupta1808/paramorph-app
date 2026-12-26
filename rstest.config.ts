@@ -25,6 +25,8 @@ export default defineConfig({
                     __APP_VERSION__: JSON.stringify(packages.version),
                     __DOCUMENT_VERSION__: JSON.stringify(packages.documentVersion),
                     __IS_PRODUCTION__: JSON.stringify(process.env.NODE_ENV === "production"),
+                    // A fixed value keeps the link tests independent of the checkout they run in.
+                    __SOURCE_COMMIT__: JSON.stringify("0123456789abcdef0123456789abcdef01234567"),
                 }),
             ],
         },

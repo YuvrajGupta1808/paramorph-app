@@ -155,10 +155,12 @@ describe("RibbonUI", () => {
         expect(appName.textContent).toContain("Chili3D - v");
     });
 
-    test("should render github link", () => {
+    test("should link to the source of the commit the app was built from", () => {
         const { ui } = createRibbonUI();
         const link = mustQuery(ui, "a");
-        expect(link.getAttribute("href")).toBe("https://github.com/xiangechen/chili3d");
+        expect(link.getAttribute("href")).toBe(
+            `https://github.com/YuvrajGupta1808/paramorph-app/tree/${__SOURCE_COMMIT__}`,
+        );
     });
 
     test("should render ribbon groups for each tab", () => {
