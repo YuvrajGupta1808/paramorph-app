@@ -39,17 +39,13 @@ function exposeTestSurface(): void {
 async function handleApplicaionBuilt(app: IApplication) {
     document.body.removeChild(loading);
 
-    const { plugins, fileUrl } = parseStartupParams(window.location.search);
-    // A `?url=`/`?plugin=` load is async work like a command's, so it is marked BEFORE the
+    const { fileUrl } = parseStartupParams(window.location.search);
+    // A `?url=` load is async work like a command's, so it is marked BEFORE the
     // test surface appears: a scripted run that starts on such a page would otherwise ask
     // a page whose document is still loading and be told it had settled.
     const released = pendingWork.begin();
     try {
         exposeTestSurface();
-        for (const plugin of plugins) {
-            Logger.info(`loading plugin from: ${plugin}`);
-            await app.pluginManager.loadFromUrl(plugin);
-        }
         if (fileUrl) {
             Logger.info(`loading file from: ${fileUrl}`);
             await app.loadFileFromUrl(fileUrl);

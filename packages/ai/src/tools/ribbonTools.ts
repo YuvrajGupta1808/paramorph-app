@@ -129,8 +129,8 @@ function summarizeTab(tab: RibbonTab, active: RibbonTab | undefined, hotkeys: Ma
 
 /**
  * The ribbon as it is in this session: the tabs, groups and buttons the user is looking at,
- * with the active profile's hotkeys and the labels in the user's language. Registered plugins
- * and any build-specific ribbon are included, because this reads the live UI rather than the
+ * with the active profile's hotkeys and the labels in the user's language. Any
+ * build-specific ribbon is included, because this reads the live UI rather than the
  * static profiles the guide is generated from.
  */
 async function readRibbon(): Promise<string> {
@@ -161,7 +161,7 @@ export function buildRibbonTools(): Tool[] {
         {
             name: "get_ribbon",
             description:
-                "Read the ribbon as it is right now: every tab, group and button the user can click (plugin contributions included), each with its label in the user's language, the command id behind it, and the hotkey of the active navigation profile. Also reports the pan/rotate mouse buttons of that profile, and the registered commands that have no ribbon button at all. Use it to answer where a command is before telling the user where to click.",
+                "Read the ribbon as it is right now: every tab, group and button the user can click, each with its label in the user's language, the command id behind it, and the hotkey of the active navigation profile. Also reports the pan/rotate mouse buttons of that profile, and the registered commands that have no ribbon button at all. Use it to answer where a command is before telling the user where to click.",
             parameters: { type: "object", properties: {} },
             handler: readRibbon,
         },

@@ -3,7 +3,7 @@
 
 import { execFileSync } from "node:child_process";
 
-const BUILD_INPUT_DIRECTORIES = ["packages", "plugins", "public"];
+const BUILD_INPUT_DIRECTORIES = ["packages", "public"];
 const COMMIT_PATTERN = /^[0-9a-f]{40}$/;
 const COMMIT_VARIABLE = "PARAMORPH_SOURCE_COMMIT";
 const GIT_TIMEOUT_MILLISECONDS = 10_000;

@@ -675,7 +675,7 @@ export class ArrayCommand extends MultistepCommand {
                     if (matrix.equals(Matrix4.identity())) return;
                 }
 
-                // `cloneForCopyNode` also serves plain-object doubles and plugins.
+                // `cloneForCopyNode` also serves plain-object doubles.
                 nodes.push(cloneForCopyNode(model, matrix));
             });
         }

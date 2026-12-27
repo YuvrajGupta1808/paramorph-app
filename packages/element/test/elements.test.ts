@@ -175,12 +175,6 @@ describe("createIcon", () => {
         expect((el as HTMLImageElement).src).toBe("https://example.com/icon.png");
     });
 
-    test("should throw for path type", () => {
-        expect(() => createIcon({ type: "path", value: "/icons/test.svg" })).toThrow(
-            "Plugin icon is not supported",
-        );
-    });
-
     test("should return default icon for unknown type", () => {
         const el = createIcon({ type: "unknown", value: "data" } as any);
         expect(el.tagName).toBe("svg");

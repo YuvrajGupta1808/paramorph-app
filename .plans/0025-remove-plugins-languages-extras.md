@@ -127,7 +127,7 @@ Two plans on unmerged branches build on what goes: `0018-change-preview.md` adds
 
 ## Steps
 
-- [ ] Remove plugins and both editors: `refactor/remove-plugins`
+- [x] Remove plugins and both editors: `refactor/remove-plugins`
 - [ ] Remove Chinese, Russian and Portuguese: `refactor/remove-extra-languages`
 - [ ] Change the product requirements: `docs/remove-unused-app-features` in `paramorph-studio`
 - [ ] Remove Chili3D's extras, and move this plan to the archive: `refactor/remove-chili3d-extras`

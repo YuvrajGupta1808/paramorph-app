@@ -67,7 +67,7 @@ const INTRO = `Chili3D app guide — how to operate the application itself.
 
 Use this document to TEACH. The user is sitting in front of the app and can click along, so answer with the actual path: the tab, the group, the button, the hotkey, the click sequence. Every command named below carries the label the user's own language gives it and the hotkey their navigation profile binds — so name the button in their language, and lean on the tab, the group and the hotkey to disambiguate, since those are language-independent.
 
-This manual covers what commands DO and how the app behaves. It deliberately says nothing about where a button sits: that is the live ribbon, and get_ribbon reads it — the tabs, groups and buttons of this very session, plugins included, in the user's language, plus the commands that have no ribbon button at all (a dialog, the model tree, or hotkey only). Call it before telling anyone where to click, and believe it over this manual if the two ever disagree.
+This manual covers what commands DO and how the app behaves. It deliberately says nothing about where a button sits: that is the live ribbon, and get_ribbon reads it — the tabs, groups and buttons of this very session, in the user's language, plus the commands that have no ribbon button at all (a dialog, the model tree, or hotkey only). Call it before telling anyone where to click, and believe it over this manual if the two ever disagree.
 
 Layout of the window: title bar on top (Home button, quick commands, ribbon tab headers), the ribbon below it, the viewport in the middle, the model tree and the property panel on the sides of the viewport, and a status bar at the bottom. The status bar is where a running command says what it wants next ("select models", "pick a face") — during a multi-step command, that line, not trial and error, is how the user knows what to click.`;
 
@@ -139,7 +139,7 @@ The workflow to teach:
 - {doc.saveToFile} downloads the document as a .cd file, which {doc.open} reads back.
 - There is NO autosave — nothing is stored until the user saves. Closing with a document open asks for confirmation first.
 - Import: .step, .stp, .iges, .igs, .brep, .stl. Export: .step, .iges, .brep, .stl, .stl binary, .ply, .ply binary, .obj — the export dialog chooses the format and can pack several objects into a .zip.
-- Dropping files onto the window: a .cd opens, plugin files load, anything else is imported.`,
+- Dropping files onto the window: a .cd opens, anything else is imported.`,
 
     `## Settings, units and the AI assistant
 - The only settings screen is the start screen (Home button in the title bar): Language, Theme (system by default) and 3D Navigation. They persist in the browser.
@@ -150,8 +150,8 @@ The workflow to teach:
 
 /**
  * The manual the assistant reads: the built-in text unless someone replaced it, followed by
- * every section modules and plugins registered (see AppGuideStore). Assembled on demand, not
- * when the skill is constructed — registration happens as plugins load, and a contributed
+ * every section modules registered (see AppGuideStore). Assembled on demand, not when the skill
+ * is constructed, because a module may register after that, and a contributed
  * section may use the same `{command.key}` references the built-in text uses.
  */
 function buildAppGuideDoc(): string {

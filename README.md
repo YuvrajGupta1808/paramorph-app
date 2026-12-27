@@ -82,7 +82,6 @@ The commercial **Chili3D Pro** edition extends this into a full direct-editing s
 - **Measurement**: measure lengths and angles, and total up length, area and volume across a selection
 - **Documents**: create, open and save documents with a full transaction-based undo/redo stack; import and export STEP, IGES, BREP and STL
 - **Interface**: Office-style contextual ribbon, hierarchical assembly tree, dynamic workplanes, turntable/trackball camera with position recall, and a command panel docked in the viewport
-- **Plugins**: load plugins at runtime with `?plugin=<url>`; the `plugins/` directory has a macro editor and a Rete.js visual-programming editor
 - **Localization**: built-in i18n for English, Chinese (zh-cn) and Portuguese (Brazil); further locales welcome
 
 ## Architecture
@@ -101,7 +100,7 @@ web ──> builder ──> app ──> core + wasm
 element ──> core
 ```
 
-- **`core`** — Abstract interfaces (`IShape`, `IShapeFactory`), math (`XYZ`, `Matrix4`, `Plane`), document model, reactive data (`Observable`, `Binding`, `PubSub`), `Result<T,E>`, transactions/undo/redo, commands, serialization, plugin system, service container, UI abstractions
+- **`core`** — Abstract interfaces (`IShape`, `IShapeFactory`), math (`XYZ`, `Matrix4`, `Plane`), document model, reactive data (`Observable`, `Binding`, `PubSub`), `Result<T,E>`, transactions/undo/redo, commands, serialization, service container, UI abstractions
 - **`element`** — Custom reactive DOM elements (radio groups, expanders, data converters)
 - **`wasm`** — Concrete `ShapeFactory` calling into OCCT via Emscripten bindings
 - **`parametric`** — Feature-list bodies and the 2D sketch module: ordered feature data + handlers replayed on rebuild, the garlic constraint solver wrapper, tracked sub-shape references (`EdgeRef`, `ProfileRef`, vertex refs), body timelines, reselect sessions and the parametric command set
@@ -166,7 +165,7 @@ npm run build
 The GitHub links in the app open the exact commit the build was made from, so users can get the source the AGPL-3.0 entitles them to. The build picks the commit in this order:
 
 1. `PARAMORPH_SOURCE_COMMIT`, when set to a full commit SHA in lower case. Any other value stops the build, except an empty one, which counts as unset.
-2. The checked-out commit, when a remote branch contains it, no tracked file has uncommitted changes, and `packages`, `plugins` and `public` hold no files missing from git.
+2. The checked-out commit, when a remote branch contains it, no tracked file has uncommitted changes, and `packages` and `public` hold no files missing from git.
 3. No commit. The links open the repository page, and the build prints a warning.
 
 Set `PARAMORPH_SOURCE_COMMIT` when publishing a build made without git, such as a Docker image, or from a checkout with no remote branches, such as a tag-only checkout in CI.

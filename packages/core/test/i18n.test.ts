@@ -198,41 +198,6 @@ describe("I18n", () => {
             document.body.removeChild(element2);
         });
     });
-
-    describe("combineTranslation", () => {
-        test("should merge translations into existing language", () => {
-            I18n.addLanguage(mockLocaleEn);
-            I18n.addLanguage(mockLocaleZh);
-            I18n.changeLanguage("en");
-            I18n.combineTranslation("en", { "common.new": "New" } as any);
-            expect(I18n.translate("common.new" as I18nKeys)).toBe("New");
-        });
-    });
-
-    describe("removeTranslation", () => {
-        test("should remove specified translation keys", () => {
-            I18n.addLanguage(mockLocaleEn);
-            I18n.addLanguage(mockLocaleZh);
-            I18n.changeLanguage("en");
-            I18n.removeTranslation("en", { "common.cancel": "" });
-            expect(I18n.translate("common.cancel" as I18nKeys)).toBe("common.cancel");
-        });
-
-        test("should not affect other keys when removing", () => {
-            I18n.addLanguage(mockLocaleEn);
-            I18n.addLanguage(mockLocaleZh);
-            I18n.changeLanguage("en");
-            I18n.removeTranslation("en", { "common.cancel": "" });
-            expect(I18n.translate("common.confirm" as I18nKeys)).toBe("Confirm");
-        });
-
-        test("should do nothing if language does not exist", () => {
-            const languages1 = I18n.getLanguages();
-            I18n.removeTranslation("non-existent", { "common.cancel": "" });
-            const languages2 = I18n.getLanguages();
-            expect(languages1.length).toBe(languages2.length);
-        });
-    });
 });
 
 describe("Localize", () => {

@@ -145,8 +145,8 @@ export abstract class TransformedCommand extends MultistepCommand {
 
         const apply = (node as { applyTransform?: (matrix: Matrix4) => boolean }).applyTransform;
         if (apply !== undefined) {
-            // Only an explicit refusal counts (same rule as the AI tool): a JS plugin's
-            // hook that returns nothing still accepted the move.
+            // Only an explicit refusal counts (same rule as the AI tool): a hook
+            // that returns nothing still accepted the move.
             if (apply.call(node, transform) === false) {
                 PubSub.default.pub("showToast", "toast.node.transformRefused");
             }

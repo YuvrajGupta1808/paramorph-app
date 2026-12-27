@@ -109,15 +109,6 @@ describe("Application", () => {
             expect(app.services).toEqual([]);
         });
 
-        test("should create PluginManager in constructor", () => {
-            expect(sharedApp.pluginManager).toBeDefined();
-            // plugins/manifests/shouldRevokes are implementation details, access via unknown
-            const pm = sharedApp.pluginManager as unknown as Record<string, unknown>;
-            expect(pm["plugins"]).toBeInstanceOf(Map);
-            expect(pm["manifests"]).toBeInstanceOf(Map);
-            expect(pm["shouldRevokes"]).toBeInstanceOf(Map);
-        });
-
         test("should initialize views as empty ObservableCollection", () => {
             // views might have been populated by prior tests
             sharedApp.views.clear();
@@ -428,7 +419,6 @@ describe("Application", () => {
             expect(result.opens).toHaveLength(1);
             expect(result.opens[0]).toBe(cdFile);
             expect(result.imports).toHaveLength(0);
-            expect(result.plugins).toHaveLength(0);
         });
 
         test("should be case-insensitive for .cd extension", () => {
@@ -436,18 +426,10 @@ describe("Application", () => {
             expect(result.opens).toHaveLength(1);
         });
 
-        test("should group .chiliplugin files as plugins", () => {
+        test("should group a .chiliplugin file as an import, like any unsupported file", () => {
             const pluginFile = new File([""], "my.plugin.chiliplugin");
             const result = callGroupFiles([pluginFile]);
-            expect(result.plugins).toHaveLength(1);
-            expect(result.plugins[0]).toBe(pluginFile);
-            expect(result.opens).toHaveLength(0);
-            expect(result.imports).toHaveLength(0);
-        });
-
-        test("should be case-insensitive for .chiliplugin extension", () => {
-            const result = callGroupFiles([new File([""], "my.CHILIPLUGIN")]);
-            expect(result.plugins).toHaveLength(1);
+            expect(result).toEqual({ imports: [pluginFile], opens: [] });
         });
 
         test("should group other files as imports", () => {
@@ -456,27 +438,23 @@ describe("Application", () => {
             expect(result.imports).toHaveLength(1);
             expect(result.imports[0]).toBe(stepFile);
             expect(result.opens).toHaveLength(0);
-            expect(result.plugins).toHaveLength(0);
         });
 
         test("should handle mixed file types", () => {
             const files = [
                 new File([""], "a.cd"),
-                new File([""], "b.chiliplugin"),
                 new File([""], "c.step"),
                 new File([""], "d.iges"),
                 new File([""], "e.CD"),
             ];
             const result = callGroupFiles(files);
             expect(result.opens).toHaveLength(2);
-            expect(result.plugins).toHaveLength(1);
             expect(result.imports).toHaveLength(2);
         });
 
         test("should return empty arrays for empty file list", () => {
             const result = callGroupFiles([]);
             expect(result.opens).toHaveLength(0);
-            expect(result.plugins).toHaveLength(0);
             expect(result.imports).toHaveLength(0);
         });
     });

@@ -176,14 +176,6 @@ export class Config extends Observable {
         this.setProperty("themeMode", value, () => this.applyTheme(value));
     }
 
-    @serialize()
-    get trustedDomains() {
-        return this.getPrivateValue("trustedDomains", []);
-    }
-    set trustedDomains(value: string[]) {
-        this.setProperty("trustedDomains", value);
-    }
-
     #storageKey: string = "config";
     get storageKey() {
         return this.#storageKey;

@@ -35,16 +35,6 @@ export class AppBuilder {
     constructor() {
         this.initI18n();
         this.initConfig();
-        this.ensureAPI();
-    }
-
-    protected ensureAPI() {
-        this._inits.push(async () => {
-            Logger.info("initializing api");
-
-            (globalThis as any).Chili3dCore = await import("@chili3d/core");
-            (globalThis as any).Chili3dElement = await import("@chili3d/element");
-        });
     }
 
     protected initConfig() {
@@ -135,7 +125,6 @@ export class AppBuilder {
 
         const app = this.createApp();
         await this._window?.init(app);
-        await this.loadDefaultPlugins(app);
         await this.connectBridge();
 
         Logger.info("Application build completed");
@@ -158,30 +147,6 @@ export class AppBuilder {
             return;
         }
         connectBridge(port);
-    }
-
-    protected async loadDefaultPlugins(app: IApplication) {
-        const urlObj = new URL(window.location.href);
-        const pathParts = urlObj.pathname
-            .split("/")
-            .map((x) => x.trim())
-            .filter((x) => x.length > 0);
-        if (pathParts.at(-1)?.endsWith(".html")) pathParts.pop();
-        urlObj.pathname = `${pathParts.join("/")}/`;
-        const folderUrl = `${urlObj.href}plugins/`;
-        try {
-            const response = await fetch(`${folderUrl}plugins.json`);
-            if (!response.ok) {
-                return;
-            }
-            const config = await response.json();
-            const plugins = config.plugins as string[];
-            for (const plugin of plugins ?? []) {
-                await app.pluginManager.loadFromUrl(folderUrl + plugin);
-            }
-        } catch {
-            Logger.warn(`Failed to load plugins from folder: ${folderUrl}`);
-        }
     }
 
     createApp() {

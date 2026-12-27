@@ -18,6 +18,10 @@ describe("appGuide manual", () => {
         expect(unresolved).toEqual([]);
     });
 
+    test("names no plugins, because the app loads none", () => {
+        expect(appGuide.content).not.toMatch(/plugin/i);
+    });
+
     test("leaves braces alone when they are not command references", () => {
         expect(resolveCommandRefs("compare {a.b} with {0} and {}")).toBe("compare {a.b} with {0} and {}");
     });

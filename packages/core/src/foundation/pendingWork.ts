@@ -7,8 +7,8 @@
  * the case that hurts — shorter, and then the next step acts on a half-finished rebuild
  * and the failure looks like a bug in the feature being tested.
  *
- * What counts is ASYNC work: a command that returns a promise, an open or a save, a
- * plugin load. A synchronous rebuild or paint has already finished by the time its caller
+ * What counts is ASYNC work: a command that returns a promise, an open or a
+ * save. A synchronous rebuild or paint has already finished by the time its caller
  * returns, so it is not in here — which is why {@link quietFrames} exists beside it: the
  * pair is "nothing is pending, and the last thing that ran has had a chance to land".
  */

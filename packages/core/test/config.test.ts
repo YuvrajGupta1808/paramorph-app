@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { ObjectSnapTypes } from "../src";
+import { ObjectSnapTypes, ObjectStorage } from "../src";
 import {
     Config,
     DefaultDarkDrivenColor,
@@ -206,6 +206,20 @@ describe("Config", () => {
     });
 
     describe("readFromStorage", () => {
+        test("should drop a saved setting that no longer exists and keep the others", () => {
+            const saved = { navigation3D: "Blender", trustedDomains: ["cdn.example.invalid"] };
+            ObjectStorage.default.setValue("testRemovedSetting", saved);
+
+            Config.instance.init("testRemovedSetting");
+            Config.instance.saveToStorage();
+
+            const stored = ObjectStorage.default.value<Record<string, unknown>>("testRemovedSetting");
+            expect(Config.instance.navigation3D).toBe("Blender");
+            expect(stored).not.toHaveProperty("trustedDomains");
+            Config.instance.navigation3D = "Chili3d";
+            Config.instance.init("config");
+        });
+
         test("should call setPrivateValue for each property", () => {
             Config.instance.init("testRead");
             const testData = {

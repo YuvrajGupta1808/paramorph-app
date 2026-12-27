@@ -112,25 +112,25 @@ describe("skillTool", () => {
         expect(guide).not.toContain("shape.findSubShapes");
     });
 
-    test("appends the sections modules and plugins registered to the app manual", async () => {
+    test("appends the sections modules registered to the app manual", async () => {
         const tool = buildSkillTool();
         try {
-            AppGuideStore.registerSection({ name: "demo-plugin", content: "Press the Demo button." });
+            AppGuideStore.registerSection({ name: "demo-module", content: "Press the Demo button." });
 
             const guide = (await tool.handler({ name: "app-guide" })) as string;
 
-            expect(guide).toContain("## demo-plugin\nPress the Demo button.");
+            expect(guide).toContain("## demo-module\nPress the Demo button.");
             // The built-in manual is still there ahead of the contribution.
             expect(guide).toContain("## Sketching");
         } finally {
-            AppGuideStore.unregisterSection("demo-plugin");
+            AppGuideStore.unregisterSection("demo-module");
         }
     });
 
     test("drops a contributed section once it is unregistered", async () => {
         const tool = buildSkillTool();
-        AppGuideStore.registerSection({ name: "demo-plugin", content: "Press the Demo button." });
-        AppGuideStore.unregisterSection("demo-plugin");
+        AppGuideStore.registerSection({ name: "demo-module", content: "Press the Demo button." });
+        AppGuideStore.unregisterSection("demo-module");
 
         const guide = (await tool.handler({ name: "app-guide" })) as string;
 
@@ -141,16 +141,16 @@ describe("skillTool", () => {
         const tool = buildSkillTool();
         try {
             AppGuideStore.setBase("A trimmed manual for this deployment.");
-            AppGuideStore.registerSection({ name: "demo-plugin", content: "Press the Demo button." });
+            AppGuideStore.registerSection({ name: "demo-module", content: "Press the Demo button." });
 
             const guide = (await tool.handler({ name: "app-guide" })) as string;
 
             expect(guide).toBe(
-                "A trimmed manual for this deployment.\n\n## demo-plugin\nPress the Demo button.",
+                "A trimmed manual for this deployment.\n\n## demo-module\nPress the Demo button.",
             );
         } finally {
             AppGuideStore.clearBase();
-            AppGuideStore.unregisterSection("demo-plugin");
+            AppGuideStore.unregisterSection("demo-module");
         }
     });
 

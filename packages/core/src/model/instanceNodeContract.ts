@@ -53,7 +53,7 @@ export function retargetInstanceSources(document: IDocument, oldId: string, newI
     for (const node of document.modelManager.findNodesDeep(
         (candidate): candidate is Annotation => candidate instanceof Annotation,
     )) {
-        // Structural guard: test doubles and plugins may ignore the predicate.
+        // Structural guard: test doubles may ignore the predicate.
         if (typeof node.remapAssociationNodes === "function" && node.remapAssociationNodes(mapping)) count++;
     }
     return count;

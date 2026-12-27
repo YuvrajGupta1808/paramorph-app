@@ -49,9 +49,8 @@ export interface OpenTypeModule {
 /**
  * opentype.js is not a dependency of this project: it is fetched from a pinned
  * CDN URL the first time anyone uses text. The URL is a constant in this file
- * rather than anything a document or a `?plugin=` parameter can name, so it
- * sits at the same trust level as the app bundle itself — `Config.trustedDomains`
- * is the covenant for URLs a *document* supplies, and does not apply here.
+ * rather than anything a document can name, so it sits at the same trust level
+ * as the app bundle itself.
  *
  * The version is part of the path, which makes the URL immutable on jsDelivr.
  */

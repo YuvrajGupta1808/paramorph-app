@@ -18,9 +18,8 @@ let base: string | undefined;
  * ai package knowing it exists: the ai package is an optional consumer, while this store lives
  * where every module can reach it.
  *
- * Register from a module's import (a plugin declares its sections in `Plugin.guide` instead,
- * and the plugin manager registers them when the plugin loads), and keep names unique across
- * packages — a plugin is unloaded by name, so an unnamespaced name could remove another's.
+ * Register from a module's import, and keep names unique across packages: a section is
+ * replaced and removed by name, so a shared name could drop another package's section.
  */
 export class AppGuideStore {
     /** Replaces the built-in manual. The last caller wins; sections still follow it. */

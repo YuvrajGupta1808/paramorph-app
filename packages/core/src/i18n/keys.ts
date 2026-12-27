@@ -332,9 +332,6 @@ export const I18N_KEYS = [
     "common.tolerance",
     "common.type",
     "common.volume",
-    "common.warning",
-    "common.trust",
-    "common.dontTrust",
     "dialog.title.selectWorkingPlane",
     "dialog.title.checkShape",
     "dialog.title.enterValue",
@@ -672,7 +669,6 @@ export const I18N_KEYS = [
     "ribbon.group.modify",
     "ribbon.group.node",
     "ribbon.group.other",
-    "ribbon.group.plugin",
     "ribbon.group.selection",
     "ribbon.group.sketch",
     "ribbon.group.tools",
@@ -683,7 +679,6 @@ export const I18N_KEYS = [
     "ribbon.tab.manager",
     "ribbon.tab.basic",
     "ribbon.tab.parametric",
-    "ribbon.tab.plugin",
     "ribbon.tab.sketch",
     "sketch.conflicting",
     "sketch.solveFailed",
@@ -819,7 +814,6 @@ export const I18N_KEYS = [
     "viewport.mode.solid",
     "viewport.mode.wireframe",
     "viewport.mode.solidAndWireframe",
-    "warning.script.fromDomain",
 ] as const;
 
 export type I18nKeys = (typeof I18N_KEYS)[number];

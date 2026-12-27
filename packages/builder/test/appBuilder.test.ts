@@ -59,10 +59,10 @@ describe("AppBuilder", () => {
             expect(builder instanceof AppBuilder).toBe(true);
         });
 
-        test("should initialize _inits with i18n and ensureAPI entries", () => {
+        test("should queue the i18n setup", () => {
             const builder = new AppBuilder();
             const inits = (builder as any)._inits as (() => Promise<void>)[];
-            expect(inits.length).toBeGreaterThanOrEqual(2);
+            expect(inits).toHaveLength(1);
         });
     });
 
@@ -135,19 +135,16 @@ describe("AppBuilder", () => {
     });
 
     describe("fluent API", () => {
-        test.each([
-            "useIndexedDB",
-            "useWasmOcc",
-            "useParametric",
-            "useThree",
-            "useUI",
-        ] as const)("%s should return this and push init function", (method) => {
-            const builder = new AppBuilder();
-            const before = (builder as any)._inits.length;
-            const result = (builder as any)[method]();
-            expect(result).toBe(builder);
-            expect((builder as any)._inits.length).toBe(before + 1);
-        });
+        test.each(["useIndexedDB", "useWasmOcc", "useParametric", "useThree", "useUI"] as const)(
+            "%s should return this and push init function",
+            (method) => {
+                const builder = new AppBuilder();
+                const before = (builder as any)._inits.length;
+                const result = (builder as any)[method]();
+                expect(result).toBe(builder);
+                expect((builder as any)._inits.length).toBe(before + 1);
+            },
+        );
 
         test("full fluent chain should accumulate 4 additional init functions", () => {
             const builder = new AppBuilder();
@@ -308,35 +305,6 @@ describe("AppBuilder", () => {
             expect(app).toBe(fakeApp);
             expect(createAppSpy).toHaveBeenCalledTimes(1);
             createAppSpy.mockRestore();
-        });
-    });
-
-    describe("loadDefaultPlugins (protected)", () => {
-        afterEach(() => {
-            rs.unstubAllGlobals();
-        });
-
-        test("should not throw when fetch returns non-ok response", async () => {
-            const builder = new AppBuilder();
-            rs.stubGlobal(
-                "fetch",
-                rs.fn(() => Promise.resolve({ ok: false } as Response)),
-            );
-
-            const mockApp = { pluginManager: { loadFromUrl: rs.fn() } };
-            await expect((builder as any).loadDefaultPlugins(mockApp)).resolves.toBeUndefined();
-        });
-
-        test("should handle fetch error gracefully", async () => {
-            const builder = new AppBuilder();
-            rs.stubGlobal(
-                "fetch",
-                rs.fn(() => Promise.reject(new Error("network error"))),
-            );
-
-            const mockApp = { pluginManager: { loadFromUrl: rs.fn() } };
-            // Should not throw — catch block swallows errors
-            await expect((builder as any).loadDefaultPlugins(mockApp)).resolves.toBeUndefined();
         });
     });
 });

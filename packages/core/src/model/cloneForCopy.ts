@@ -8,7 +8,7 @@ import { MeshNode } from "./meshNode";
 import { ShapeNode } from "./shapeNode";
 import { VisualNode } from "./visualNode";
 
-/** The structural slice a plain-object test double or pre-hook plugin can offer. */
+/** The structural slice a plain-object test double can offer. */
 interface CloneableLike {
     clone: () => VisualNode;
     cloneForCopy?: (transform: Matrix4) => VisualNode;
@@ -26,8 +26,7 @@ interface CloneableLike {
  * a `MeshInstanceNode`. A world-space input (a sketch) is cloned in place — a placement
  * would be a ghost transform on it.
  *
- * Plain-object doubles and pre-hook plugins have no `VisualNode` prototype, so they are
- * served by the same fallback chain here instead of in every caller.
+ * Plain-object doubles have no `VisualNode` prototype, so they are served by the same fallback chain here instead of in every caller.
  */
 export function cloneForCopyNode(node: VisualNode, transform: Matrix4): VisualNode {
     const raw = node as unknown as CloneableLike;

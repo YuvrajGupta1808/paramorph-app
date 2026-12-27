@@ -4,7 +4,7 @@
 import { PathBinding } from "@chili3d/core";
 import { stubImageRaster } from "@chili3d/core/test-utils";
 import { afterEach, rs } from "@rstest/core";
-import { imageToCanvas, setProperties, toBase64Img } from "../src/utils";
+import { imageToCanvas, setProperties } from "../src/utils";
 
 describe("setProperties", () => {
     test("should set plain string values", () => {
@@ -81,28 +81,6 @@ describe("setProperties", () => {
         target.title = "original";
         setProperties(target, {} as any);
         expect(target.title).toBe("original");
-    });
-});
-
-describe("toBase64Img", () => {
-    test.each([
-        { file: "icon.png", base64: "abc123", expected: "data:image/png;base64,abc123" },
-        { file: "icon.svg", base64: "xyz789", expected: "data:image/svg+xml;base64,xyz789" },
-        { file: "icon.jpg", base64: "jpg456", expected: "data:image/jpeg;base64,jpg456" },
-    ])("should create $expected data URL", ({ file, base64, expected }) => {
-        expect(toBase64Img(file, base64)).toBe(expected);
-    });
-
-    test("should not match uppercase extension (endsWith is case-sensitive)", () => {
-        expect(() => toBase64Img("icon.PNG", "data")).toThrow("Unsupported icon format");
-    });
-
-    test("should throw for unsupported format", () => {
-        expect(() => toBase64Img("icon.gif", "data")).toThrow("Unsupported icon format");
-    });
-
-    test("should throw for format without image extension", () => {
-        expect(() => toBase64Img("readme.txt", "data")).toThrow("Unsupported icon format");
     });
 });
 

@@ -60,24 +60,6 @@ export class I18n {
         languages.delete(language);
     }
 
-    static combineTranslation(language: string, translations: Record<string, string>) {
-        const local = languages.get(language);
-        if (local) {
-            local.translation = Object.assign({}, translations, local.translation);
-        }
-    }
-
-    static removeTranslation(language: string, translations: Record<string, string>) {
-        const local = languages.get(language);
-        if (local) {
-            local.translation = Object.fromEntries(
-                Object.entries(local.translation).filter(
-                    ([key]) => !(key in translations) && I18N_KEYS.includes(key as I18nKeys),
-                ),
-            ) as { [key in I18nKeys]: string };
-        }
-    }
-
     static replaceTranslation(key: I18nKeys, translations: { language: string; value: string }[]) {
         for (const translation of translations) {
             const local = languages.get(translation.language);

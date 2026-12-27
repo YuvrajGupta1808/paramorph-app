@@ -207,7 +207,7 @@ export class PlaneNode extends ParameterShapeNode implements IPlaneNode {
                   );
         if (options.materialId === undefined) {
             // `GeometryNode` already fell back to the document's first material. A node
-            // created programmatically (tests, plugins, AI) must get the overlay surface
+            // created programmatically (tests, AI) must get the overlay surface
             // too, or the depth-bias settings never apply. `setPrivateValue`, not the
             // property setter: a constructor write must not enter the undo history.
             this.setPrivateValue("materialId", ensurePlaneMaterial(options.document).id);

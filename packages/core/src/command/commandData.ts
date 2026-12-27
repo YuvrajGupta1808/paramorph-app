@@ -10,9 +10,7 @@ export type IconPng = { type: "png"; value: Uint8Array };
 
 export type IconUrl = { type: "url"; value: string };
 
-export type IconPath = { type: "path"; value: string };
-
-export type CommandIcon = string | IconSvg | IconPng | IconUrl | IconPath;
+export type CommandIcon = string | IconSvg | IconPng | IconUrl;
 
 export interface CommandData {
     key: CommandKeys;

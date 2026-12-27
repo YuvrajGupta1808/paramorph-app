@@ -17,7 +17,7 @@ function assetUrl(path) {
 }
 
 function isOptional(path) {
-    return OPTIONAL_URLS.has(path) || path.startsWith("plugins/");
+    return OPTIONAL_URLS.has(path);
 }
 
 function assetRequest(path) {
@@ -117,7 +117,7 @@ async function resolveAsset(request, cacheResponse) {
     if (development) return { response: await fetch(request) };
 
     // Content-hashed names are immutable, so the cache is authoritative. Every other asset keeps
-    // its URL across releases (index.css, iconfont.js, the plugin bundles): serving those from the
+    // its URL across releases (index.css, iconfont.js): serving those from the
     // cache would pair a fresh app with stale files while an update is waiting, so revalidate them
     // against the network and only fall back to the cache when offline. `cache: "no-cache"` is what
     // makes that read authoritative — a plain fetch() accepts a heuristically "fresh" HTTP-cache
@@ -153,7 +153,7 @@ function shouldCache(request, url) {
     if (STATIC_DESTINATIONS.has(request.destination) || url.pathname.endsWith(".wasm")) return true;
     const scopePath = new URL(self.registration.scope).pathname;
     const path = url.pathname.startsWith(scopePath) ? url.pathname.slice(scopePath.length) : "";
-    return path === "videos.json" || path.startsWith("plugins/");
+    return path === "videos.json";
 }
 
 self.addEventListener("fetch", (event) => {
