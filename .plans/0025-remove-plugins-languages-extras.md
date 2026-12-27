@@ -11,12 +11,12 @@ The app no longer contains three groups of features that Paramorph does not need
 ## Out of scope
 
 - The link to outside AI tools (`?bridge=`). Its Basic tools and its history tools both stay.
-- The Chinese manual in `docs/manual`. After this plan it still describes plugins, languages, the Manager tab, the WeChat button, the performance test, the videos and the Bilibili link. Whether the manual stays at all is a separate decision.
+- The Chinese manual in `docs/manual`. After this plan it still describes plugins, languages, the Manager tab, the WeChat button, the performance test, the videos and the Bilibili link. Whether the manual stays at all is a separate decision. `README.md` says what the app no longer has.
 - Chili3D's copyright, author and license notices, including every `LICENSE` file, the file headers, and the author fields in `package.json` and `public/index.html`.
 - Opening a file from a link (`?url=` and `?model=`).
 - Chinese characters in 3D text: the fonts, the text code and their tests.
 - The patterns in `packages/ai/src/llm/agent.ts` that recognise Chinese and Portuguese model replies. They read what a model writes, not the interface.
-- The four pictures in `README.md`. They still show the Plugin and Manager tabs and the WeChat button. They get replaced when the app carries Paramorph's own name and icon (BASE-9).
+- The four pictures in `README.md`. They still show the Plugin and Manager tabs and the WeChat button. They get replaced when the app carries Paramorph's own name and icon (BASE-9). Until then a line under the first picture says so.
 - Problems the inventory found in features that stay.
 
 ## Approach
@@ -29,7 +29,7 @@ The three branches build on each other, and each pull request is squashed into `
 
 Code that only the removed feature called goes with it. Code that has another caller stays, and so does code that a later language needs.
 
-Each area has its own file, linked under "Steps". The files for the three app pull requests say what goes, what depends on it, what stays, what users lose and how the change is tested.
+This file is the plan. Each area has its own file in the folder `0025-remove-plugins-languages-extras/` beside it, linked under "Steps". The files for the three app pull requests say what goes, what depends on it, what stays, what users lose and how the change is tested.
 
 ### Other plans that name these features
 
@@ -37,12 +37,12 @@ Two plans on unmerged branches build on what goes: `0018-change-preview.md` adds
 
 ## Steps
 
-- [x] [Remove plugins and both editors](plugins.md): `refactor/remove-plugins`
-- [ ] [Remove Chinese, Russian and Portuguese](languages.md): `refactor/remove-extra-languages`
+- [x] [Remove plugins and both editors](0025-remove-plugins-languages-extras/plugins.md): `refactor/remove-plugins`
+- [ ] [Remove Chinese, Russian and Portuguese](0025-remove-plugins-languages-extras/languages.md): `refactor/remove-extra-languages`
 - [ ] Post the note on issues #18 and #19, once the first two pull requests are merged
-- [ ] [Change the product requirements](product-requirements.md): `docs/remove-unused-app-features` in `paramorph-studio`
+- [ ] [Change the product requirements](0025-remove-plugins-languages-extras/product-requirements.md): `docs/remove-unused-app-features` in `paramorph-studio`
 - [ ] Post the final measurements on issue #25, taken from the build of the last pull request
-- [ ] [Remove Chili3D's extras](extras.md), and move this plan to the archive: `refactor/remove-chili3d-extras`
+- [ ] [Remove Chili3D's extras](0025-remove-plugins-languages-extras/extras.md), and move this plan and its folder to the archive: `refactor/remove-chili3d-extras`
 
 ## Done when
 
@@ -73,5 +73,5 @@ The number of tests falls, because tests of removed features go. Each pull reque
 - Three pull requests in this repo instead of one, so each can be reviewed alone. They can be reverted in the opposite order only, because each builds on the one before.
 - The plugins and the languages pull requests are marked as breaking, because a `?plugin=` link and a chosen language stop working.
 - Macros saved in the browser are not deleted. Removing a user's data needs their consent, and the data does nothing.
-- The Chinese manual stays unchanged until its future is decided. The cost is that it describes removed features until then.
-- This plan is a folder with one file per area instead of the usual single file, so each area can be read and checked alone.
+- The Chinese manual stays unchanged until its future is decided. The cost is that it describes removed features until then, and only `README.md` says so.
+- The areas have files of their own, so each one can be read and checked alone.

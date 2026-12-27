@@ -156,38 +156,4 @@ describe("createIcon", () => {
         const useEl = el.children[0] as SVGUseElement;
         expect(useEl.getAttributeNS("http://www.w3.org/1999/xlink", "href")).toBe("#icon-box");
     });
-
-    test("should create SVG element for svg type", () => {
-        const el = createIcon({ type: "svg", value: "<svg><circle/></svg>" });
-        expect(el.tagName).toBe("svg");
-    });
-
-    test("should create img for png type", () => {
-        const bytes = new Uint8Array([137, 80, 78, 71]); // PNG header
-        const el = createIcon({ type: "png", value: bytes });
-        expect(el.tagName).toBe("IMG");
-        expect((el as HTMLImageElement).src.startsWith("data:image/png;base64,")).toBe(true);
-    });
-
-    test("should return default icon for unknown type", () => {
-        const el = createIcon({ type: "unknown", value: "data" } as any);
-        expect(el.tagName).toBe("svg");
-        const useEl = el.children[0] as SVGUseElement;
-        expect(useEl.getAttributeNS("http://www.w3.org/1999/xlink", "href")).toBe("#icon-chili");
-    });
-});
-
-describe("uint8ArrayToBase64 (private)", () => {
-    test("should convert empty Uint8Array", () => {
-        // Test via createIcon with empty PNG bytes
-        const el = createIcon({ type: "png", value: new Uint8Array([]) });
-        expect((el as HTMLImageElement).src).toBe("data:image/png;base64,");
-    });
-
-    test("should convert printable ASCII", () => {
-        // "hello" in ASCII
-        const bytes = new Uint8Array([104, 101, 108, 108, 111]);
-        const el = createIcon({ type: "png", value: bytes });
-        expect((el as HTMLImageElement).src).toBe("data:image/png;base64,aGVsbG8=");
-    });
 });

@@ -268,8 +268,6 @@ describe("AppBuilder", () => {
             // Application singleton (setCurrentApplication allows one call only).
             const fakeApp = { name: "fakeApp" } as unknown as ReturnType<AppBuilder["createApp"]>;
             const createAppSpy = rs.spyOn(builder, "createApp").mockReturnValue(fakeApp);
-            const fetchFake = rs.fn();
-            rs.stubGlobal("fetch", fetchFake);
 
             const app = await builder.build();
 
@@ -281,6 +279,22 @@ describe("AppBuilder", () => {
             expect(createAppSpy).toHaveBeenCalledTimes(1);
             expect(windowInit).toHaveBeenCalledTimes(1);
             expect(windowInit).toHaveBeenCalledWith(fakeApp);
+            createAppSpy.mockRestore();
+        });
+
+        test("should make no network request", async () => {
+            const builder = new AppBuilder();
+            (builder as any)._inits = [];
+            (builder as any)._storage = { name: "mockStorage" };
+            (builder as any)._shapeProvider = { name: "mockShapeProvider" };
+            (builder as any)._visualFactory = { name: "mockVisualFactory" };
+            const fakeApp = { name: "fakeApp" } as unknown as ReturnType<AppBuilder["createApp"]>;
+            const createAppSpy = rs.spyOn(builder, "createApp").mockReturnValue(fakeApp);
+            const fetchFake = rs.fn();
+            rs.stubGlobal("fetch", fetchFake);
+
+            await builder.build();
+
             expect(fetchFake).not.toHaveBeenCalled();
             createAppSpy.mockRestore();
         });

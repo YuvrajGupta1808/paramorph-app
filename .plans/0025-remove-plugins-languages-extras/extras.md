@@ -1,6 +1,6 @@
 # Remove Chili3D's extras
 
-The last pull request, `refactor/remove-chili3d-extras`. The [overview](README.md) holds the goal, the order and the checks every pull request passes.
+The last pull request, `refactor/remove-chili3d-extras`. The [overview](../0025-remove-plugins-languages-extras.md) holds the goal, the order and the checks every pull request passes.
 
 ## What goes
 
@@ -26,4 +26,4 @@ The WeChat group, the performance test, and the videos. The app no longer contac
 ## Tests
 
 - Unit tests: the ribbon with all its additions is exactly Basic, Parametric and Sketch, with Sketch still shown only in a sketch, and the home page shows no videos and still links to the source.
-- In a browser: the home page at a wide and a narrow window, the ribbon tabs in both modes, and the update check described in the [overview](README.md#done-when).
+- In a browser: the home page at a wide and a narrow window, the ribbon tabs in both modes, and the update check described in the [overview](../0025-remove-plugins-languages-extras.md#done-when).

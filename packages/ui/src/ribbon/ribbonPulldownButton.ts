@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { type ButtonSize, type CommandIcon, Localize, type PulldownButton } from "@chili3d/core";
+import { type ButtonSize, Localize, type PulldownButton } from "@chili3d/core";
 import { createIcon, div, label } from "@chili3d/element";
 import { createDropdownItem, DropdownController } from "./dropdownController";
 import buttonStyle from "./ribbonButton.module.css";
@@ -25,7 +25,7 @@ export class RibbonPulldownButton extends HTMLElement {
     }
 
     private initHTML() {
-        const icon = createIcon(this.data.icon as CommandIcon);
+        const icon = createIcon(this.data.icon);
         this.className = this.size === "large" ? style.pulldown : style.pulldownSmall;
         icon.classList.add(this.size === "large" ? buttonStyle.icon : buttonStyle.smallIcon);
 

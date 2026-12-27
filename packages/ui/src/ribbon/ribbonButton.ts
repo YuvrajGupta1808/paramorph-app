@@ -4,7 +4,6 @@
 import {
     type ButtonSize,
     type CommandData,
-    type CommandIcon,
     type CommandKeys,
     CommandStore,
     Config,
@@ -28,7 +27,7 @@ export class RibbonPushButton extends HTMLElement {
 
     constructor(
         readonly commandName: CommandKeys,
-        icon: CommandIcon,
+        icon: string,
         size: ButtonSize,
         readonly onClick: () => void,
         display?: I18nKeys,
@@ -57,7 +56,7 @@ export class RibbonPushButton extends HTMLElement {
         this.removeEventListener("click", this.onClick);
     }
 
-    private initHTML(display: I18nKeys, icon: CommandIcon, size: ButtonSize) {
+    private initHTML(display: I18nKeys, icon: string, size: ButtonSize) {
         const image = createIcon(icon);
         this.className = size === "large" ? style.normal : style.small;
         image.classList.add(size === "large" ? style.icon : style.smallIcon);

@@ -1,6 +1,6 @@
 # Remove plugins and both editors
 
-The first pull request, `refactor/remove-plugins`. The [overview](README.md) holds the goal, the order and the checks every pull request passes.
+The first pull request, `refactor/remove-plugins`. The [overview](../0025-remove-plugins-languages-extras.md) holds the goal, the order and the checks every pull request passes.
 
 ## What goes
 
@@ -9,7 +9,7 @@ The first pull request, `refactor/remove-plugins`. The [overview](README.md) hol
 - `packages/app/src/pluginManager.ts` and `packages/core/src/plugin/`, with their three test files.
 - `?plugin=`, `.chiliplugin` drag and drop, and the list of trusted domains with its dialog texts.
 - The page globals `Chili3dCore` and `Chili3dElement`, which exist for plugins and macros.
-- Helpers only the plugin manager calls: `I18n.combineTranslation`, `I18n.removeTranslation`, `Ribbon.combineRibbonTab`, `toBase64Img`, the `path` and `url` icon types, and the `hr` element.
+- Helpers only the plugin manager calls: `I18n.combineTranslation`, `I18n.removeTranslation`, `Ribbon.combineRibbonTab`, `toBase64Img`, every icon type of a command except a plain icon name, and the `hr` element.
 - The `helpText` field of a command, which only plugins set and nothing shows.
 - `I18n.replaceTranslation` and `Ribbon.addRibbonCommand`. They belong to the same group of helpers and no app code calls them.
 
@@ -40,4 +40,4 @@ The macro editor, the visual programming editor, and loading a plugin from a lin
 
 - Unit tests: `?plugin=` is ignored and `?url=` still opens a file. A dropped `.chiliplugin` file is treated like any unsupported file, and a dropped `.cd` or STEP file still opens. The assistant's manual names no plugins. Settings saved with trusted domains still load.
 - In a browser: the start makes no request for `plugins/` and logs no error, the Plugin tab is gone, a dropped `.chiliplugin` file does not run, exporting several parts still gives a zip file, and `?bridge=` still lists 30 tools.
-- The update check described in the [overview](README.md#done-when).
+- The update check described in the [overview](../0025-remove-plugins-languages-extras.md#done-when).

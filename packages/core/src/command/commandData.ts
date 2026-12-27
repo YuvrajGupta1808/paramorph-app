@@ -4,15 +4,9 @@
 import type { Binding } from "../foundation";
 import type { CommandKeys } from "./commandKeys";
 
-export type IconSvg = { type: "svg"; value: string };
-
-export type IconPng = { type: "png"; value: Uint8Array };
-
-export type CommandIcon = string | IconSvg | IconPng;
-
 export interface CommandData {
     key: CommandKeys;
-    icon: CommandIcon;
+    icon: string;
     toggle?: Binding;
     helpUrl?: string;
     isApplicationCommand?: boolean;

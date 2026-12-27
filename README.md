@@ -6,6 +6,8 @@ An open-source, browser-based 3D CAD for AI-assisted, parametric and direct mode
   <img src="./screenshots/screenshot.png" alt="Chili3D in the browser: a parametric part in the 3D viewport, with its feature list and properties panel beside it" width="100%">
 </p>
 
+> The pictures on this page and the Chinese manual in [`docs/manual`](docs/manual/README.md) show Chili3D 0.8.0. They include plugins, the macro editor and the visual programming editor, which this app no longer has.
+
 <p align="center">
   <strong>Try it now:</strong> <a href="https://chili3d.com"><strong>chili3d.com</strong></a> — official site; a <a href="https://chili3d.pages.dev">Cloudflare mirror</a> is available as a backup.
 </p>

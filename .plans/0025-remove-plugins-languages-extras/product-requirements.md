@@ -1,6 +1,6 @@
 # Change the product requirements
 
-A docs pull request in `paramorph-studio`, `docs/remove-unused-app-features`. The [overview](README.md) holds the goal and the order. Its checks do not apply here, because no code changes: the check is the review of the pull request.
+A docs pull request in `paramorph-studio`, `docs/remove-unused-app-features`. The [overview](../0025-remove-plugins-languages-extras.md) holds the goal and the order. Its checks do not apply here, because no code changes: the check is the review of the pull request.
 
 It changes `docs/product-requirements.md`, and is merged after the plugins and the languages are gone from `develop`, so the document never withdraws a requirement early:
 

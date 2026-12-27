@@ -1,6 +1,6 @@
 # Remove every language except English
 
-The second pull request, `refactor/remove-extra-languages`. The [overview](README.md) holds the goal, the order and the checks every pull request passes.
+The second pull request, `refactor/remove-extra-languages`. The [overview](../0025-remove-plugins-languages-extras.md) holds the goal, the order and the checks every pull request passes.
 
 ## What goes
 

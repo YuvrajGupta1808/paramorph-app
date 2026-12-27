@@ -2,7 +2,6 @@
 // See LICENSE file in the project root for full license information.
 
 import {
-    type CommandIcon,
     type CommandKeys,
     CommandStore,
     type I18nKeys,
@@ -14,7 +13,7 @@ import { createIcon, div, label } from "@chili3d/element";
 
 export interface DropdownItemData {
     command: CommandKeys;
-    icon: CommandIcon;
+    icon: string;
     display: I18nKeys;
     onClick: () => void;
 }
@@ -24,14 +23,14 @@ export function getItemData(item: PushButton | CommandKeys): DropdownItemData {
         const data = CommandStore.getComandData(item);
         return {
             command: item,
-            icon: data?.icon ?? ("icon-command" as CommandIcon),
+            icon: data?.icon ?? "icon-command",
             display: (data ? `command.${data.key}` : item) as I18nKeys,
             onClick: () => PubSub.default.pub("executeCommand", item),
         };
     }
     return {
         command: item.command,
-        icon: item.icon as CommandIcon,
+        icon: item.icon,
         display: item.display ?? (`command.${item.command}` as I18nKeys),
         onClick: item.onClick,
     };
