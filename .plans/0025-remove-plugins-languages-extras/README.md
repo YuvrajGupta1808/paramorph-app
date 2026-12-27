@@ -11,46 +11,51 @@ The app no longer contains three groups of features that Paramorph does not need
 ## Out of scope
 
 - The link to outside AI tools (`?bridge=`). Its Basic tools and its history tools both stay.
-- The Chinese manual in `docs/manual`. After this plan it still describes plugins, languages, the WeChat button and the performance test. Whether the manual stays at all is a separate decision.
+- The Chinese manual in `docs/manual`. After this plan it still describes plugins, languages, the Manager tab, the WeChat button, the performance test, the videos and the Bilibili link. Whether the manual stays at all is a separate decision.
 - Chili3D's copyright, author and license notices, including every `LICENSE` file, the file headers, and the author fields in `package.json` and `public/index.html`.
 - Opening a file from a link (`?url=` and `?model=`).
 - Chinese characters in 3D text: the fonts, the text code and their tests.
 - The patterns in `packages/ai/src/llm/agent.ts` that recognise Chinese and Portuguese model replies. They read what a model writes, not the interface.
+- The four pictures in `README.md`. They still show the Plugin and Manager tabs and the WeChat button. They get replaced when the app carries Paramorph's own name and icon (BASE-9).
 - Problems the inventory found in features that stay.
 
 ## Approach
 
 Three pull requests into `develop`, one after the other. Each one deletes the feature, its tests, its text keys and its mentions in `README.md`, `CLAUDE.md` and the assistant's manual, so no half-removed feature reaches `develop`. A test file that also covers features that stay is trimmed, not deleted.
 
-The order avoids editing the same lines twice. Plugins go first, because they carry their own Chinese and Russian texts and the example plugins use the Manager tab. Languages go second, so the third pull request removes text keys from one language file instead of four.
+The order keeps repeated edits few. Plugins go first, because they carry their own Chinese and Russian texts and the example plugins use the Manager tab. Languages go second, so the third pull request removes text keys from one language file instead of four.
 
-Code that only the removed feature called goes with it. Code that has another caller stays.
+The three branches build on each other, and each pull request is squashed into `develop`. So after each merge the next branch is moved onto the new `develop` with `git rebase --onto`, and its checks run again before its pull request opens. A plain merge would conflict.
 
-Each area has its own file, linked under "Steps". It says what goes, what depends on it, what stays, what users lose and how the change is tested.
+Code that only the removed feature called goes with it. Code that has another caller stays, and so does code that a later language needs.
+
+Each area has its own file, linked under "Steps". The files for the three app pull requests say what goes, what depends on it, what stays, what users lose and how the change is tested.
 
 ### Other plans that name these features
 
-Two plans on unmerged branches build on what goes: `0018-change-preview.md` adds texts in all four languages, and `0019-never-lose-work.md` covers closing a document from a plugin and starting with `?plugin=`. Their branches belong to other work, so this plan does not edit them. A note on issues #18 and #19 says what changed once the first two pull requests are merged.
+Two plans on unmerged branches build on what goes: `0018-change-preview.md` adds texts in all four languages, and `0019-never-lose-work.md` covers closing a document from a plugin and starting with `?plugin=`. Their branches belong to other work, so this plan does not edit them. A note on issues #18 and #19 says what changed.
 
 ## Steps
 
 - [x] [Remove plugins and both editors](plugins.md): `refactor/remove-plugins`
 - [ ] [Remove Chinese, Russian and Portuguese](languages.md): `refactor/remove-extra-languages`
+- [ ] Post the note on issues #18 and #19, once the first two pull requests are merged
 - [ ] [Change the product requirements](product-requirements.md): `docs/remove-unused-app-features` in `paramorph-studio`
+- [ ] Post the final measurements on issue #25, taken from the build of the last pull request
 - [ ] [Remove Chili3D's extras](extras.md), and move this plan to the archive: `refactor/remove-chili3d-extras`
 
 ## Done when
 
-Each pull request:
+Each app pull request, on its final commit:
 
 - `npm test` and `npm run build` pass on Node 24, and `npm run test:scenarios` passes.
 - `npx biome check .` reports no more errors than before the change.
 - A search finds none of the names that the pull request removes: its deleted files, commands, text keys, exports and address parameters. The search leaves out `docs/manual`, `.plans` and the tests that prove a removed name is ignored.
 - Drawing, saving, opening, STEP import and export, undo and the AI chat still work in a browser.
 
-The plugins and the extras pull requests change the service worker, which no automated test runs. Both also pass this update check in a browser: visit the previous build, serve the new build at the same address, accept the update, then start without a network. The app starts, only the new cache is left, and the list of cached files names nothing that was removed.
+The plugins and the extras pull requests change the service worker, which no automated test runs. Both also pass this update check in a browser: visit the build of the released `main`, serve the new build at the same address, accept the update, then start without a network. The app starts, only the new cache is left, and the list of cached files names nothing that was removed.
 
-At the end, the same measurements as in the inventory are posted on issue #25 beside the old ones:
+The final measurements stand beside those of the inventory:
 
 | Measure | Inventory |
 | --- | --- |
@@ -65,7 +70,7 @@ The number of tests falls, because tests of removed features go. Each pull reque
 ## Decisions
 
 - The code is deleted, not switched off. A switch would leave code that runs any script a link names in every build. The cost is that later merges from Chili3D conflict wherever Chili3D changes a deleted file.
-- Three pull requests in this repo instead of one, so each can be reviewed and reverted alone.
+- Three pull requests in this repo instead of one, so each can be reviewed alone. They can be reverted in the opposite order only, because each builds on the one before.
 - The plugins and the languages pull requests are marked as breaking, because a `?plugin=` link and a chosen language stop working.
 - Macros saved in the browser are not deleted. Removing a user's data needs their consent, and the data does nothing.
 - The Chinese manual stays unchanged until its future is decided. The cost is that it describes removed features until then.

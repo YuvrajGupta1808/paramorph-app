@@ -8,6 +8,7 @@ The last pull request, `refactor/remove-chili3d-extras`. The [overview](README.m
 - The performance test command, and the Manager tab, which holds nothing else.
 - The video list on the home page, its styles and `public/videos.json`.
 - The Bilibili link in `README.md`.
+- The `br` element helper, which only the WeChat command used.
 
 ## What depends on it
 
