@@ -15,7 +15,6 @@ class TestCommand implements ICommand {
 @command({
     key: "test.toggleCommand" as any,
     icon: "toggle-icon",
-    helpText: "Test help text",
     helpUrl: "https://test.com/help",
 })
 class TestToggleCommand implements ICommand {
@@ -39,7 +38,6 @@ describe("command decorator", () => {
 
         test("should handle optional metadata", () => {
             const data = CommandStore.getComandData(TestToggleCommand);
-            expect(data?.helpText).toBe("Test help text");
             expect(data?.helpUrl).toBe("https://test.com/help");
         });
     });

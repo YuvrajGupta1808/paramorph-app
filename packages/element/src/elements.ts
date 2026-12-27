@@ -19,8 +19,6 @@ export function createIcon(icon: CommandIcon): Element {
             const dataUrl = `data:image/png;base64,${base64}`;
             return img({ src: dataUrl });
         }
-        case "url":
-            return img({ src: icon.value });
         default:
             return svg({ icon: "icon-chili" });
     }
@@ -79,7 +77,6 @@ export const canvas = createElement("canvas");
 export const sup = createElement("sup");
 export const form = createElement("form");
 export const br = createElement("br");
-export const hr = createElement("hr");
 
 export function svg(props: HTMLProps<HTMLElement> & { icon: string }) {
     const ns = "http://www.w3.org/2000/svg";

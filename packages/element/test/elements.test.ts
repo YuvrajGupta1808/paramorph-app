@@ -169,12 +169,6 @@ describe("createIcon", () => {
         expect((el as HTMLImageElement).src.startsWith("data:image/png;base64,")).toBe(true);
     });
 
-    test("should create img for url type", () => {
-        const el = createIcon({ type: "url", value: "https://example.com/icon.png" });
-        expect(el.tagName).toBe("IMG");
-        expect((el as HTMLImageElement).src).toBe("https://example.com/icon.png");
-    });
-
     test("should return default icon for unknown type", () => {
         const el = createIcon({ type: "unknown", value: "data" } as any);
         expect(el.tagName).toBe("svg");

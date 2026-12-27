@@ -8,15 +8,12 @@ export type IconSvg = { type: "svg"; value: string };
 
 export type IconPng = { type: "png"; value: Uint8Array };
 
-export type IconUrl = { type: "url"; value: string };
-
-export type CommandIcon = string | IconSvg | IconPng | IconUrl;
+export type CommandIcon = string | IconSvg | IconPng;
 
 export interface CommandData {
     key: CommandKeys;
     icon: CommandIcon;
     toggle?: Binding;
-    helpText?: string;
     helpUrl?: string;
     isApplicationCommand?: boolean;
     /**

@@ -479,14 +479,14 @@ describe("Command System", () => {
                 CommandStore.registerCommand(TestCommandClass, {
                     key: "test.command",
                     icon: "test-icon",
-                    helpText: "Test help text",
+                    helpUrl: "https://example.invalid/help",
                 });
 
                 const data = CommandStore.getComandData("test.command");
                 expect(data).not.toBeNull();
                 expect(data?.key).toBe("test.command");
                 expect(data?.icon).toBe("test-icon");
-                expect(data?.helpText).toBe("Test help text");
+                expect(data?.helpUrl).toBe("https://example.invalid/help");
             });
 
             test("should store command constructor in registry", () => {

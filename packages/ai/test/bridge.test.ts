@@ -6,7 +6,7 @@ import { bridgePortFromUrl, DEFAULT_BRIDGE_PORT } from "../src/bridge";
 describe("bridgePortFromUrl", () => {
     test("is undefined when the page was not asked to connect", () => {
         expect(bridgePortFromUrl("")).toBeUndefined();
-        expect(bridgePortFromUrl("?plugin=x")).toBeUndefined();
+        expect(bridgePortFromUrl("?url=x")).toBeUndefined();
     });
 
     test("bare ?bridge means the default port", () => {

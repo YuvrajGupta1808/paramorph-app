@@ -134,8 +134,7 @@ export abstract class TransformedCommand extends MultistepCommand {
 
     /**
      * Hooks rather than direct `transform` writes: a parametric body records the move as
-     * a feature, a sketch refuses it. The fallback keeps plain-object test doubles and
-     * third-party nodes that predate the hook working as before.
+     * a feature, a sketch refuses it. The fallback keeps plain-object test doubles working.
      */
     private applyPlacement(node: VisualNode, transform: Matrix4): void {
         // An explicit move wins over a derived measurement — the same rule as a grip

@@ -13,8 +13,7 @@
             "!!**/public",
             "!!**/build",
             "!!**/coverage",
-            "!!**/lib",
-            "!!**/iconfont.js"
+            "!!**/lib"
         ]
     },
     "css": {
