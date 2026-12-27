@@ -1,0 +1,14 @@
+# Change the product requirements
+
+A docs pull request in `paramorph-studio`, `docs/remove-unused-app-features`. The [overview](README.md) holds the goal, the order and the checks every pull request passes.
+
+It changes `docs/product-requirements.md`, and is merged after the plugins and the languages are gone from `develop`, so the document never withdraws a requirement early:
+
+| Requirement | Now | After |
+| --- | --- | --- |
+| FORK-13 | Four languages, use as is | English only |
+| FORK-16 | Plugins, switch off at first | Plugins, remove |
+| FORK-17 | Chili3D's extras, remove | Adds the videos, which it does not name today |
+| ACC-10 | A test plugin can't read the session | Withdrawn, because the app loads no plugins |
+
+The document does not define the word "withdrawn" today, so the same pull request adds it to the section on how to read the tables. The ACC-10 row stays, because IDs are fixed.
