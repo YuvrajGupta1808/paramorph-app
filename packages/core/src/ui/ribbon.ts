@@ -115,12 +115,6 @@ export class Ribbon extends Observable {
         this.setPrivateValue("activeTab", tabs.find((x) => x.visible)!);
     }
 
-    addRibbonCommand(tabName: RibbonTabKeys, groupName: RibbonGroupKeys, command: RibbonCommand) {
-        const tab = this.tabs.find((p: RibbonTab) => p.tabName === tabName);
-        const group = tab?.groups.find((p: RibbonGroup) => p.groupName === groupName);
-        group?.items.push(command);
-    }
-
     setActiveTab(tabName: RibbonTabKeys) {
         const tab = this.tabs.find((p: RibbonTab) => p.tabName === tabName);
         if (!tab) {

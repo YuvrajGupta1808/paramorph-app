@@ -5,7 +5,8 @@
  * Optional leading icon for a node's row in the model tree, as an iconfont key.
  *
  * Deliberately not part of `INode`: a row without it renders exactly as rows always
- * have, so nodes opt in one at a time without the tree knowing the type. `nodeWarning.ts` is the same shape, for the warning badge.
+ * have, so nodes opt in one at a time without the tree knowing the type.
+ * `nodeWarning.ts` is the same shape, for the warning badge.
  */
 export interface INodeIcon {
     readonly icon: string;

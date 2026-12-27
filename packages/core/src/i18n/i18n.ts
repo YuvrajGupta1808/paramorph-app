@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { I18N_KEYS, type I18nKeys } from "./keys";
+import type { I18nKeys } from "./keys";
 
 const I18nId = "chili18n";
 const I18nArgs = new WeakMap<HTMLElement, any[]>();
@@ -58,15 +58,6 @@ export class I18n {
 
     static removeLanguage(language: string) {
         languages.delete(language);
-    }
-
-    static replaceTranslation(key: I18nKeys, translations: { language: string; value: string }[]) {
-        for (const translation of translations) {
-            const local = languages.get(translation.language);
-            if (local) {
-                local.translation[key] = translation.value;
-            }
-        }
     }
 
     static translate(key: I18nKeys, ...args: any[]) {

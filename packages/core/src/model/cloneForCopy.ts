@@ -26,7 +26,8 @@ interface CloneableLike {
  * a `MeshInstanceNode`. A world-space input (a sketch) is cloned in place — a placement
  * would be a ghost transform on it.
  *
- * Plain-object doubles have no `VisualNode` prototype, so they are served by the same fallback chain here instead of in every caller.
+ * Plain-object doubles have no `VisualNode` prototype, so they are served by the same
+ * fallback chain here instead of in every caller.
  */
 export function cloneForCopyNode(node: VisualNode, transform: Matrix4): VisualNode {
     const raw = node as unknown as CloneableLike;

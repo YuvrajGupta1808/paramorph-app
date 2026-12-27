@@ -264,47 +264,6 @@ describe("Ribbon", () => {
         });
     });
 
-    describe("addRibbonCommand", () => {
-        test("should add command to existing tab and group", () => {
-            const ribbon = new Ribbon([], [tab1]);
-
-            ribbon.addRibbonCommand(
-                "ribbon.tab.basic" as any,
-                "ribbon.group.sketch" as any,
-                "command.create.sphere" as any,
-            );
-
-            const group = tab1.groups.find(
-                (g: RibbonGroup) => (g.groupName as string) === "ribbon.group.sketch",
-            );
-            expect(group!.items.length).toBe(2);
-        });
-
-        test("should not throw when tab not found", () => {
-            const ribbon = new Ribbon([], [tab1]);
-
-            expect(() => {
-                ribbon.addRibbonCommand(
-                    "ribbon.tab.nonexistent" as any,
-                    "ribbon.group.sketch" as any,
-                    "command.create.sphere" as any,
-                );
-            }).not.toThrow();
-        });
-
-        test("should not throw when group not found", () => {
-            const ribbon = new Ribbon([], [tab1]);
-
-            expect(() => {
-                ribbon.addRibbonCommand(
-                    "ribbon.tab.basic" as any,
-                    "ribbon.group.nonexistent" as any,
-                    "command.create.sphere" as any,
-                );
-            }).not.toThrow();
-        });
-    });
-
     describe("openTab/closeTab", () => {
         const contextualTab = () =>
             RibbonTab.fromProfile({ tabName: "ribbon.tab.sketch" as any, groups: [], contextual: true });

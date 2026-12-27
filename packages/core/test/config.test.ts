@@ -206,6 +206,11 @@ describe("Config", () => {
     });
 
     describe("readFromStorage", () => {
+        afterEach(() => {
+            Config.instance.navigation3D = "Chili3d";
+            Config.instance.init("config");
+        });
+
         test("should drop a saved setting that no longer exists and keep the others", () => {
             const saved = { navigation3D: "Blender", trustedDomains: ["cdn.example.invalid"] };
             ObjectStorage.default.setValue("testRemovedSetting", saved);
@@ -216,8 +221,6 @@ describe("Config", () => {
             const stored = ObjectStorage.default.value<Record<string, unknown>>("testRemovedSetting");
             expect(Config.instance.navigation3D).toBe("Blender");
             expect(stored).not.toHaveProperty("trustedDomains");
-            Config.instance.navigation3D = "Chili3d";
-            Config.instance.init("config");
         });
 
         test("should call setPrivateValue for each property", () => {
