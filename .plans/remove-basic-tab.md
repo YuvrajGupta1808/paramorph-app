@@ -58,7 +58,7 @@ Simplify, Sew, Repair, Remove Shapes, Explode and the converters replace a part 
 | Split | Features: Split | The pieces stay in one part instead of becoming separate ones, and it takes one cutting face |
 | Common, Cut, Join | Boolean: Intersect, Cut, Fuse | The first part picked must have steps. A part from a STEP file can only be the second one |
 
-Loose curves in space can no longer be drawn by hand. The converters and Curve Projection therefore work on edges that come from Copy Shape, Section or a file.
+Loose curves in space can no longer be drawn by hand. Curve Projection also takes the edges of a sketch. To Wire takes a Parametric Helix, and edges that come from Copy Shape, Section or a file.
 
 ### Parts from a STEP file
 
@@ -93,8 +93,10 @@ The change is one commit on `develop`, so `git revert <commit>` brings the tab b
 
 ## Done when
 
-- A test lists all 77 tools of the former Basic tab. Each one has a button, or a named twin that has one and stands alone.
+- A test lists all 77 tools of the former Basic tab. Each one has a button, or it has none and its named twin has one.
 - A test checks that every key of every mouse style starts a drawing tool with a button, or one of the commands for saving, opening, undo, redo and repeat.
+- A test intersects a Parametric box with a part from a STEP file, compares the volume, and then adds a Fillet.
+- A test checks that the assistant's manual names no tool that lost its button.
 - The type check and all tests pass.
 - In the running app, the first tab is Parametric, the moved tools start from their buttons, and the keys start the twins.
 - No page of the guide names the Basic tab.
