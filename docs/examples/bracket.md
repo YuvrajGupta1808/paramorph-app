@@ -4,7 +4,7 @@ You make an L-shaped bracket with two screw holes, from an empty drawing to a ST
 
 ![The finished bracket](../images/bracket-4.png)
 
-The sizes: a plate of 60 × 40 × 5 mm, a wall that is 5 mm thick and 45 mm high on top of it, an inner round of 5 mm, and two holes of 6 mm.
+The plate is 60 × 40 × 5 mm. On it stands a wall, 5 mm thick and 45 mm high. The inner corner has a round of 5 mm, and the two holes are 6 mm wide.
 
 Each step gives the volume after it. To check yours, use [Measure, Select](../basic/measure.md#select) with the Type Volume.
 

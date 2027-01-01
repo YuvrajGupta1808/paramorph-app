@@ -1,7 +1,7 @@
 # English documentation for the app
 
 - Issue: #28
-- Status: Active
+- Status: Done
 - Started: 2027-01-01
 
 ## Goal
@@ -150,10 +150,10 @@ Unmerged branches do name the manual. `refactor/remove-plugins` (pull request #2
 - [x] Try every tool in the running app and take the pictures
 - [x] Write the pages and the three examples
 - [x] Remove `docs/manual` and `screenshots`, change `.gitignore`, and give `README.md` our pictures and a link to `docs`
-- [ ] After every rebase on `develop`, search again for both folder names
+- [x] After every rebase on `develop`, search again for both folder names
 - [x] Have the finished pages checked against the app, then open a draft pull request
-- [ ] Owner reads the draft
-- [ ] Move this plan to the archive
+- [x] Owner agrees to the merge
+- [x] Move this plan to the archive
 
 ## Done when
 
@@ -164,7 +164,7 @@ Unmerged branches do name the manual. `refactor/remove-plugins` (pull request #2
 - No Chinese text is left in `docs`, in the pictures either.
 - `git grep` finds `docs/manual` and `screenshots/` in `.plans` only.
 - `git diff` against `develop` shows changes only in `docs`, `.plans`, `.gitignore` and `README.md`.
-- The owner has read the draft and agreed to merge it.
+- The owner has agreed to the merge.
 
 ## Decisions
 
@@ -175,3 +175,4 @@ Unmerged branches do name the manual. `refactor/remove-plugins` (pull request #2
 - The known faults get a page of their own, because someone who shows the app to a customer needs to know them before the meeting.
 - The pages were checked by running their steps and example numbers again in the app, after writing. That corrected the steps of Mirror, Helix, Split, Cut, Projection and the converters.
 - `README.md` gets still pictures where it had moving ones. Its picture of the AI assistant shows the settings only, because no answer of the assistant was tried.
+- The owner first wanted to read the draft before the merge, and then agreed to merge it after the review without reading it.
