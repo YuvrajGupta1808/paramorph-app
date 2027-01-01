@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import type { Locale } from "@chili3d/core";
+import { APP_NAME, type Locale } from "@chili3d/core";
 
 export default {
     display: "English",
@@ -19,7 +19,7 @@ export default {
         "ai.contextTrimmed": "Earlier messages are no longer sent to the model.",
         "ai.copy": "Copy",
         "ai.effortDefault": "Default",
-        "ai.emptyAsk": "Or ask how to use Chili3D — e.g. “how do I chamfer an edge?”",
+        "ai.emptyAsk": `Or ask how to use ${APP_NAME} — e.g. “how do I chamfer an edge?”`,
         "ai.emptyExample": "e.g. create a 10×20×5 box, then fillet 2mm",
         "ai.emptyHint": "Create and edit 3D models with natural language",
         "ai.emptyTitle": "AI Modeling Assistant",
@@ -453,7 +453,7 @@ export default {
         "home.videos.recent": "Updates",
         "home.videos.cases": "Case Studies",
         "home.videos.more": "More",
-        "home.welcome": "Welcome to chili3d",
+        "home.welcome": `Welcome to ${APP_NAME}`,
         "home.welcome.subtitle": "Design and model in 3D, right in your browser.",
         "items.header": "Items",
         "items.tool.delete": "Delete",

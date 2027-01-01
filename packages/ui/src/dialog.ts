@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { type DialogButton, I18n, type I18nKeys } from "@chili3d/core";
+import { APP_NAME, type DialogButton, I18n, type I18nKeys } from "@chili3d/core";
 import { button, div } from "@chili3d/element";
 import style from "./dialog.module.css";
 
@@ -64,7 +64,7 @@ function createDialogContent(
 ) {
     return div(
         { className: style.root },
-        div({ className: style.title }, I18n.translate(title) ?? "chili3d"),
+        div({ className: style.title }, I18n.translate(title) ?? APP_NAME),
         div({ className: style.content }, content),
         div({ className: style.buttons }, ...buttons.map((btn) => createDialogButton(btn, closeDialog))),
     );

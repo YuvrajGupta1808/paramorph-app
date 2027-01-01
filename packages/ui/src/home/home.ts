@@ -2,6 +2,8 @@
 // See LICENSE file in the project root for full license information.
 
 import {
+    APP_ICON,
+    APP_NAME,
     CAMERA_FLY_DURATION,
     Constants,
     I18n,
@@ -113,10 +115,10 @@ export class Home extends HTMLElement {
     private logoSection() {
         return div(
             { className: style.logo },
-            svg({ icon: "icon-chili" }),
+            svg({ icon: APP_ICON }),
             div(
                 { className: style.logoText },
-                span({ className: style.wordmark, textContent: "CHILI3D" }),
+                span({ className: style.wordmark, textContent: APP_NAME }),
                 span({ className: style.version, textContent: `v${__APP_VERSION__}` }),
             ),
         );
