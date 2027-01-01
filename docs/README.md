@@ -6,7 +6,7 @@ The app lets you draw solid parts in a web browser and save them as files that a
 
 ## Reading order
 
-1. [The core idea](start/core-idea.md): what the app does, in five minutes
+1. [The core idea](start/core-idea.md): what the app does
 2. [The screen](start/screen.md): what you see and where things are
 3. [Look around and select](start/view-and-select.md): turn the view, click things, type exact sizes
 4. [Example: a bracket](examples/bracket.md): your first part, from an empty drawing to a file

@@ -1,6 +1,6 @@
 # Example: a bracket
 
-You make an L-shaped bracket with two screw holes, from an empty drawing to a STEP file. It takes about ten minutes the first time.
+You make an L-shaped bracket with two screw holes, from an empty drawing to a STEP file.
 
 ![The finished bracket](../images/bracket-4.png)
 
