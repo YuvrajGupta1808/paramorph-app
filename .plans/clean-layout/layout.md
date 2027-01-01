@@ -51,16 +51,20 @@ Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`
 | `packages/ui/src/property/colorPorperty.module.css` | `colorProperty.module.css` |
 | `extenstions` | `extensions` |
 | `handleApplicaionBuilt` | `handleApplicationBuilt` |
+| `heigth` | `height` |
 | `readInputedFiles` | `readSelectedFiles` |
 | `registed`, `stoped` in log texts | `registered`, `stopped` |
 | `totleLength` | `totalLength` |
 
-The four code names are each used inside one file only, so no plugin or macro can reach them. The style file is also named in `colorProperty.test.ts`, which changes with it. None is stored in a saved document. The pull request proves it by opening a document saved before the change.
+The five code names are each used inside one file only, so no plugin or macro can reach them. The style file is also named in `colorProperty.test.ts`, which changes with it. None is stored in a saved document. The pull request proves it by opening a document saved before the change.
 
-These misspellings stay:
+All other misspellings stay. The main ones, with the reason:
 
 - `getComandData` and `transformdFirstShape`, which a plugin or macro can call.
 - `snaped`, in 190 places. Correcting it gave 7 conflicts after 90 days.
-- `canExcute`, `excute`, `heigth`, `hilight` and `ThreeVisulFactory`, which cross several packages or are public in `core`.
+- `canExcute`, which is public in `core`.
+- `excute`, in the names of undo steps. It stands in 33 places in `app` and `parametric`.
+- `hilightEdgeMaterial`. Chili3D's `dev` uses it in a new file, so a new name here would break the build after that update.
+- `ThreeVisulFactory`, which `three` offers to other packages.
 - `SweepedNode`, because saved documents hold that class name.
 - `cpp/src/helps.cpp`, because renaming it would need a new WebAssembly build to prove it.
