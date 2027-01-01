@@ -18,6 +18,8 @@ The app shows one way to build a part: with steps that stay editable. The Basic 
 
 In `packages/web/src/builder/ribbon.ts` the Basic tab leaves `DefaultRibbon`, and its tools without a twin join `ParametricRibbonProfiles`. A twin is a tool in the Parametric or Sketch tab that does the same job for a part with steps. Of the 77 Basic tools, 43 keep a button and 34 have a twin.
 
+A first build on a local branch gave the widths and the results below. Its code, tests and texts come with the second step.
+
 ### Tools that keep a button
 
 | Tools | Place in the Parametric tab |
@@ -51,15 +53,16 @@ Simplify, Sew, Repair, Remove Shapes, Explode and the converters replace a part 
 | Box, Sphere, Cylinder, Cone, Helix, Loft | Create: the same name | |
 | Extrude, Revolve | Create: the same name | Take a sketch, and Extrude also a flat face of a part with steps. They refuse loose lines and curved faces |
 | Sweep | Create: Sweep | Needs a closed profile and a path on one object |
-| Fillet, Chamfer, Shell, Remove Feature | Features: the same name | |
-| Split | Features: Split | Keeps one part and takes one cutting face |
-| Common, Cut, Join | Boolean: Intersect, Cut, Fuse | |
+| Fillet, Chamfer | Features: the same name | Take only the edges of a part with steps. Corners of flat shapes and lines need the Sketch tools |
+| Shell, Remove Feature | Features: the same name | |
+| Split | Features: Split | The pieces stay in one part instead of becoming separate ones, and it takes one cutting face |
+| Common, Cut, Join | Boolean: Intersect, Cut, Fuse | The first part picked must have steps. A part from a STEP file can only be the second one |
 
 Loose curves in space can no longer be drawn by hand. The converters and Curve Projection therefore work on edges that come from Copy Shape, Section or a file.
 
 ### Parts from a STEP file
 
-The Features tools refuse an imported part, and the Basic tools that accepted it have no button any more. There is a way around it: draw a Parametric box larger than the part and intersect it with the part. The result has the same shape and a list of steps, so Fillet, Hole, Shell and Split accept it. A new test does this with a real STEP file, and it works in the running app. The guide's example about a customer's part is rewritten to it.
+The Features tools refuse an imported part, and the Boolean tools refuse it as the first pick. The Basic tools that accepted it lose their button. There is a way around it: draw a Parametric box larger than the part, click Intersect, and pick the box first and the part second. The result has the same shape and a list of steps, so the Features and Boolean tools accept it. A new test will do this with a real STEP file. In the first build it worked in the running app, with Fillet as the next step. The guide's example about a customer's part will be rewritten to it.
 
 ### Shortcut keys
 
@@ -70,10 +73,11 @@ Today most keys start Basic tools, whichever tab is open, and the Basic Fillet d
 
 ### Other places
 
-- `get_ribbon`, the tool that tells the assistant where buttons are, lists the Basic tools as commands without a button. Its description, and the assistant's manual, now say never to send a person to one of those. The manual names the Parametric Remove Feature instead of the Basic one.
+- `get_ribbon`, the tool that tells the assistant where buttons are, lists the Basic tools as commands without a button. Its description, and the assistant's manual, will say never to send a person to one of those. The manual will name the Parametric Remove Feature instead of the Basic one.
 - The label `ribbon.tab.basic` stays, so a plugin that adds a button to that tab gets a tab with a name.
-- `README.md` and `packages/README.md` say that many Basic tools have no button.
-- The guide of #30 changes in the same pull request, so this waits until #30 is merged. In `docs/basic/`, `draw-lines.md` and `boolean.md` go. The other pages lose the sections of the tools without a button and join the Parametric part. `start/parametric-or-basic.md` goes. Every other page that names the tab or its keys is corrected, `start/shortcuts.md` and `known-problems.md` included.
+- `README.md` and `packages/README.md` will say that many Basic tools have no button.
+- The Chinese manual in `docs/manual` needs no change, because #30 deletes it.
+- The guide of #30 changes in the same pull request, so the second step waits until #30 is merged. In `docs/basic/`, `draw-lines.md` and `boolean.md` go. The other pages lose the sections of the tools without a button and join the Parametric part. `start/parametric-or-basic.md` goes. Every other page that names the tab or its keys is corrected, `start/shortcuts.md` and `known-problems.md` included.
 - In `paramorph-studio`, FORK-7 (direct modeling) in `docs/product-requirements.md` changes in its own pull request.
 
 ### How to take it back
@@ -83,7 +87,7 @@ The change is one commit on `develop`, so `git revert <commit>` brings the tab b
 ## Steps
 
 - [x] This plan
-- [ ] Ribbon, keys, tests, assistant's texts, both READMEs and the guide, in one pull request after the six changes of `own-name-and-first-cuts.md`
+- [ ] `refactor/remove-basic-tab`: ribbon, keys, tests, assistant's texts, both READMEs and the guide, after the six changes of `own-name-and-first-cuts.md`. It is not named `feature/`, because such a branch has to change the plan
 - [ ] FORK-7 in `paramorph-studio`
 - [ ] New pictures for the guide, together with those of `own-name-and-first-cuts.md`, and this plan to `.plans/archive/`
 
