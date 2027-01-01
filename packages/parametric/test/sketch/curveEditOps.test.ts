@@ -743,10 +743,10 @@ describe("trimEntity on the curve families", () => {
             expect(preview).toBeDefined();
             const removed = polylinePointsOf(preview!);
             expect(removed.length).toBeGreaterThan(2);
-            // the drawn piece's ends ride the sampled-arclength inversion (parameterAtLength's
-            // own note: the pieces drawn from it share the tolerance), so they sit within
-            // ~1e-2 of the Newton-exact crossings the op itself cuts at — and the piece
-            // passes through the click's neighbourhood
+            // the drawn piece's ends ride the sampled-arclength inversion
+            // (supportParameterAtLength), so they sit within ~1e-2 of the Newton-exact
+            // crossings the op itself cuts at — and the piece passes through the click's
+            // neighbourhood
             nearPoint(removed[0], [2, 3.2], 1e-2);
             nearPoint(removed[removed.length - 1], [8, 3.2], 1e-2);
             nearPoint(removed[Math.floor(removed.length / 2)], [5, 5], 1e-2);

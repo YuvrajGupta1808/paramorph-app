@@ -1180,9 +1180,7 @@ export function sampleEntity(entity: CurveEntity, segments?: number): [number, n
 /**
  * The density the drawn curve's length is measured at — `entityArcLength`, and the full turn a
  * closed support wraps by. Those two have to agree: a step back from a seam is the same place as
- * a full turn forward only when the turn was measured the way the length was. The walks that
- * only *invert* an arclength keep their own, coarser density (`adapterLength`, 64): they read a
- * length handed to them, so where they land is a question of resolution rather than agreement.
+ * a full turn forward only when the turn was measured the way the length was.
  */
 const ARCLENGTH_SEGMENTS = 128;
 

@@ -8,7 +8,6 @@ Nothing in the app, the plugins, the scripts or the build uses what this part de
 | --- | --- | --- |
 | Fuse shape and its tests | `packages/app/src/bodys/fuse.ts`, `packages/app/test/bodys/fuse.test.ts` | The Join command uses `boolean.ts` |
 | Old outline drawing | `packages/three/src/outlinePass.js` | No import |
-| A picture of dots | `packages/three/src/texture_points.jpg` | No file names it |
 | Empty button file and its style | `packages/ui/src/ribbon/ribbonToggleButton.ts`, `.module.css` | No import. The real button is in `ribbonButton.ts` |
 | Script that adds file headers | `scripts/add_copyright.mjs` | No command or workflow runs it |
 | Dependencies `@types/jszip` and `three-mesh-bvh` | `package.json`, `packages/three/package.json`, `package-lock.json` | `jszip` has its own types, and nothing imports the other |
@@ -18,7 +17,7 @@ Nothing in the app, the plugins, the scripts or the build uses what this part de
 Exports:
 
 - `app`: `CreateNodeCommand`
-- `core`, types only: `AnnotationOptions`, `CollectionAction`, `IEditor`, `ViewportsType`, `VisualGroup`
+- `core`, types only: `AnnotationOptions`, `CollectionAction`, `IEditor`, `SurfaceType`, `ViewportsType`, `VisualGroup`
 - `parametric`: `cloneSketchData`, `isGarlicInitialized`, `samplePiece`
 - `three`: `hilightDashedEdgeMaterial`
 - `wasm`: `getActualShape`, `getSurfaceType`, `OccBoundedSurface`, `toAx1`, `toAx2`, `toVec`
@@ -29,6 +28,7 @@ A type does not exist at run time, so no plugin or macro can call one.
 
 - `pointAtLength` in `parametric`, and `forgetOutline` and `MAX_FONT_BYTES` in `core`: tests use them to check code that stays.
 - `IComplexCurve` in `core`: a script names it.
+- `packages/three/src/texture_points.jpg`, a picture of dots that no file names. The reviewer cannot read a picture, so its deletion waits for the owner.
 - Unused imports in tests and plugins. Removing them in tests gave 5 conflicts after 90 days, and issue #25 deletes the plugins. The import of `AnnotationOptions` in `annotation.test.ts` is the exception, because it goes with the type.
 
 ## Saved files
