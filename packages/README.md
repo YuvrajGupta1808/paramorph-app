@@ -34,9 +34,9 @@ Apart from these, a package imports another by its name, for example `import { X
 
 ## Inside `parametric`
 
-A parametric part saves no finished shape. It saves an ordered list of steps, called features, and replays them from top to bottom after each change. An edit to an early step therefore rebuilds everything after it. A part that is not in use catches up when it is used again.
+A parametric part saves no finished shape. It saves an ordered list of steps, called features, and replays them from top to bottom after each change. An edit to an early step therefore rebuilds everything after it. A part outside the object tree, such as a deleted one, is not rebuilt unless an instance of it is still in the tree. It catches up when it comes back, for example through undo.
 
-Most of the package answers one question: after a rebuild, which face or edge is the one the user picked before? The kernel's history gives each face and edge a stable ID, and later steps store that ID in an `EdgeRef` or a `ProfileRef`. The timeline decides which version of a shape such a reference means.
+Most of the package answers one question: after a rebuild, which face or edge is the one the user picked before? The kernel's history gives a face or an edge a stable ID where it can. An `EdgeRef` or a `ProfileRef` stores its geometry, and the ID when there is one. Without an ID, the later step finds the face or edge by its geometry. The timeline decides which version of a shape such a reference means.
 
 `src/parametricBodyNode.ts` is the part itself: it holds the steps and replays them. Next to it, `src/plane` holds the planes that a user adds, and `src/program` builds sketches and steps from a list in JSON, which is how the assistant makes a parametric part. `src/variableSync.ts` and `src/nodeWatch.ts` notice when a variable or another object changes that a part depends on.
 
@@ -44,17 +44,17 @@ Three folders are large. Their files belong together like this:
 
 ### `src/features`: the steps
 
-| Group                                   | Files                                                                                                                                                                                                 |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The base of every step                  | `bodyTimeline`, `feature`, `featureDependencies`                                                                                                                                                      |
-| Used by several steps                   | `hostSpace`, `neutralPlane`, `operation`, `sweepGeometry`, `sweepTracked`                                                                                                                             |
-| Extrude                                 | `extrude`, `extrudeDraft`, `extrudeEnd`, `extrudeToFace`, `pressPull` (an extrude that starts from a face)                                                                                            |
-| Other steps that add or cut material    | `boolean`, `helix`, `hole`, `holeStandards`, `loft`, `primitive`, `revolve`, `rib`, `ribChain`, `sweep`, `thicken`, `thickenTracked`                                                                  |
-| Steps that change what is already there | `draft`, `draftTracked`, `edgeCorner` (fillet and chamfer), `offsetFace`, `removeFeature`, `sew`, `shell`, `shellTracked`, `split`                                                                    |
-| The step that moves the part            | `transform`                                                                                                                                                                                           |
-| Copies                                  | `mergeCopies`, `mirror`, `pattern`, `patternPath`                                                                                                                                                     |
-| Sketch outlines used by a step          | `profileBuilder`, `profileEntities`, `profileGeometry`, `profileMatcher`, `profileRef`, `profileSeeds`                                                                                                |
-| Finding the same face or edge again     | `annotationAssociation`, `bodyTracking`, `edgeMatcher`, `edgeRef`, `historyCompletion`, `idDiagnostics`, `nodeRefRemap`, `operationIds`, `refGeometry`, `sourceFaceMatcher`, `trackedId`, `vertexRef` |
+| Group                                   | Files                                                                                                                                                                                 |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The base of every step                  | `bodyTimeline`, `feature`, `featureDependencies`                                                                                                                                      |
+| Used by several steps                   | `hostSpace`, `neutralPlane`, `operation`, `sweepGeometry`, `sweepTracked`                                                                                                             |
+| Extrude                                 | `extrude`, `extrudeDraft`, `extrudeEnd`, `extrudeToFace`, `pressPull` (an extrude that starts from a face)                                                                            |
+| Other steps that add or cut material    | `boolean`, `helix`, `hole`, `holeStandards`, `loft`, `primitive`, `revolve`, `rib`, `ribChain`, `sweep`, `thicken`, `thickenTracked`                                                  |
+| Steps that change what is already there | `draft`, `draftTracked`, `edgeCorner` (fillet and chamfer), `offsetFace`, `removeFeature`, `sew`, `shell`, `shellTracked`, `split`                                                    |
+| The step that moves the part            | `transform`                                                                                                                                                                           |
+| Copies                                  | `mergeCopies`, `mirror`, `nodeRefRemap`, `pattern`, `patternPath`                                                                                                                     |
+| Sketch outlines used by a step          | `profileBuilder`, `profileEntities`, `profileGeometry`, `profileMatcher`, `profileRef`, `profileSeeds`                                                                                |
+| Finding the same face or edge again     | `annotationAssociation`, `bodyTracking`, `edgeMatcher`, `edgeRef`, `historyCompletion`, `idDiagnostics`, `operationIds`, `refGeometry`, `sourceFaceMatcher`, `trackedId`, `vertexRef` |
 
 ### `src/commands`: the tools that create the steps
 
@@ -69,26 +69,26 @@ A file whose name ends in `Command` is a tool. Most tools create the step in the
 
 The other files help the tools:
 
-| Group                             | Files                                                                                                     |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Dragging and preview              | `axisDragHandler`, `draftDrag`, `extrudeDragStep`, `previewConfirmHandler`                                |
-| Cut, join and intersect           | `booleanPreview`, `booleanTargets`, `intersectingBody`                                                    |
-| Holes                             | `holeCenterPickHandler`, `holeFace`                                                                       |
-| Patterns                          | `patternSession`, `patternSources`                                                                        |
-| Picking                           | `bridgedRound`, `pickSettled`, `primitivePick`, `profileFaceSort`, `selectBodyFacesStep`, `splitToolStep` |
-| Press-pull                        | `pressPullStep`, `sketchPressPull`                                                                        |
-| Picking a lost face or edge again | `reselectSession`                                                                                         |
+| Group                             | Files                                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------------------ |
+| Dragging and preview              | `axisDragHandler`, `draftDrag`, `extrudeDragStep`, `previewConfirmHandler`                 |
+| Cut, join and intersect           | `booleanPreview`, `booleanTargets`, `intersectingBody`                                     |
+| Holes                             | `holeCenterPickHandler`, `holeFace`                                                        |
+| Patterns                          | `patternSession`, `patternSources`                                                         |
+| Picking                           | `bridgedRound`, `primitivePick`, `profileFaceSort`, `selectBodyFacesStep`, `splitToolStep` |
+| Press-pull                        | `pickSettled`, `pressPullStep`, `sketchPressPull`                                          |
+| Picking a lost face or edge again | `reselectSession`                                                                          |
 
 ### `src/sketch`: 2D sketches
 
 The tools are in `commands`, and the editor is in `editor`. The other files:
 
-| Group                   | Files                                                                                                                                  |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| The sketch and its data | `entityLayout`, `sketchError`, `sketchModel`, `sketchNode`, `sketchRollback`                                                           |
-| Solving rules and sizes | `autoConstraints`, `dimensionInference`, `garlic`, `solver`, `solverEntities`, `typedDimension`                                        |
-| Edits                   | `arrayOps`, `breakOps`, `cornerOps`, `entityEditOps`, `extendOps`, `mirrorOps`, `offsetOps`, `previewTypes`, `transformOps`, `trimOps` |
-| Curves                  | `curveEval`, `curveGeometry`, `curveMesh`                                                                                              |
-| Links to other parts    | `externalEntities`, `externalRef`, `planeRef`, `shapeSource`, `sourceTimeline`                                                         |
-| Text                    | `sketchText`, `textFusion`                                                                                                             |
-| The Sketch tab          | `ribbon`                                                                                                                               |
+| Group                   | Files                                                                                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The sketch and its data | `entityLayout`, `sketchError`, `sketchModel`, `sketchNode`, `sketchRollback`                                                                                  |
+| Solving rules and sizes | `autoConstraints`, `dimensionInference`, `garlic` (loads the constraint solver, whose built files are in `lib`), `solver`, `solverEntities`, `typedDimension` |
+| Edits                   | `arrayOps`, `breakOps`, `cornerOps`, `entityEditOps`, `extendOps`, `mirrorOps`, `offsetOps`, `previewTypes`, `transformOps`, `trimOps`                        |
+| Curves                  | `curveEval`, `curveGeometry`, `curveMesh`                                                                                                                     |
+| Links to other parts    | `externalEntities`, `externalRef`, `planeRef`, `shapeSource`, `sourceTimeline`                                                                                |
+| Text                    | `sketchText`, `textFusion`                                                                                                                                    |
+| The Sketch tab          | `ribbon`                                                                                                                                                      |
