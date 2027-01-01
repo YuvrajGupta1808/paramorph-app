@@ -50,7 +50,7 @@ Rules:
 - A blind hole keeps the place of its floor. When the face that it opens on moves, it gets deeper or shallower by the same way, and the receipt lists that under "changed along with it". In the tables the blind hole gets 8 mm deep when the top moves up by 3, and 3 mm when it moves down by 2.
 - A cylinder that cuts is exactly as long as the hole. A longer one can cut into another wall of the part.
 - Afterwards the faces on one surface are merged. The merged shape is taken only when it is valid and has the same volume. Otherwise the unmerged one is taken, which is right too and only shows an extra line.
-- A hole is a full circle: all inward cylinder faces with the same axis and the same diameter together.
+- A hole is a full circle: all inward cylinder faces with the same axis and the same diameter that also touch each other. Two holes in a line through separate walls are two holes, so a cut never runs through what is between them.
 - To fill a blind hole, its wall and its floor are removed together.
 - A face is movable when it is flat and every face that touches it is at a right angle to it. Rounded upright corners are fine. A face with a rounded or slanted edge is not movable.
 - A face that the engine reports as part of a larger surface (`OccRectangularSurface`) is described by the surface under it.
@@ -62,6 +62,7 @@ A worker is a second thread in the browser, and the app can stop it. The preview
 - The app gives the part to the worker as BREP text, the geometry engine's own file format. The worker sends the new part back the same way.
 - The worker measures the new part after reading its own text again, so what is measured is what the preview shows.
 - After 30 seconds the app stops it, and the try counts as `timeLimit`.
+- After the time limit, and after every error that the engine throws, the app ends the worker and starts a new one before the next try. An error inside the engine can leave it dead, although it looks like a normal failed result.
 - The rest of the code sees only an interface. The tests in CI use one without a second thread, because they run in Node and not in a browser. The real worker is tried by hand in the last step.
 
 A short trial in a temporary folder comes before core's change request is built. If the engine does not run in a worker, this plan changes first.
@@ -154,13 +155,15 @@ With `npm test`, which uses the real geometry engine:
 | Measure | A stepped hole and a countersink are found and are not editable. A face with a rounded edge is not movable, and neither is the end face of the rounded plate |
 | Measure | The two holes near another wall in the bracket: the other wall is not touched |
 | Measure | A merge that breaks the shape is not taken |
-| Measure | Each of the four problems that the app [reports to core](https://github.com/YuvrajGupta1808/paramorph-core/blob/develop/.plans/part-changes/ai-loop.md#tries): `geometryFailed`, `notOneSolid`, `timeLimit` and `tooManyFaces`. After a time limit the next change works |
+| Measure | Each of the four problems that the app [reports to core](https://github.com/YuvrajGupta1808/paramorph-core/blob/develop/.plans/part-changes/ai-loop.md#tries): `geometryFailed`, `notOneSolid`, `timeLimit` and `tooManyFaces`. After a time limit and after a crash of the engine the next change works |
+| Measure | A U-shaped part with two holes in a line, in separate walls: two holes are found, and changing one leaves the other and everything between them as it was |
 | Measure | One STEP file from another CAD program, with a license that allows it and its source noted |
-| Panel | The app's caller runs against a fake server with core's example files: each step that the server can send, each code, no connection, a wrong answer, and no answer within 130 seconds. That limit is longer than the server's 120, so the app shows the server's reason and not its own |
+| Panel | The app's caller runs against a fake server with core's example files: each step that the server can send, each code, no connection, a wrong answer, and no answer within 130 seconds. That limit is longer than the server's, so the app shows the server's reason and not its own |
 | Panel | After Reject, after an error and after stopping, the saved file is the same as before |
 | Panel | A part that was changed while the AI worked keeps that change, and no preview opens |
 | Panel | Each part that the preview would refuse is refused before a request goes out |
 | Panel | An AI text with HTML in it is shown as text. Without the setting there is no panel and no request |
+| Panel | Without a name of the AI company from the server, the button is off and no request with the words or the sizes goes out |
 
 The app's CI runs only the tests and no type check of its own. So for "Measure" and "Panel" the builder also runs `npm run build`, which finds a wrong use of core's types.
 
