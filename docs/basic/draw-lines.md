@@ -156,7 +156,7 @@ Press Enter instead of step 3 to leave the chain open.
 
 ## Text
 
-**What it does:** writes letters as flat shapes.
+**What it does:** writes letters as solid shapes.
 
 **When you need it:** a name or a number on a part.
 
@@ -165,7 +165,8 @@ Press Enter instead of step 3 to leave the chain open.
 1. Click the group name Sketch and choose Text.
 2. Type the words and the Height in the panel.
 3. Click where the text starts, then click the direction in which it runs.
+4. Move the pointer up, type the depth and press Enter.
 
-With Place by set to Following a Path, click a curve instead, and the letters follow it.
+With Place by set to Following a Path, click a curve in step 3 instead, and the letters follow it. The depth comes after that too.
 
-**Example:** "TOP" with Height `10`, then [Extrude](draw-solids.md#extrude) by 1 for raised letters.
+**Example:** "TOP" with Height `10` and a depth of `1` gives letters that stand 1 mm high.

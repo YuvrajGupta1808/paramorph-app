@@ -18,7 +18,7 @@ These tools are in the group Modify of the tab Basic. Click the group name Modif
 
 **When you need it:** to look inside a part, or to replace a bad face in an imported part.
 
-**Steps:** click Remove Shapes, click the face and press Enter.
+**Steps:** click Remove Shapes, click the part, click the face and press Enter.
 
 **Example:** without its top face, a box is an open carton without wall thickness.
 

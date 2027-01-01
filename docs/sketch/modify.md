@@ -36,7 +36,7 @@ These tools change lines that are already in the sketch.
 
 1. Click Offset.
 2. Click every line of the outline.
-3. Type the Distance in the panel. For a closed outline, a positive number goes outward and a negative number goes inward.
+3. Type the Distance in the panel. The red line shows where the new outline will be. If it is on the wrong side, put a minus in front of the number.
 4. Press Enter.
 
 ![Offset of a rectangle by 5 mm. The new outline is red](../images/sketch-offset.png)

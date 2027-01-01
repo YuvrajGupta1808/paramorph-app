@@ -9,10 +9,12 @@ Save your work as a `.cd` file, and export a `.step` file for everybody else. Do
 | Send the part to a factory | Export | A `.step` file with the shape only |
 | Use a part from somebody else | Import | The part in your drawing |
 
-**Watch out:** there are two ways to lose work.
+**Watch out:** there are four ways to lose work.
 
 - Save Document keeps the drawing **inside this browser only**. If you clear the browser data, it is gone. Use Save To File for anything that matters.
-- When you close a drawing with changes, the app asks "Do you want to save the changes?". **Cancel closes it without saving.** Click OK to save.
+- When you close a drawing, the app always asks "Do you want to save the changes to undefined 1?", with the name of your drawing. **Cancel closes it without saving.** Click OK to save.
+- The `×` on a card under Recent Projects deletes the saved drawing itself, after one question. It does not only tidy the list.
+- A `.cd` file belongs to the drawing it was saved from. If you open an older `.cd` file and click Save Document, it replaces the newer drawing in this browser. Before you open an old file, save the newer drawing with Save To File.
 
 ## New Document
 

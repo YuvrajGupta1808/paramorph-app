@@ -19,7 +19,7 @@ Here only one number changed: Length, from 60 to 90. The rounded edge and the ho
 | Remembers the steps | Yes, under Properties, Features | No |
 | Change a size later | Type a new number in the step | Only on an untouched box, cylinder or similar. After Fillet, Cut and so on, make it again |
 | Drawing flat shapes | In a sketch, with rules and sizes | As loose lines in space |
-| Works on a STEP file from a customer | Only partly: Fillet, Shell, Hole and Press Pull do not accept it | Yes |
+| Works on a STEP file from a customer | Only partly: none of the tools in the group [Features](../parametric/features.md) accepts it | Yes |
 | Named sizes (variables) | Yes | No |
 | Good for | Parts you design and will change | Imported parts, quick one-off shapes, repairs |
 

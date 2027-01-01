@@ -4,7 +4,7 @@
 
 **What it does:** opens a window with all rules and sizes of the sketch.
 
-**When you need it:** a line does not move and you do not know why, or lines turn yellow because two rules are against each other.
+**When you need it:** a line does not move and you do not know why, or a sign or size turns yellow or red. Yellow is a rule too many. Red is against another rule.
 
 **Steps:**
 

@@ -12,7 +12,7 @@ Every tool works in the same way:
 
 1. Click the button.
 2. Click the lines or points that the status bar asks for.
-3. Press Esc when you are done.
+3. The tool stops by itself. Click the button again for the next rule. Do not press Esc now: that closes the sketch.
 
 If the message "Constraint already exists" appears, the rule is already there and you can go on.
 

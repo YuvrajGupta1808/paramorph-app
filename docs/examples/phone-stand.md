@@ -48,12 +48,12 @@ Volume: 78120.
 
 1. Turn the view until you see the front of the lip.
 2. Click Hole and click the front face of the lip.
-3. In the panel, type `10` in Diameter and `10` in Depth.
-4. Click the middle of the lip and press Enter.
+3. In the panel, type `8` in Diameter and `10` in Depth.
+4. Click a place halfway along the lip and about 11 mm above the bottom. That is a little above the middle of its height. Press Enter.
 
 The lip is only 6 mm thick, so this hole goes through it but not into the slanted wall.
 
-Volume: 77648.76.
+Volume: 77818.41. If yours is smaller, the hole is too low and also cuts into the base. Press Undo and make the hole again, a little higher.
 
 ## 4. Round the front edge
 
@@ -61,7 +61,7 @@ Volume: 77648.76.
 2. Click the upper front edge of the lip.
 3. Type `2` in the field Radius and press Enter.
 
-Volume: 77590.01.
+Volume: 77758.32.
 
 **Watch out:** we once clicked both upper edges of the lip at the same time and got the message "Fillet Error: RuntimeError: Aborted". Nothing was lost. Round one edge at a time.
 
@@ -71,7 +71,7 @@ Volume: 77590.01.
 2. Click Save To File.
 3. Click Export, choose `.step`, click the stand and press Enter.
 
-We imported `Phone stand.step` again, and the volume was the same: 77590.01.
+We imported `Phone stand.step` again, and the volume was the same: 77758.32.
 
 ## Make it fit another phone
 

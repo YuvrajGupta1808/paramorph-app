@@ -22,7 +22,7 @@ The buttons at the right edge, from top to bottom:
 - Orthographic: parallel lines stay parallel, like in a technical drawing. Good for checking sizes.
 - Perspective: things further away look smaller, like in a photo.
 - Fit Content: shows the whole drawing.
-- Zoom In and **Zoom Out**.
+- Zoom In and Zoom Out.
 
 ## Display modes
 
@@ -57,7 +57,7 @@ Do not try to hit a size with the mouse. Click the start, move the pointer in th
 | --- | --- | --- |
 | `60` Enter | 60 mm in the direction of the pointer | Length of a line |
 | `60,40` Enter | 60 mm by 40 mm | Size of a rectangle |
-| `#0,0,0` Enter | An exact place in the drawing. Works in the Basic tab | First corner at the origin |
+| `#0,0,0` Enter | An exact place in the drawing. Works in the Basic tab, and for the first point in a sketch | First corner at the origin |
 
 For a tool with a number field in its panel, such as the Parametric Fillet, click that field and type there. Numbers typed in the drawing are ignored by those tools.
 

@@ -2,7 +2,7 @@
 
 These five tools turn simple shapes into higher ones: lines into an outline, an outline into a surface, surfaces into a solid. You need them mostly to repair drawings from other programs.
 
-To Wire asks for the lines after you click it. The other four work on what is **already selected**: select first, then click the button. Without a selection they say "No selected". Hold Shift to click more than one part.
+All five use what is selected. Without a selection they ask for the parts: click them, hold Shift for more, and press Enter.
 
 ## To Wire
 

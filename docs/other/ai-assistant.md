@@ -33,7 +33,8 @@ It does not work out of the box. You need an API key from an AI company, which i
 **Watch out:**
 
 - The panel opens by itself when you start, and covers part of the drawing. Click Cancel, then the `×`.
-- The key is not saved. You enter it again after you close the browser. This is on purpose, so that nobody else can use it.
+- The app itself forgets the key when you close or reload the page. The browser may ask to save it as a password. Do not accept this on a computer that others use.
+- The chat is saved with the drawing, also in the `.cd` file. Everybody you send this file to can read it. Send a `.step` file if you do not want that.
 - Your drawing and your words go to the AI company you choose. Ask the customer before you use it on a secret part.
 - Never show your key to others, also not in a screenshot.
 - Gemini is not in the list of providers.

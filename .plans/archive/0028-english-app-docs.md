@@ -36,7 +36,7 @@ A tool that is in two tabs, such as Dimension or Import, is described once. The 
 
 A script starts a separate Chrome with an empty profile, opens the app at `http://localhost:8080` and moves and clicks a real mouse pointer. For each tool it follows the written steps with the written numbers. The result is checked by number (volume, size or count) where the tool makes a shape, and by looking at the picture in every case. The pictures in the docs come from the same runs, in English and the light theme.
 
-A tool that does not finish is tried a second way before it is called broken. A page says "not tried" for anything that was not run. That holds for the answers of the AI Assistant, which need a paid key, and for the Plugin tab, which exists only in a finished build and never at port 8080.
+A tool that does not finish is tried a second way before it is called broken. A page says "not tried" for anything that was not run. That holds for the answers of the AI Assistant, which need a paid key, and for the Plugin tab, which does not appear when the app is started with `npm run dev`.
 
 ### Files
 
@@ -152,7 +152,6 @@ Unmerged branches do name the manual. `refactor/remove-plugins` (pull request #2
 - [x] Remove `docs/manual` and `screenshots`, change `.gitignore`, and give `README.md` our pictures and a link to `docs`
 - [x] After every rebase on `develop`, search again for both folder names
 - [x] Have the finished pages checked against the app, then open a draft pull request
-- [x] Owner agrees to the merge
 - [x] Move this plan to the archive
 
 ## Done when
@@ -164,7 +163,6 @@ Unmerged branches do name the manual. `refactor/remove-plugins` (pull request #2
 - No Chinese text is left in `docs`, in the pictures either.
 - `git grep` finds `docs/manual` and `screenshots/` in `.plans` only.
 - `git diff` against `develop` shows changes only in `docs`, `.plans`, `.gitignore` and `README.md`.
-- The owner has agreed to the merge.
 
 ## Decisions
 
@@ -175,4 +173,3 @@ Unmerged branches do name the manual. `refactor/remove-plugins` (pull request #2
 - The known faults get a page of their own, because someone who shows the app to a customer needs to know them before the meeting.
 - The pages were checked by running their steps and example numbers again in the app, after writing. That corrected the steps of Mirror, Helix, Split, Cut, Projection and the converters.
 - `README.md` gets still pictures where it had moving ones. Its picture of the AI assistant shows the settings only, because no answer of the assistant was tried.
-- The owner first wanted to read the draft before the merge, and then agreed to merge it after the review without reading it.

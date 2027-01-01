@@ -5,6 +5,7 @@ Read this page before you show the app to somebody. We found these problems when
 ## You can lose work
 
 - Save Document keeps the drawing in this browser only, and Cancel at the question when you close a drawing throws your changes away: [Files](start/files.md)
+- The `×` under Recent Projects deletes a saved drawing, and an older `.cd` file can replace a newer drawing: [Files](start/files.md)
 - The Basic Fillet deletes all steps of a parametric part without a warning: [Parametric or Basic](start/parametric-or-basic.md#same-name-different-tool)
 - Pipe is thrown away when you press Enter: [Pipe](basic/draw-solids.md#pipe)
 - Undo after a measurement takes back your real work: [Measure](basic/measure.md#length)
@@ -13,7 +14,7 @@ Read this page before you show the app to somebody. We found these problems when
 
 - Arc TTR draws the wrong arc: [Arc TTR](basic/draw-lines.md#arc-ttr)
 - Dragging a step to another place does nothing: [The list of steps](parametric/feature-list.md#the-rollback-bar)
-- Fillet, Shell, Hole and Press Pull in Parametric do not accept imported parts: [Features](parametric/features.md)
+- None of the tools in the group Features accepts an imported part: [Features](parametric/features.md)
 - R then O in the Revit style starts the wrong tool: [Shortcuts](start/shortcuts.md#mouse-styles)
 
 ## Wrong numbers
@@ -33,7 +34,6 @@ Read this page before you show the app to somebody. We found these problems when
 - Fuse of parts that do not touch can give an empty part: [Fuse](parametric/boolean.md#fuse)
 - Some points must be clicked and cannot be typed: [3-Point Arc](basic/draw-lines.md#3-point-arc), [Ellipse](sketch/draw.md#ellipse)
 - A 2-Point Arc with no height gives an error: [2-Point Arc](basic/draw-lines.md#2-point-arc)
-- Offset goes inward in Basic and outward in a sketch: [Offset](basic/tools.md#offset)
 - Imported parts lose their name, IGES files arrive as loose faces, and damaged files give a misleading message: [Import](start/files.md#import)
 - The app cannot open its own `.ply` and `.obj` files: [Export](start/files.md#export)
 - The app still says Chili3D, and some parts are in Chinese: [Extras](other/extras.md)
@@ -41,6 +41,6 @@ Read this page before you show the app to somebody. We found these problems when
 ## Not tried
 
 - The answers of the AI Assistant, because they need a paid key: [AI Assistant](other/ai-assistant.md)
-- The Plugin tab, because it is not there at this address: [Extras](other/extras.md#plugin-tab)
+- The Plugin tab, because it does not appear when the app is started with `npm run dev`: [Extras](other/extras.md#plugin-tab)
 - The option Up to vertex of Extrude: [Extrude](parametric/create.md#extrude)
 - Repair Shape on a broken file: [Repair Shape](basic/tools.md#repair-shape)

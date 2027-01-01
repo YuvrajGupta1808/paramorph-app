@@ -4,13 +4,13 @@ These parts of the app are not needed to make a part. They come from Chili3D, th
 
 ## Performance Test
 
-This is the only button in the tab Manager. It fills the drawing with 8000 shapes to test the speed of the computer, and shows a message when it is done. In our test the app stood still for about 5.5 seconds.
+This is the only button in the tab Manager. It opens a new drawing with 8000 shapes to test the speed of the computer, and shows a message when it is done. It is a tool for programmers.
 
-**Watch out:** do not click it in a drawing you want to keep. It is a tool for programmers.
+**Watch out:** the app stands still for some seconds, about 5.5 in our test. Close the new drawing afterwards.
 
 ## Plugin tab
 
-A plugin is a small extra program inside the app. The tab Plugin and its two buttons appear only in a finished, published build. They never appear at `http://localhost:8080`, so we did not try them.
+A plugin is a small extra program inside the app. The tab Plugin and its two buttons appear only in a finished build, such as the one Docker makes. They do not appear when the app is started with `npm run dev`. We tested it that way, so we did not try them.
 
 ## Wechat
 

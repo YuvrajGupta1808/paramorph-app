@@ -7,10 +7,10 @@ These tools draw flat lines in an open sketch. To open one, see [New Sketch](../
 Three things to know first:
 
 - Zoom in until your part fills the screen. Very short lines are refused when you are far away.
-- Click the first point. In a sketch, the first point cannot be typed. Snap helps you hit the origin, which is where the red and the green line cross.
+- Click the first point, or type its place in the drawing, such as `#0,0,0` for the origin. The origin is where the red and the green line cross, and Snap helps you hit it. Only Point and Text need a click.
 - Type the sizes. A typed size becomes a [dimension](dimensions.md), and you can change it later.
 
-Blue lines can still move. Black lines are fixed by sizes and rules. Yellow lines have a rule too many. The status bar shows how much can still move, such as "Degrees of freedom: 3". "Fully constrained" means that nothing can move by accident. A sketch does not have to be fully constrained, but it is safer.
+Blue lines can still move. Black lines are fixed by sizes and rules. A yellow sign or size is a rule too many. A red one is against another rule. The status bar shows how much can still move, such as "Degrees of freedom: 3". "Fully constrained" means that nothing can move by accident. A sketch does not have to be fully constrained, but it is safer.
 
 To make a solid, the outline must be **closed**: the last line ends exactly where the first one starts.
 
@@ -119,7 +119,7 @@ For a slanted line, type the sideways and the upward distance, such as `26,84`. 
 
 ## Spline
 
-**What it does:** draws a smooth curve through the points you click.
+**What it does:** draws a smooth curve that bends towards the points you click. Only the first and the last point lie on it.
 
 **When you need it:** free shapes, such as the grip of a tool.
 

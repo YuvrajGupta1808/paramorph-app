@@ -45,11 +45,9 @@ Click the group name Tools to find Repair Shape and Check Shape.
 
 **When you need it:** the inner edge of a frame, or a gap around a part.
 
-**Steps:** click Offset, click the outline or face, type the distance and press Enter.
+**Steps:** click Offset and click the outline or face. Move the pointer to the side where the new outline must be, then type the distance and press Enter.
 
-**Example:** a 60 × 40 rectangle with an offset of `5`.
-
-**Watch out:** here a positive number goes **inward** and a negative number goes **outward**. In a [sketch](../sketch/modify.md#offset) it is the other way round.
+**Example:** a 60 × 40 rectangle, the pointer outside it and `5` give a 70 × 50 rectangle. With the pointer inside, it is 50 × 30.
 
 ## Copy Shape
 
