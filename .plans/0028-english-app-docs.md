@@ -73,7 +73,7 @@ A tool that does not finish is tried a second way before it is called broken. A 
 | `docs/basic/measure.md` | Measure: Length, Angle, Select |
 | `docs/basic/annotation.md` | Annotation and Act: Dimension, Radius, Diameter, Angle, Text, Align Camera |
 | `docs/other/ai-assistant.md` | The AI Assistant panel |
-| `docs/other/extras.md` | Manager tab, Plugin tab, Wechat, Language, Community Videos |
+| `docs/other/extras.md` | Performance Test (tab Manager), Plugin tab, Wechat, Language, Community Videos |
 | `docs/examples/bracket.md` | Parametric: L-shaped bracket with holes and rounded corners, then one size changed |
 | `docs/examples/phone-stand.md` | Parametric: phone stand from one side view, with a cable opening |
 | `docs/examples/imported-part.md` | Basic: open the STEP file of the bracket as if a customer had sent it, add a hole with Cylinder and Cut, save it again |
@@ -147,11 +147,11 @@ Unmerged branches do name the manual. `refactor/remove-plugins` (pull request #2
 ## Steps
 
 - [x] Write this outline and have it checked
-- [ ] Try every tool in the running app and take the pictures
-- [ ] Write the pages and the three examples
-- [ ] Remove `docs/manual` and `screenshots`, change `.gitignore`, and give `README.md` our pictures and a link to `docs`
+- [x] Try every tool in the running app and take the pictures
+- [x] Write the pages and the three examples
+- [x] Remove `docs/manual` and `screenshots`, change `.gitignore`, and give `README.md` our pictures and a link to `docs`
 - [ ] After every rebase on `develop`, search again for both folder names
-- [ ] Have the finished pages checked against the app, then open a draft pull request
+- [x] Have the finished pages checked against the app, then open a draft pull request
 - [ ] Owner reads the draft
 - [ ] Move this plan to the archive
 
@@ -173,3 +173,5 @@ Unmerged branches do name the manual. `refactor/remove-plugins` (pull request #2
 - The pages describe `develop` as it runs today, including parts that other pull requests remove. Those parts are described in `extras.md` only. When they go, that file goes, and the pictures of the home page and the whole window are taken again. Other pictures leave these parts out.
 - The app still calls itself Chili3D on screen. The index and the first page say why, which also gives the credit.
 - The known faults get a page of their own, because someone who shows the app to a customer needs to know them before the meeting.
+- The pages were checked by running their steps and example numbers again in the app, after writing. That corrected the steps of Mirror, Helix, Split, Cut, Projection and the converters.
+- `README.md` gets still pictures where it had moving ones. Its picture of the AI assistant shows the settings only, because no answer of the assistant was tried.

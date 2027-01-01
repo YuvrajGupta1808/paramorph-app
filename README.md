@@ -3,12 +3,14 @@
 An open-source, browser-based 3D CAD for AI-assisted, parametric and direct modeling.
 
 <p align="center">
-  <img src="./screenshots/screenshot.png" alt="Chili3D in the browser: a parametric part in the 3D viewport, with its feature list and properties panel beside it" width="100%">
+  <img src="./docs/images/screen.png" alt="The app in the browser: a parametric bracket in the 3D view, with its feature list and properties on the left. The red numbers are explained in docs/start/screen.md" width="100%">
 </p>
 
 <p align="center">
   <strong>Try it now:</strong> <a href="https://chili3d.com"><strong>chili3d.com</strong></a> — official site; a <a href="https://chili3d.pages.dev">Cloudflare mirror</a> is available as a backup.
 </p>
+
+**New to the app?** The [user documentation](docs/README.md) explains every tool in simple English, with pictures and complete examples.
 
 ## Overview
 
@@ -21,10 +23,10 @@ An open-source, browser-based 3D CAD for AI-assisted, parametric and direct mode
 The built-in assistant runs entirely in the browser and calls the LLM endpoint directly with your own API key — there is no relay server in between. AI-native here means it is not a side panel bolted on: it reads and writes the same document, selection and feature tree as the commands, and every change it makes lands in the same undo stack.
 
 <p align="center">
-  <img src="./screenshots/ai-modeling.gif" alt="The AI assistant building a wrought-iron table from a single sentence in Chili3D" width="100%">
+  <img src="./docs/images/ai-settings.png" alt="The settings of the AI assistant: provider, base URL, model, thinking depth, context window and API key" width="40%">
 </p>
 
-<p align="center"><em>One sentence builds the table. When a sweep call fails, the assistant diagnoses the error and corrects it on its own, then retextures the top.</em></p>
+<p align="center"><em>The assistant needs an API key of your own.</em></p>
 
 - **What It Can Do**: build a part from a description, reshape an existing model (dimensions, fillets, holes, booleans), measure lengths, areas and volumes, query face/curve/surface types, organize the tree, set properties and materials, manage document variables, adjust the view and export the result — all through chat
 - **Document Awareness**: reads the document tree, the geometry and the current selection, and captures viewport screenshots, so a request like "make this flange thicker" resolves against the right nodes
@@ -40,10 +42,10 @@ The built-in assistant runs entirely in the browser and calls the LLM endpoint d
 Parametric bodies are feature-list models in the Onshape/Fusion style: a body stores no baked shape, only an ordered list of features, and the list is replayed top to bottom on every rebuild. Editing any upstream feature — a dimension, a sketch line, a suppressed step — re-evaluates everything downstream of it.
 
 <p align="center">
-  <img src="./screenshots/parametric-modeling.gif" alt="Editing a dimension in a fully constrained sketch and watching the feature chain rebuild in Chili3D" width="100%">
+  <img src="./docs/images/change-length.png" alt="The same part with Length 60 and with Length 90. The hole and the rounded edge are still there" width="80%">
 </p>
 
-<p align="center"><em>Edit one dimension in a fully constrained sketch, and every downstream feature rebuilds from it.</em></p>
+<p align="center"><em>Change Length from 60 to 90, and the fillet and the hole are made again on the longer box.</em></p>
 
 - **Feature List**: ordered, editable, reorder-aware features with per-feature suppression, rename and warnings; one body evaluates as a chain, so a change never leaves stale geometry behind
 - **Features**: primitive, extrude (blind, symmetric, up-to-face/vertex), revolve, loft, sweep, helix, hole (with standard sizes), rib, draft, shell, thicken, fillet, chamfer, boolean, mirror, pattern, split, sew, offset face and transform
@@ -57,10 +59,10 @@ Parametric bodies are feature-list models in the Onshape/Fusion style: a body st
 Direct modeling works on the geometry itself: a command creates a shape node or replaces the shape of an existing one, with no feature history behind it. It is the fastest path for one-off shapes and for editing imported geometry.
 
 <p align="center">
-  <img src="./screenshots/direct-modeling.gif" alt="Push-pulling the faces of an imported interior model in Chili3D with the Edit-mode handle" width="100%">
+  <img src="./docs/images/import-3.png" alt="An imported bracket with an extra hole and two rounded corners" width="80%">
 </p>
 
-<p align="center"><em>An imported interior model edited face by face: pick a face, drag the Push/Pull handle, and the geometry changes in place — no feature history required.</em></p>
+<p align="center"><em>An imported STEP part with one more hole and two rounded corners, made without any feature history.</em></p>
 
 - **Basic Shapes**: boxes, spheres, cylinders, cones, pyramids, and more
 - **Curves and Wireframes**: lines, arcs, circles, ellipses, Bézier curves, polygons, helices, pipes and text
