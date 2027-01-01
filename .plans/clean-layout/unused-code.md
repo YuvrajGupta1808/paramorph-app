@@ -8,21 +8,28 @@ Nothing in the app, the plugins, the scripts or the build uses what this part de
 | --- | --- | --- |
 | Fuse shape and its tests | `packages/app/src/bodys/fuse.ts`, `packages/app/test/bodys/fuse.test.ts` | The Join command uses `boolean.ts` |
 | Old outline drawing | `packages/three/src/outlinePass.js` | No import |
-| Empty button file and its style | `packages/ui/src/ribbon/ribbonToggleButton.ts`, `.module.css` | No import |
+| A picture of dots | `packages/three/src/texture_points.jpg` | No file names it |
+| Empty button file and its style | `packages/ui/src/ribbon/ribbonToggleButton.ts`, `.module.css` | No import. The real button is in `ribbonButton.ts` |
 | Script that adds file headers | `scripts/add_copyright.mjs` | No command or workflow runs it |
-| Packages `@types/jszip` and `three-mesh-bvh` | `package.json`, `packages/three/package.json` | `jszip` has its own types, and nothing imports the other |
-| Exports that no source file uses, listed below | `packages/*/src` | A search finds only the definition, or the definition and its own test |
-| Unused imports | The files where Biome's `noUnusedImports` reports one | Reported by Biome |
+| Dependencies `@types/jszip` and `three-mesh-bvh` | `package.json`, `packages/three/package.json`, `package-lock.json` | `jszip` has its own types, and nothing imports the other |
+| Exports listed below | `packages/*/src` | A search finds only the definition, or the definition and its own test |
+| Unused imports in source files | 13 files in `packages/*/src` | Biome's `noUnusedImports` reports them |
 
 Exports:
 
 - `app`: `CreateNodeCommand`
-- `core`: `AnnotationOptions`, `CollectionAction`, `FaceMeshDataBuilder`, `forgetOutline`, `hideCommandProperty`, `IEditor`, `isVisualGeometry`, `layoutTextTriangles`, `Lazy`, `LinkedList`, `MAX_FONT_BYTES`, `readBinaryFileAsync`, `ResultEqualityComparer`, `ViewportsType`, `VisualGroup`
-- `parametric`: `cloneSketchData`, `isGarlicInitialized`, `pointAtLength`, `samplePiece`
+- `core`, types only: `AnnotationOptions`, `CollectionAction`, `IEditor`, `ViewportsType`, `VisualGroup`
+- `parametric`: `cloneSketchData`, `isGarlicInitialized`, `samplePiece`
 - `three`: `hilightDashedEdgeMaterial`
 - `wasm`: `getActualShape`, `getSurfaceType`, `OccBoundedSurface`, `toAx1`, `toAx2`, `toVec`
 
-Before an export goes, its definition is read. It stays when it is used inside its own file, when its class is registered by a decorator under a name that a saved file can hold, or when a test needs it to check code that stays. The pull request lists what stayed and why.
+A type does not exist at run time, so no plugin or macro can call one.
+
+## What stays
+
+- `pointAtLength` in `parametric`, and `forgetOutline` and `MAX_FONT_BYTES` in `core`: tests use them to check code that stays.
+- `IComplexCurve` in `core`: a script names it.
+- Unused imports in tests and plugins. Removing them in tests gave 5 conflicts after 90 days, and issue #25 deletes the plugins.
 
 ## Saved files
 
@@ -30,4 +37,5 @@ A saved document names its classes, and `fuse.ts` registers one. The app opens o
 
 ## Cost for updates from Chili3D
 
-When Chili3D changes a deleted file, git reports one conflict for it, and the answer is to delete it again.
+- When Chili3D changes a deleted file, git reports one conflict for it, and the answer is to delete it again.
+- The imports gave 1 conflict after 60 days, and 2 after 90 and after 180. Chili3D's `dev` branch gives 1 today, in `shapeNode.ts`.
