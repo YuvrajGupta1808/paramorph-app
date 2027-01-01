@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import type { Locale } from "@chili3d/core";
+import { APP_NAME, type Locale } from "@chili3d/core";
 
 export default {
     display: "简体中文",
@@ -18,7 +18,7 @@ export default {
         "ai.contextTrimmed": "以上更早的消息已不再发送给模型。",
         "ai.copy": "复制",
         "ai.effortDefault": "默认",
-        "ai.emptyAsk": "也可以直接问 Chili3D 怎么用，例如：「怎么给边倒斜角？」",
+        "ai.emptyAsk": `也可以直接问 ${APP_NAME} 怎么用，例如：「怎么给边倒斜角？」`,
         "ai.emptyExample": "例如：创建一个 10×20×5 的盒子，再倒 2mm 圆角",
         "ai.emptyHint": "用自然语言创建和编辑 3D 模型",
         "ai.emptyTitle": "AI 建模助手",
@@ -446,7 +446,7 @@ export default {
         "home.videos.recent": "更新记录",
         "home.videos.cases": "案例展示",
         "home.videos.more": "更多",
-        "home.welcome": "欢迎使用 chili3d",
+        "home.welcome": `欢迎使用 ${APP_NAME}`,
         "home.welcome.subtitle": "在浏览器中进行 3D 设计与建模。",
         "items.header": "项目",
         "items.tool.delete": "删除",

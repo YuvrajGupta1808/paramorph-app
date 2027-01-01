@@ -50,6 +50,7 @@
                     font-size: 18px;
                     font-weight: 700;
                     letter-spacing: 2px;
+                    text-transform: uppercase;
                     color: var(--foreground-color);
                     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
                 }
@@ -174,8 +175,7 @@
             }
         }
 
-        /* The orbit options name both the mode and what it does; the shared 108px clips
-           "轨迹球（自由旋转）" (117px of text). */
+        /* These options have texts that are too long for the shared 108px. */
         & .settingControl.wideControl select {
             width: 160px;
         }

@@ -1,7 +1,19 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { en, ptBr, zhCn } from "../src";
+import { APP_NAME } from "@chili3d/core";
+import { en, ptBr, ru, zhCn } from "../src";
+
+// Two later changes of .plans/own-name-and-first-cuts.md remove the videos and the WeChat button, and
+// take these texts out of English only. If they also changed the other languages, neither they nor
+// the removal of those languages could be reverted alone.
+const TEXTS_THAT_ENGLISH_MAY_LACK: readonly string[] = [
+    "command.wechat.group",
+    "home.videos",
+    "home.videos.cases",
+    "home.videos.more",
+    "home.videos.recent",
+];
 
 describe("i18n locales", () => {
     const locales = [
@@ -44,8 +56,8 @@ describe("i18n locales", () => {
             expect(missing).toEqual([]);
         });
 
-        test("en should have all keys present in zh-cn", () => {
-            const enKeys = new Set(Object.keys(en.translation));
+        test("en should have all keys present in zh-cn, except those it may lack", () => {
+            const enKeys = new Set([...Object.keys(en.translation), ...TEXTS_THAT_ENGLISH_MAY_LACK]);
             const zhKeys = new Set(Object.keys(zhCn.translation));
             const extra = [...zhKeys].filter((k) => !enKeys.has(k));
             expect(extra).toEqual([]);
@@ -59,6 +71,17 @@ describe("i18n locales", () => {
             const ptKeys = new Set(Object.keys(ptBr.translation));
             const missingFromPt = [...enKeys].filter((k) => !ptKeys.has(k));
             expect(missingFromPt).toEqual([]);
+        });
+    });
+
+    describe("welcome text", () => {
+        test.each([
+            { name: "en", locale: en },
+            { name: "zhCn", locale: zhCn },
+            { name: "ptBr", locale: ptBr },
+            { name: "ru", locale: ru },
+        ] as const)("$name should name the app in its welcome text", ({ locale }) => {
+            expect(locale.translation["home.welcome"]).toContain(APP_NAME);
         });
     });
 

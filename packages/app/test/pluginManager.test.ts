@@ -2,6 +2,7 @@
 // See LICENSE file in the project root for full license information.
 
 import {
+    APP_NAME,
     AppGuideStore,
     CommandStore,
     Config,
@@ -335,6 +336,7 @@ describe("PluginManager", () => {
                 engines: { chili3d: ">=99.0.0" },
             });
             expect(ok).toBe(false);
+            expect(globalThis.alert).toHaveBeenCalledWith(expect.stringContaining(`${APP_NAME} version`));
         });
 
         test("should accept a complete valid manifest", () => {
