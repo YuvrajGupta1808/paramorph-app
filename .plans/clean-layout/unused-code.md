@@ -22,7 +22,7 @@ Exports:
 - `three`: `hilightDashedEdgeMaterial`
 - `wasm`: `getActualShape`, `getSurfaceType`, `OccBoundedSurface`, `toAx1`, `toAx2`, `toVec`
 
-A type does not exist at run time, so no built plugin or macro can call one. A TypeScript plugin outside this repo that imports one of these six types has to drop that import before its next build.
+A type does not exist at run time, so no built plugin or macro can call one. A TypeScript plugin outside this repo that imports one of these six types has to drop that import before its next build, so this pull request is marked as breaking.
 
 ## What stays
 

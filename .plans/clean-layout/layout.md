@@ -39,6 +39,7 @@ Two other ideas are left out without a trial:
 - `storage` stays loaded on demand, as now.
 - Each package that stays lists in its `package.json` the workspace packages that its source or its tests import, and no others. `web` takes over what `builder` listed.
 - `npm install` writes `package-lock.json` again.
+- `npm run build:types` prepares the types of every package for publishing, so a TypeScript project outside this repo can import `@chili3d/builder` or `@chili3d/storage`. It has to drop that import, so this pull request is marked as breaking.
 - The new guide, `packages/README.md`, comes with this pull request. `guides.md` describes it.
 
 Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`, and in `README.md` and `CLAUDE.md`, where the package lists become a link to the new guide.
