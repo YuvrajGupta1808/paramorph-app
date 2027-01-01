@@ -1197,6 +1197,7 @@ export function entityArcLength(entity: CurveEntity): number {
     return polylineLength(sampleEntity(entity, ARCLENGTH_SEGMENTS));
 }
 
+// 64 by default, because most callers only read where a point lies: it puts a full circle 0.04% short.
 function adapterLength(adapter: CurveAdapter, from: number, to: number, segments = 64): number {
     return polylineLength(sampleAdapter(adapter, [from, to], segments));
 }

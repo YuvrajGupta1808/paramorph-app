@@ -61,9 +61,9 @@ The five code names are each used inside one file only, so no plugin or macro ca
 
 All other misspellings stay. The main ones, with the reason:
 
-- `getComandData` and `transformdFirstShape`, which a plugin or macro can call.
+- `getComandData`, which a plugin or macro can call.
 - `snaped`, in 190 places. Correcting it gave 7 conflicts after 90 days.
-- `canExcute`, which is public in `core`.
+- `canExcute` and `transformdFirstShape`, protected methods in `core` that a plugin's command can use or override.
 - `excute`, in the names of undo steps. It stands in 33 places in `app` and `parametric`.
 - `hilightEdgeMaterial`. Chili3D's `dev` uses it in a new file, so a new name here would break the build after that update.
 - `ThreeVisulFactory`, which `three` offers to other packages.
