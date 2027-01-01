@@ -1,8 +1,8 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { AppBuilder } from "@chili3d/builder";
 import { type IApplication, Logger, PubSub, pendingWork, quietFrames } from "@chili3d/core";
+import { AppBuilder } from "./builder";
 import { installApplicationErrorCapture } from "./errorCapture";
 import { Loading } from "./loading";
 import { registerServiceWorker } from "./pwa";

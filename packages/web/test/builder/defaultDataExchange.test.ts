@@ -14,7 +14,7 @@ import {
 } from "@chili3d/core";
 import { createMockDocument, MockShape, TestNode } from "@chili3d/core/test-utils";
 import { rs } from "@rstest/core";
-import { DefaultDataExchange } from "../src/defaultDataExchange";
+import { DefaultDataExchange } from "../../src/builder/defaultDataExchange";
 
 describe("DefaultDataExchange", () => {
     let exchange: DefaultDataExchange;
@@ -349,45 +349,44 @@ describe("DefaultDataExchange", () => {
         test.each([
             { type: ".stl", binary: false },
             { type: ".stl binary", binary: true },
-        ])("should route $type to shapeConverter.convertToSTL with binary=$binary", async ({
-            type,
-            binary,
-        }) => {
-            const converter = stubShapeConverter();
-            const doc = createMockDocument();
-            const { node, transformed, transformedMul } = createShapeNode(doc, "stl-node");
+        ])(
+            "should route $type to shapeConverter.convertToSTL with binary=$binary",
+            async ({ type, binary }) => {
+                const converter = stubShapeConverter();
+                const doc = createMockDocument();
+                const { node, transformed, transformedMul } = createShapeNode(doc, "stl-node");
 
-            const result = await exchange.export(type, [node]);
+                const result = await exchange.export(type, [node]);
 
-            expect(result).toEqual([new Uint8Array([1, 2, 3])]);
-            expect(transformedMul).toHaveBeenCalledTimes(1);
-            expect(converter.convertToSTL).toHaveBeenCalledTimes(1);
-            expect(converter.convertToSTL).toHaveBeenCalledWith([transformed], { binary });
-            expect(converter.convertToSTEP).not.toHaveBeenCalled();
-            expect(converter.convertToIGES).not.toHaveBeenCalled();
-            expect(converter.convertToBrep).not.toHaveBeenCalled();
-        });
+                expect(result).toEqual([new Uint8Array([1, 2, 3])]);
+                expect(transformedMul).toHaveBeenCalledTimes(1);
+                expect(converter.convertToSTL).toHaveBeenCalledTimes(1);
+                expect(converter.convertToSTL).toHaveBeenCalledWith([transformed], { binary });
+                expect(converter.convertToSTEP).not.toHaveBeenCalled();
+                expect(converter.convertToIGES).not.toHaveBeenCalled();
+                expect(converter.convertToBrep).not.toHaveBeenCalled();
+            },
+        );
 
         test.each([
             { type: ".step", method: "convertToSTEP", data: "step-data" },
             { type: ".iges", method: "convertToIGES", data: "iges-data" },
-        ] as const)("should route $type to shapeConverter.$method with the transformed shape", async ({
-            type,
-            method,
-            data,
-        }) => {
-            const converter = stubShapeConverter();
-            const doc = createMockDocument();
-            const { node, transformed, transformedMul } = createShapeNode(doc, "cad-node");
+        ] as const)(
+            "should route $type to shapeConverter.$method with the transformed shape",
+            async ({ type, method, data }) => {
+                const converter = stubShapeConverter();
+                const doc = createMockDocument();
+                const { node, transformed, transformedMul } = createShapeNode(doc, "cad-node");
 
-            const result = await exchange.export(type, [node]);
+                const result = await exchange.export(type, [node]);
 
-            expect(result).toEqual([data]);
-            expect(transformedMul).toHaveBeenCalledTimes(1);
-            expect(converter[method]).toHaveBeenCalledTimes(1);
-            expect(converter[method]).toHaveBeenCalledWith(transformed);
-            expect(converter.convertToSTL).not.toHaveBeenCalled();
-        });
+                expect(result).toEqual([data]);
+                expect(transformedMul).toHaveBeenCalledTimes(1);
+                expect(converter[method]).toHaveBeenCalledTimes(1);
+                expect(converter[method]).toHaveBeenCalledWith(transformed);
+                expect(converter.convertToSTL).not.toHaveBeenCalled();
+            },
+        );
 
         test("should route .brep through shapeFactory.combine then convertToBrep and dispose the compound", async () => {
             const converter = stubShapeConverter();

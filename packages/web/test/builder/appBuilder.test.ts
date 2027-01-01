@@ -7,9 +7,9 @@ import { ThreeVisulFactory } from "@chili3d/three";
 import { MainWindow } from "@chili3d/ui";
 import { OccShapeProvider } from "@chili3d/wasm";
 import { rs } from "@rstest/core";
-import { AppBuilder } from "../src/appBuilder";
-import { DefaultDataExchange } from "../src/defaultDataExchange";
-import { DefaultRibbon } from "../src/ribbon";
+import { AppBuilder } from "../../src/builder/appBuilder";
+import { DefaultDataExchange } from "../../src/builder/defaultDataExchange";
+import { DefaultRibbon } from "../../src/builder/ribbon";
 
 // IMPORTANT: AppBuilder.createApp() calls new Application() which calls
 // setCurrentApplication() — a module-level singleton that throws if called more
@@ -135,19 +135,16 @@ describe("AppBuilder", () => {
     });
 
     describe("fluent API", () => {
-        test.each([
-            "useIndexedDB",
-            "useWasmOcc",
-            "useParametric",
-            "useThree",
-            "useUI",
-        ] as const)("%s should return this and push init function", (method) => {
-            const builder = new AppBuilder();
-            const before = (builder as any)._inits.length;
-            const result = (builder as any)[method]();
-            expect(result).toBe(builder);
-            expect((builder as any)._inits.length).toBe(before + 1);
-        });
+        test.each(["useIndexedDB", "useWasmOcc", "useParametric", "useThree", "useUI"] as const)(
+            "%s should return this and push init function",
+            (method) => {
+                const builder = new AppBuilder();
+                const before = (builder as any)._inits.length;
+                const result = (builder as any)[method]();
+                expect(result).toBe(builder);
+                expect((builder as any)._inits.length).toBe(before + 1);
+            },
+        );
 
         test("full fluent chain should accumulate 4 additional init functions", () => {
             const builder = new AppBuilder();
