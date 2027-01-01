@@ -4,7 +4,7 @@
 - Status: On hold since 2027-01-01, because the AI builds new parts before it changes STEP files
 - Started: 2027-01-01
 
-This is the app's part of the work. The order across the repos is in [Core and the first AI change](https://github.com/YuvrajGupta1808/paramorph-studio/blob/docs/core-and-ai-plan/.plans/core-and-ai.md).
+This is the app's part of the work. The order across the repos is in [Core and the first AI change](https://github.com/YuvrajGupta1808/paramorph-studio/blob/develop/.plans/core-and-ai.md).
 
 ## Goal
 
@@ -23,7 +23,7 @@ What exists today:
 
 - A STEP file opens as one plain shape for each part, without history.
 - The geometry engine has what the two operations need: `pushPull`, `removeFeature`, `booleanCut`, `cylinder` and `simplifyShape` (`packages/core/src/shape/shapeFactory.ts`).
-- The preview with Accept, Adjust and Reject is planned in `.plans/0018-change-preview.md` on the branch `feature/change-preview` and not built. It takes the part and a new shape.
+- The preview with Accept, Adjust and Reject has its own plan on the branch `feature/change-preview` and is not built. It takes the part and a new shape.
 
 ### Measure and change
 
@@ -114,7 +114,7 @@ Not tried: parts from other CAD programs, and the worker.
 
 #### Core and app together
 
-Core's tests use descriptions written by hand, and the app's tests do not use core. So after the first step, in a temporary folder, the app measures each part and change in the tables above, and core's quick check reads the result. It has to accept all of them, and has to call the three [wrong results](https://github.com/YuvrajGupta1808/paramorph-core/blob/docs/ai-plans/.plans/part-changes/ai-loop.md#the-quick-check) `fail`. This comes before the panel is started. Nothing from the app is copied into core.
+Core's tests use descriptions written by hand, and the app's tests do not use core. So after the first step, in a temporary folder, the app measures each part and change in the tables above, and core's quick check reads the result. It has to accept all of them, and has to call the three [wrong results](https://github.com/YuvrajGupta1808/paramorph-core/blob/develop/.plans/part-changes/ai-loop.md#the-quick-check) `fail`. This comes before the panel is started. Nothing from the app is copied into core.
 
 ### The panel
 
@@ -123,7 +123,7 @@ New files `partChangeClient.ts` (the requests), `partChangeSession.ts` (one chan
 - A panel "Change this part" with a text box and one button. It works on the selected part, or on the only one in the file.
 - Before anything is sent, the app checks what the preview would refuse later: a part with history, a part with copies, more than one solid, more than 1,000 faces, or a place beyond ±100,000 mm. The person gets the reason, and no credit is used.
 - The session keeps the shape it started with. When the part has another shape at the end, because the person changed it meanwhile, no preview opens and the panel says so.
-- Under the box, before the first use and always visible: "Your words and the part's sizes go to [the AI company]. The file stays on this computer." (CHG-11) The server [sends the name](https://github.com/YuvrajGupta1808/paramorph-server/blob/docs/part-changes-plan/.plans/part-changes.md#routes), which comes from its settings. Without a name nothing can be sent.
+- Under the box, before the first use and always visible: "Your words and the part's sizes go to [the AI company]. The file stays on this computer." (CHG-11) The server [sends the name](https://github.com/YuvrajGupta1808/paramorph-server/blob/develop/.plans/part-changes.md#routes), which comes from its settings. Without a name nothing can be sent.
 - While it runs: "Asking the AI", "Making the change", "Checking", and a button to stop.
 - Then the preview opens, and the panel shows the receipt: asked for, kept, and changed along with it. Above them stands: "Not proven yet. This is a quick check by the app."
 - Accept and Reject come from the preview. Adjust closes the preview and puts the words back into the box. Sending them again is a new change.
