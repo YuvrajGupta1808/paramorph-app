@@ -3,7 +3,6 @@
 
 import { XYZ } from "../src/math";
 import {
-    type AnnotationOptions,
     AnnotationTypes,
     DimensionAnnotation,
     RefInfiniteLineAnnotation,

@@ -107,7 +107,7 @@ element ──> core
 - **`element`** — Custom reactive DOM elements (radio groups, expanders, data converters)
 - **`wasm`** — Concrete `ShapeFactory` calling into OCCT via Emscripten bindings
 - **`parametric`** — Feature-list bodies and the 2D sketch module: ordered feature data + handlers replayed on rebuild, the garlic constraint solver wrapper, tracked sub-shape references (`EdgeRef`, `ProfileRef`, vertex refs), body timelines, reselect sessions and the parametric command set
-- **`three`** — Three.js viewport, camera controller, visual objects, highlighter, outline pass, gizmo, mesh export
+- **`three`** — Three.js viewport, camera controller, visual objects, highlighter, gizmo, mesh export
 - **`i18n`** — Locale data (en, zh-cn, pt-br)
 - **`storage`** — IndexedDB persistence layer
 - **`ai`** — In-app assistant: browser-direct LLM providers, tool registry, the `run_program` capability engine and on-demand skills; the parametric module is pulled in lazily on first `run_parametric`. Also the `?bridge=<port>` client (`src/bridge/`) that hands the same tool registry to a local process over a WebSocket

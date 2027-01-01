@@ -2,7 +2,7 @@
 // See LICENSE file in the project root for full license information.
 
 import { type IShape, LENGTH_UNITS, Result, resolveUnitSpec, ShapeTypes } from "@chili3d/core";
-import { type FeatureContext, type FeatureHandler, registerFeature, type SewFeatureData } from "./feature";
+import { type FeatureHandler, registerFeature, type SewFeatureData } from "./feature";
 
 /**
  * Sew (minimal): stitch the chain input — loose faces, shells, or a compound of those — into

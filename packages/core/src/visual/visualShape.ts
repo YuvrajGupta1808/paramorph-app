@@ -33,9 +33,3 @@ export class VisualStateUtils {
         return (origin & testState) === testState;
     }
 }
-
-export interface VisualGroup {
-    start: number;
-    count: number;
-    materialIndex?: number;
-}

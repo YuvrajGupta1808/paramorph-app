@@ -7,7 +7,6 @@ import {
     type IShape,
     type IVertex,
     type IWire,
-    Matrix4,
     Result,
     ShapeNode,
     ShapeTypes,

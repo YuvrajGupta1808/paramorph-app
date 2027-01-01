@@ -1180,9 +1180,7 @@ export function sampleEntity(entity: CurveEntity, segments?: number): [number, n
 /**
  * The density the drawn curve's length is measured at — `entityArcLength`, and the full turn a
  * closed support wraps by. Those two have to agree: a step back from a seam is the same place as
- * a full turn forward only when the turn was measured the way the length was. The walks that
- * only *invert* an arclength keep their own, coarser density (`adapterLength`, 64): they read a
- * length handed to them, so where they land is a question of resolution rather than agreement.
+ * a full turn forward only when the turn was measured the way the length was.
  */
 const ARCLENGTH_SEGMENTS = 128;
 
@@ -1199,6 +1197,7 @@ export function entityArcLength(entity: CurveEntity): number {
     return polylineLength(sampleEntity(entity, ARCLENGTH_SEGMENTS));
 }
 
+// 64 by default, because most callers only read where a point lies: it puts a full circle 0.04% short.
 function adapterLength(adapter: CurveAdapter, from: number, to: number, segments = 64): number {
     return polylineLength(sampleAdapter(adapter, [from, to], segments));
 }
@@ -1232,42 +1231,6 @@ export function pointAtLength(entity: CurveEntity, s: number): [number, number] 
         covered += segment;
     }
     return points[points.length - 1];
-}
-
-/** The drawn curve between arclengths s0 and s1 (s1 < s0 runs backwards) as a polyline. */
-export function samplePiece(entity: CurveEntity, s0: number, s1: number, segments = 32): [number, number][] {
-    const adapter = adapterOf(entity);
-    const total = entityArcLength(entity);
-    if (total < 1e-30) return [adapter.evaluate(adapter.domain[0])];
-    const points: [number, number][] = [];
-    for (let i = 0; i <= segments; i++) {
-        const s = Math.min(s0 + ((s1 - s0) * i) / segments, total);
-        points.push(adapter.evaluate(parameterAtLength(adapter, adapter.domain, s)));
-    }
-    return points;
-}
-
-/**
- * The natural parameter covering arclength `s` over `domain`, inverted by polyline
- * walking. Fine at these densities, and the pieces drawn from it (the trim's and the
- * extend's previews) share the tolerance.
- */
-function parameterAtLength(adapter: CurveAdapter, domain: [number, number], s: number): number {
-    const steps = 64;
-    const width = domain[1] - domain[0];
-    let covered = 0;
-    let previous = adapter.evaluate(domain[0]);
-    for (let i = 1; i <= steps; i++) {
-        const t = domain[0] + (width * i) / steps;
-        const point = adapter.evaluate(t);
-        const segment = Math.hypot(point[0] - previous[0], point[1] - previous[1]);
-        if (covered + segment >= s && segment > 1e-30) {
-            return t - ((covered + segment - s) / segment) * (width / steps);
-        }
-        covered += segment;
-        previous = point;
-    }
-    return domain[1];
 }
 
 // ------------------------------------------------------------------ Support-curve arclength

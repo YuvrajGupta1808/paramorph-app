@@ -4,8 +4,6 @@
 import type { IDisposable } from "./disposable";
 import { Observable } from "./observer";
 
-export type CollectionAction = "add" | "remove" | "move" | "replace";
-
 export type CollectionChangedArgs =
     | {
           action: "add";

@@ -13,11 +13,9 @@ import type { DimensionType } from "./annotation";
 import type { AngleTextPlacement, LinearTextPlacement, ResolvedLine } from "./annotationAssociation";
 import {
     angleDimension,
-    DIMENSION_ANGLE_LABEL_MARGIN_PX,
     DIMENSION_ARROW_HALF_ANGLE,
     DIMENSION_ARROW_LENGTH_PX,
     DIMENSION_BASE_TEXT_HEIGHT_PX,
-    DIMENSION_MIN_ANGLE_RADIUS_PX,
     DIMENSION_RADIAL_LABEL_MARGIN_PX,
     type DimensionGeometry,
     type DimensionSize,

@@ -12,7 +12,6 @@ import {
     type PointSnapData,
     PointStep,
     Precision,
-    property,
     type ShapeMeshData,
     type SnapResult,
     type XYZ,
