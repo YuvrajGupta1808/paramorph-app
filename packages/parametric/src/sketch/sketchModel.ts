@@ -870,10 +870,6 @@ export function pointRefKey(ref: SketchPointRef): string {
     return `${ref.entityId}:${ref.pointIndex}`;
 }
 
-export function cloneSketchData(data: SketchData): SketchData {
-    return JSON.parse(JSON.stringify(data)) as SketchData;
-}
-
 /**
  * Raw counter-clockwise sweep of an arc entity's params [cx, cy, sx, sy, ex, ey],
  * un-normalized, in (−2π, 2π): zero when start and end share a ray, negative when

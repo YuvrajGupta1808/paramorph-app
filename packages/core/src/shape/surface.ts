@@ -5,21 +5,6 @@ import type { Plane, XYZ } from "../math";
 import type { Continuity, ICurve } from "./curve";
 import type { IGeometry } from "./geometry";
 
-export type SurfaceType =
-    | "plate"
-    | "bezier"
-    | "bspline"
-    | "rectangularTrimmed"
-    | "conical"
-    | "cylinder"
-    | "plane"
-    | "spherical"
-    | "toroidal"
-    | "revolution"
-    | "extrusion"
-    | "offset"
-    | "composite";
-
 export interface ISurface extends IGeometry {
     nearestPoint(point: XYZ): [XYZ, number] | undefined;
     project(point: XYZ): XYZ[];

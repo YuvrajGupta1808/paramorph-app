@@ -2,12 +2,7 @@
 // See LICENSE file in the project root for full license information.
 
 import { type IFace, type IShape, Result, ShapeTypes } from "@chili3d/core";
-import {
-    type FeatureContext,
-    type FeatureHandler,
-    type RemoveFeatureFeatureData,
-    registerFeature,
-} from "./feature";
+import { type FeatureHandler, type RemoveFeatureFeatureData, registerFeature } from "./feature";
 import { captureProfileRef } from "./profileRef";
 import { matchSourceFaceIndexes } from "./sourceFaceMatcher";
 

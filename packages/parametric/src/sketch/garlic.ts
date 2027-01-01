@@ -34,10 +34,6 @@ export function initGarlicSync(bytes: BufferSource): void {
     initialized = true;
 }
 
-export function isGarlicInitialized(): boolean {
-    return initialized;
-}
-
 /**
  * Create a fresh solver system. Throws when the WASM module is not initialized yet.
  */

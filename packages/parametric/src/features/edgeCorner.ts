@@ -11,7 +11,6 @@ import {
     type IShape,
     LENGTH_UNITS,
     MathUtils,
-    type ParameterValue,
     Result,
     resolveUnitSpec,
     ShapeTypes,

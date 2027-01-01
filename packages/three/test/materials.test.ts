@@ -11,7 +11,6 @@ import {
     faceTransparentMaterial,
     highlightFaceMaterial,
     highlightVertexMaterial,
-    hilightDashedEdgeMaterial,
     hilightEdgeMaterial,
     lockFaceMaterial,
     lockLineMaterial,
@@ -51,15 +50,6 @@ describe("materials", () => {
         test("hilightEdgeMaterial has linewidth 3", () => {
             expect(hilightEdgeMaterial).toBeInstanceOf(LineMaterial);
             expect(hilightEdgeMaterial.linewidth).toBe(3);
-        });
-
-        test("hilightDashedEdgeMaterial has dash properties", () => {
-            expect(hilightDashedEdgeMaterial).toBeInstanceOf(LineMaterial);
-            expect(hilightDashedEdgeMaterial.linewidth).toBe(3);
-            expect(hilightDashedEdgeMaterial.dashed).toBe(true);
-            expect(hilightDashedEdgeMaterial.dashScale).toBe(100);
-            expect(hilightDashedEdgeMaterial.dashSize).toBe(100);
-            expect(hilightDashedEdgeMaterial.gapSize).toBe(100);
         });
 
         test("selectedEdgeMaterial has linewidth 3", () => {

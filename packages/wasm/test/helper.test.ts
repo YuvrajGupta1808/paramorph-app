@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { Line, Matrix4, Plane, ShapeTypes, XYZ } from "@chili3d/core";
+import { Matrix4, Plane, ShapeTypes, XYZ } from "@chili3d/core";
 import {
     convertFromContinuity,
     convertFromMatrix,
@@ -9,19 +9,15 @@ import {
     convertToMatrix,
     fromAx23,
     fromPln,
-    getActualShape,
     getCurveType,
     getJoinType,
     getOrientation,
     getShapeEnum,
     getShapeType,
-    getSurfaceType,
-    toAx1,
     toAx3,
     toDir,
     toPln,
     toPnt,
-    toVec,
     toXYZ,
 } from "../src/helper";
 import { rawBox } from "./helpers";
@@ -46,14 +42,6 @@ describe("helper — coordinate conversions", () => {
         expect(xyz.x).toBe(0);
         expect(xyz.y).toBe(0);
         expect(xyz.z).toBe(1);
-    });
-
-    test("toVec and toXYZ roundtrip", () => {
-        const vec = toVec({ x: 3, y: 4, z: 0 });
-        const xyz = toXYZ(vec);
-        expect(xyz.x).toBe(3);
-        expect(xyz.y).toBe(4);
-        expect(xyz.z).toBe(0);
     });
 
     test("toXYZ handles XYZ input to toPnt roundtrip", () => {
@@ -97,15 +85,6 @@ describe("helper — plane/axis conversions", () => {
         expect(back.origin.x).toBeCloseTo(5);
         expect(back.normal.z).toBeCloseTo(1);
         expect(back.xvec.x).toBeCloseTo(1);
-    });
-
-    test("toAx1 from Line preserves location", () => {
-        const line = new Line({ point: new XYZ({ x: 1, y: 2, z: 3 }), direction: XYZ.unitX });
-        const ax1 = toAx1(line);
-        const loc = toXYZ(ax1.location());
-        expect(loc.x).toBeCloseTo(1);
-        expect(loc.y).toBeCloseTo(2);
-        expect(loc.z).toBeCloseTo(3);
     });
 });
 
@@ -197,13 +176,6 @@ describe("helper — shape type conversions", () => {
     test("getShapeEnum throws for unknown type", () => {
         expect(() => getShapeEnum(9999 as any)).toThrow("Unknown shape type");
     });
-
-    test("getActualShape downcasts a box to a solid", () => {
-        const box = rawBox();
-        const actual = getActualShape(box);
-        expect(actual.isNull()).toBe(false);
-        expect(actual.shapeType()).toBe(wasm.TopAbs_ShapeEnum.TopAbs_SOLID);
-    });
 });
 
 // ============================================================================
@@ -246,19 +218,14 @@ describe("helper — join type conversion", () => {
 // ============================================================================
 
 describe("helper — continuity conversions", () => {
-    test.each([
-        "c0",
-        "g1",
-        "c1",
-        "g2",
-        "c2",
-        "c3",
-        "cn",
-    ] as const)("continuity roundtrip: %s", (continuity) => {
-        const wasmVal = convertFromContinuity(continuity);
-        const back = convertToContinuity(wasmVal);
-        expect(back).toBe(continuity);
-    });
+    test.each(["c0", "g1", "c1", "g2", "c2", "c3", "cn"] as const)(
+        "continuity roundtrip: %s",
+        (continuity) => {
+            const wasmVal = convertFromContinuity(continuity);
+            const back = convertToContinuity(wasmVal);
+            expect(back).toBe(continuity);
+        },
+    );
 
     test("convertFromContinuity throws for unknown", () => {
         expect(() => convertFromContinuity("unknown" as any)).toThrow();
@@ -287,31 +254,5 @@ describe("helper — curve type detection", () => {
         const trimmedCurve = wasm.Edge.curve(wasm.TopoDS.edge(circleEdge));
         const basisCurve = trimmedCurve.get()!.basisCurve();
         expect(getCurveType(basisCurve.get()!)).toBe("circle");
-    });
-});
-
-// ============================================================================
-// Surface type detection
-// ============================================================================
-
-describe("helper — surface type detection", () => {
-    test("detects plane surface type from box face", () => {
-        const box = rawBox();
-        const faces = wasm.Shape.findSubShapes(box, wasm.TopAbs_ShapeEnum.TopAbs_FACE);
-        const surface = wasm.Face.surface(wasm.TopoDS.face(faces[0]));
-        expect(getSurfaceType(surface.get()!)).toBe("plane");
-    });
-
-    test("detects cylinder surface type", () => {
-        const cyl = wasm.ShapeFactory.cylinder({ x: 0, y: 0, z: 1 }, { x: 0, y: 0, z: 0 }, 5, 10).shape;
-        const faces = wasm.Shape.findSubShapes(cyl, wasm.TopAbs_ShapeEnum.TopAbs_FACE);
-        const surfaceTypes = faces.map((f: any) => {
-            try {
-                return getSurfaceType(wasm.Face.surface(wasm.TopoDS.face(f)).get()!);
-            } catch {
-                return null;
-            }
-        });
-        expect(surfaceTypes).toContain("cylinder");
     });
 });
