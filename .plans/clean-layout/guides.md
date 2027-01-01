@@ -13,6 +13,8 @@ The repo gets one plain guide to its packages, and every wrong or outdated instr
 | `CLAUDE.md` | One paragraph of about 960 words holds the rules of the C++ code | Move it to `cpp/README.md`, split under headings, with no fact lost. One line stays: read that file before changing `cpp/` |
 | `CLAUDE.md` | The Git section asks for emoji commits and a `dev` branch, and the code style asks for functions of about 30 lines. The Dev Bible below it says otherwise | Delete both |
 | `README.md` | The clone command, the discussions and issues links, and the support address are Chili3D's | Our repo and its issues, with one clear line that credits Chili3D and links to it. No private address replaces the old one |
+| `CLAUDE.md` | The C++ paragraph gives OCCT 8.0.0, and `scripts/setup_wasm_deps.mjs` installs 8.0.1 | 8.0.1, in `cpp/README.md` |
+| `README.md` | It gives Three.js 0.184, and `packages/three/package.json` installs 0.187.0 | 0.187 |
 | `cpp/README.md` | It names `packages/chili-wasm/lib`, which does not exist | `packages/wasm/lib` |
 | `biome.json` | It ignores `occ-wasm`, which does not exist | Delete the entry |
 | Two comments in `parametric` | They point to `docs/parametric.md`, which does not exist | Delete the pointer |
@@ -38,7 +40,7 @@ Only the lines of the comment change, so a later Chili3D change conflicts only w
 
 ## What stays
 
-- The entry for the same missing folder in `tsconfig.json`. It does no harm, and issue #25 changes the line above it.
+- The entry for `packages/chili-wasm/lib` in `tsconfig.json`. It does no harm, and issue #25 changes the line above it.
 - The long comments in `parametric`. They explain why the geometry code does what it does.
 - Most comments with "no longer". They describe the running app, not the past.
 - The Chinese texts in `public/index.html`, `commandContext.ts` and `nodeSelectionEventHandler.ts`. Issue #25 has already translated them on its branches.

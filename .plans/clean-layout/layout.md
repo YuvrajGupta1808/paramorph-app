@@ -8,7 +8,7 @@ A move was applied to an older Chili3D version, then all later Chili3D work up t
 
 | Move | Files moved | After 45 days | After 60 days | After 90 days | After 180 days | `dev` today | Decision |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `builder` and `storage` into `web` | 11 | 0 | 2 | 4 | 3 | 4 | Do |
+| `builder` and `storage` into `web` | 11 | 0 | 2 | 4 | 3 | 6 | Do |
 | `bodys` to `bodies` | 49 | 0 | 0 | 2 | 8 | 0 | Do |
 | Names inside one file, and log texts | 0 | Not tried | 0 | 1 | 2 | 1 | Do |
 | `three` to `viewer` | 47 | 0 | 0 | 3 | 25 | Not tried | Leave |
@@ -19,7 +19,7 @@ A move was applied to an older Chili3D version, then all later Chili3D work up t
 
 "Files moved" is the number on today's `develop`. An older version had fewer, so older columns count fewer moves. Most conflicts are import lines.
 
-Joining the packages has a small cost that comes back. Every Chili3D release writes its version into `packages/builder/package.json` and `packages/storage/package.json`, so git asks each time whether those two files stay deleted. On `dev`, the other three are new files that git wants placed in the new folder. All are quick to answer, and this is the only move that leaves fewer packages.
+Joining the packages has a small cost that comes back. Every Chili3D release writes its version into `packages/builder/package.json` and `packages/storage/package.json`, so git asks each time whether those two files stay deleted. On `dev`, the six are `packages/builder/package.json`, `package-lock.json`, `packages/web/src/index.ts` and three new files that git wants placed in the new folder. All are quick to answer, and this is the only move that leaves fewer packages.
 
 Why the last five stay:
 
