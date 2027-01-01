@@ -67,7 +67,7 @@ export class AppBuilder {
         this._inits.push(async () => {
             Logger.info("initializing IndexedDBStorage");
 
-            const db = await import("@chili3d/storage");
+            const db = await import("../storage");
             this._storage = new db.IndexedDBStorage();
             await this._storage.createDBIfNeeded(Constants.DBName, [
                 Constants.DocumentTable,

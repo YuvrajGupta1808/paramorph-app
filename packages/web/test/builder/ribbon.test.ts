@@ -8,7 +8,7 @@ import {
     mergeRibbonProfiles,
     ParametricRibbonProfiles,
     type RibbonProfileExtra,
-} from "../src/ribbon";
+} from "../../src/builder/ribbon";
 
 describe("DefaultRibbon", () => {
     test("should be a non-empty array of tab profiles", () => {

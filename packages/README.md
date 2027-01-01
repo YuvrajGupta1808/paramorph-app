@@ -1,0 +1,80 @@
+# Guide to the packages
+
+The app is built from ten packages. Each one has a single job, its code in `src`, and its tests in `test`.
+
+| Package      | What it does                                                                                        | Open it to change                                | Uses                            |
+| ------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------- |
+| `ai`         | The chat assistant that can build and edit parts                                                    | What the assistant knows, or what it can do      | `core`, `element`, `parametric` |
+| `app`        | The Basic tools, such as box, cut, fillet and measure. It also opens, saves and closes documents    | A tool in the Basic tab, or a shortcut key       | `core`, `element`               |
+| `core`       | The shared base: documents, undo, math, commands, snapping, and the description of a shape          | Something that every other package relies on     | Nothing                         |
+| `element`    | Small building blocks for the screen, such as lists and radio buttons                               | A building block that several panels use         | `core`                          |
+| `i18n`       | Every text on the screen, in each language                                                          | A text                                           | `core`                          |
+| `parametric` | The Parametric and Sketch tools, whose steps stay editable                                          | A sketch tool, or a step such as extrude or hole | `core`                          |
+| `three`      | The 3D view: camera, colors, highlights                                                             | How a part looks on the screen                   | `core`, `element`               |
+| `ui`         | The window around the 3D view: ribbon, panels, dialogs, start page                                  | A panel, a dialog or the ribbon                  | `ai`, `core`, `element`         |
+| `wasm`       | The link to OpenCascade, the C++ library that calculates shapes                                     | How a shape is calculated, imported or exported  | `core`                          |
+| `web`        | Starts the app: puts all packages together, arranges the ribbon, and saves documents in the browser | The start, the ribbon's layout, or storage       | All others                      |
+
+The tests of `app` and `parametric` also use `wasm`, because they calculate real shapes.
+
+A package imports another by its name, for example `import { XYZ } from "@chili3d/core"`, and lists it in its own `package.json`. Two packages never import each other: the build stops on such a circle.
+
+## More about each package
+
+- **`ai`**: the chat panel, the providers (`src/llm`), the tools it acts through (`src/tools`) and the guidance it loads when it needs it (`src/skills`). Its `run_program` tool runs through `src/tools/capabilityEngine.ts`. It loads `parametric` only when it first builds a parametric part. With `?bridge=<port>` in the address, `src/bridge` gives the same tools to a program on the same computer.
+- **`app`**: `Application`, the shapes of the Basic tools (`src/bodys`), the commands (`src/commands`), and the services that run commands and shortcut keys (`src/services`).
+- **`core`**: mostly descriptions that other packages fill in, such as `IShape` and `IShapeFactory`. It also holds the math types, `Observable` data, `Result`, transactions with undo and redo, saving, plugins and the screen's interfaces. Fakes for tests are in `test-utils`.
+- **`i18n`**: one file for each language, with the same keys in all of them. The keys are in `core/src/i18n/keys.ts`.
+- **`parametric`**: described below.
+- **`three`**: the view, the camera, the visible objects, the highlighter, the view gizmo and the mesh export, built on Three.js.
+- **`ui`**: one folder for each part of the window: `home`, `project`, `property`, `ribbon`, `statusbar`, `toast`, `viewport`.
+- **`wasm`**: `ShapeFactory` and the shape classes call the C++ code, and `initWasm()` loads it. The built C++ module is in `lib`, and its source is in `cpp/` at the root of the repo.
+- **`web`**: `src/index.ts` is where the app starts. `src/builder` puts it together step by step: `.useIndexedDB().useWasmOcc().useParametric().useThree().useUI().build()`. It also holds the ribbon layout, where `mergeRibbonProfiles` adds the Parametric and Sketch tabs. `src/storage` saves documents in the browser's IndexedDB and loads on demand. The rest is the loading screen, updates, and the address options `?plugin=`, `?url=` and `?model=`.
+
+## Inside `parametric`
+
+A parametric part saves no finished shape. It saves an ordered list of steps, called features, and replays them from top to bottom after each change. An edit to an early step therefore rebuilds everything after it. A part that is not in use catches up when it is used again.
+
+Most of the package answers one question: after a rebuild, which face or edge is the one the user picked before? The kernel's history gives each face and edge a stable ID, and later steps store that ID in an `EdgeRef` or a `ProfileRef`. The timeline decides which version of a shape such a reference means.
+
+Three folders are large. Their files belong together like this:
+
+### `src/features`: the steps
+
+| Group                                | Files                                                                                                                                                                                                 |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The base of every step               | `bodyTimeline`, `feature`, `featureDependencies`, `hostSpace`, `operation`, `transform`                                                                                                               |
+| Extrude                              | `extrude`, `extrudeDraft`, `extrudeEnd`, `extrudeToFace`                                                                                                                                              |
+| Other steps that add or cut material | `boolean`, `helix`, `hole`, `holeStandards`, `loft`, `primitive`, `revolve`, `rib`, `ribChain`, `sweep`, `sweepGeometry`, `sweepTracked`, `thicken`, `thickenTracked`                                 |
+| Steps that change faces and edges    | `draft`, `draftTracked`, `edgeCorner` (fillet and chamfer), `neutralPlane`, `offsetFace`, `pressPull`, `removeFeature`, `sew`, `shell`, `shellTracked`, `split`                                       |
+| Copies                               | `mergeCopies`, `mirror`, `pattern`, `patternPath`                                                                                                                                                     |
+| Sketch outlines used by a step       | `profileBuilder`, `profileEntities`, `profileGeometry`, `profileMatcher`, `profileRef`, `profileSeeds`                                                                                                |
+| Finding the same face or edge again  | `annotationAssociation`, `bodyTracking`, `edgeMatcher`, `edgeRef`, `historyCompletion`, `idDiagnostics`, `nodeRefRemap`, `operationIds`, `refGeometry`, `sourceFaceMatcher`, `trackedId`, `vertexRef` |
+
+### `src/commands`: the tools that create the steps
+
+A file named `<step>Command` is the tool for that step. The others help:
+
+| Group                             | Files                                                                                                     |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Dragging and preview              | `axisDragHandler`, `draftDrag`, `extrudeDragStep`, `previewConfirmHandler`                                |
+| Cut, join and intersect           | `booleanPreview`, `booleanTargets`, `intersectingBody`                                                    |
+| Holes                             | `holeCenterPickHandler`, `holeFace`                                                                       |
+| Patterns                          | `patternSession`, `patternSources`                                                                        |
+| Picking                           | `bridgedRound`, `pickSettled`, `primitivePick`, `profileFaceSort`, `selectBodyFacesStep`, `splitToolStep` |
+| Press-pull                        | `pressPullStep`, `sketchPressPull`                                                                        |
+| Picking a lost face or edge again | `reselectSession`                                                                                         |
+
+### `src/sketch`: 2D sketches
+
+The tools are in `commands`, and the editor is in `editor`. The other files:
+
+| Group                   | Files                                                                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| The sketch and its data | `entityLayout`, `sketchError`, `sketchModel`, `sketchNode`, `sketchRollback`                                                           |
+| Solving rules and sizes | `autoConstraints`, `dimensionInference`, `garlic`, `solver`, `solverEntities`, `typedDimension`                                        |
+| Edits                   | `arrayOps`, `breakOps`, `cornerOps`, `entityEditOps`, `extendOps`, `mirrorOps`, `offsetOps`, `previewTypes`, `transformOps`, `trimOps` |
+| Curves                  | `curveEval`, `curveGeometry`, `curveMesh`                                                                                              |
+| Links to other parts    | `externalEntities`, `externalRef`, `planeRef`, `shapeSource`, `sourceTimeline`                                                         |
+| Text                    | `sketchText`, `textFusion`                                                                                                             |
+| The Sketch tab          | `ribbon`                                                                                                                               |

@@ -8,6 +8,14 @@
         "./pwa": "./src/pwa.ts"
     },
     "devDependencies": {
-        "@chili3d/builder": "*"
+        "@chili3d/ai": "*",
+        "@chili3d/app": "*",
+        "@chili3d/core": "*",
+        "@chili3d/element": "*",
+        "@chili3d/i18n": "*",
+        "@chili3d/parametric": "*",
+        "@chili3d/three": "*",
+        "@chili3d/ui": "*",
+        "@chili3d/wasm": "*"
     }
 }

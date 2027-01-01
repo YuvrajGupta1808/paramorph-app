@@ -3,7 +3,7 @@
 
 import { Logger } from "@chili3d/core";
 import { rs } from "@rstest/core";
-import { IndexedDBStorage } from "../src/indexedDBStorage";
+import { IndexedDBStorage } from "../../src/storage/indexedDBStorage";
 import { installFakeIndexedDB } from "./fakeIndexedDB";
 
 describe("IndexedDBStorage", () => {
