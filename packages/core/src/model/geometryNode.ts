@@ -68,9 +68,9 @@ export abstract class GeometryNode extends VisualNode {
         return this.getPrivateValue("faceMaterialPair", []);
     }
     set faceMaterialPair(value: FaceMaterialPair[]) {
-        const oldMaterisl = Array.isArray(this.materialId) ? [...this.materialId] : this.materialId;
+        const oldMaterial = Array.isArray(this.materialId) ? [...this.materialId] : this.materialId;
         const Face = [...this.faceMaterialPair];
-        this.setProperty("faceMaterialPair", value, () => this.updateVisual(oldMaterisl, Face));
+        this.setProperty("faceMaterialPair", value, () => this.updateVisual(oldMaterial, Face));
     }
 
     constructor(options: GeometryNodeOptions) {
@@ -230,7 +230,7 @@ export abstract class GeometryNode extends VisualNode {
         this.updateVisual(oldMaterial, oldFacePair);
     }
 
-    private readonly updateVisual = (oldMaterisl: string | string[], oldFacePair: FaceMaterialPair[]) => {
+    private readonly updateVisual = (oldMaterial: string | string[], oldFacePair: FaceMaterialPair[]) => {
         // Only the merge needs a mesh to write into. No raw faces yet, or a mesh a `refreshMesh`
         // dropped, means nothing to merge: the next `createMesh` merges from `_originFaceMesh`
         // with the pairs as they stand, so the paint is not lost — writing into a missing `_mesh`
@@ -255,12 +255,12 @@ export abstract class GeometryNode extends VisualNode {
             }
         }
 
-        this.emitPropertyChanged("materialId", oldMaterisl);
+        this.emitPropertyChanged("materialId", oldMaterial);
         this.emitPropertyChanged("faceMaterialPair", oldFacePair);
-        const newMaterisl = Array.isArray(this.materialId) ? [...this.materialId] : this.materialId;
+        const newMaterial = Array.isArray(this.materialId) ? [...this.materialId] : this.materialId;
         Transaction.add(
             this.document,
-            new PropertyHistoryRecord(this, "materialId", oldMaterisl, newMaterisl),
+            new PropertyHistoryRecord(this, "materialId", oldMaterial, newMaterial),
         );
         Transaction.add(
             this.document,

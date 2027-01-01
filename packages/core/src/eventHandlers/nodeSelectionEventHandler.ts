@@ -60,11 +60,11 @@ export class NodeSelectionHandler extends SelectionHandler {
 
     private getDetecting() {
         if (!this._detectAtMouse) return undefined;
-        const index = this._lockDetected ? this.getDetcedtingIndex() : 0;
+        const index = this._lockDetected ? this.getDetectingIndex() : 0;
         return this._detectAtMouse[index] || undefined;
     }
 
-    private getDetcedtingIndex() {
+    private getDetectingIndex() {
         if (!this._detectAtMouse) return -1;
         for (let i = 0; i < this._detectAtMouse.length; i++) {
             if (this._lockDetected === this._detectAtMouse[i]) {
@@ -103,7 +103,7 @@ export class NodeSelectionHandler extends SelectionHandler {
     protected override highlightNext(view: IView): void {
         if (this._detectAtMouse && this._detectAtMouse.length > 1) {
             const index = this._lockDetected
-                ? (this.getDetcedtingIndex() + 1) % this._detectAtMouse.length
+                ? (this.getDetectingIndex() + 1) % this._detectAtMouse.length
                 : 1;
             this._lockDetected = this._detectAtMouse[index];
             const detected = this.getDetecting();

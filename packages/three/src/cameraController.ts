@@ -351,11 +351,11 @@ export class CameraController extends Observable implements ICameraController {
         this.cancelTransition();
         const vector = this._target.clone().sub(this._position);
 
-        const zoomFactor = this.caclueZoomFactor(x, y, vector);
+        const zoomFactor = this.calculateZoomFactor(x, y, vector);
         const scale = delta > 0 ? zoomFactor : -zoomFactor;
         let mouse = this.mouseToWorld(x, y);
         if (this._camera instanceof PerspectiveCamera) {
-            mouse = this.caculePerspectiveCameraMouse(vector, mouse);
+            mouse = this.calculatePerspectiveCameraMouse(vector, mouse);
         }
         const targetMoveVector = this._target.clone().sub(mouse).multiplyScalar(scale);
         this._target.add(targetMoveVector);
@@ -370,7 +370,7 @@ export class CameraController extends Observable implements ICameraController {
         this.updateCameraPosionTarget();
     }
 
-    private caclueZoomFactor(x: number, y: number, direction: Vector3) {
+    private calculateZoomFactor(x: number, y: number, direction: Vector3) {
         const raycaster = new Raycaster();
         raycaster.setFromCamera(this.view.screenToCameraRect(x, y), this.camera);
         const intersect = raycaster.intersectObjects(this.view.content.visualShapes.children).at(0)?.point;
@@ -391,7 +391,7 @@ export class CameraController extends Observable implements ICameraController {
         this.camera.far = farPlane;
     }
 
-    private caculePerspectiveCameraMouse(direction: Vector3, mouse: Vector3) {
+    private calculatePerspectiveCameraMouse(direction: Vector3, mouse: Vector3) {
         const directionNormal = direction.clone().normalize();
         const dot = mouse.clone().sub(this._position).dot(directionNormal);
         const project = this._position.clone().add(directionNormal.clone().multiplyScalar(dot));

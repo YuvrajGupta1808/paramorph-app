@@ -10,7 +10,7 @@ A move was applied to an older Chili3D version, then all later Chili3D work up t
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `builder` and `storage` into `web` | 11 | 0 | 2 | 4 | 3 | 6 | Do |
 | `bodys` to `bodies` | 49 | 0 | 0 | 2 | 8 | 0 | Do |
-| Names inside one file, and log texts | 0 | Not tried | 0 | 1 | 2 | 1 | Do |
+| Names inside one file, and log texts | 0 | 0 | 1 | 3 | 5 | 1 | Do |
 | `three` to `viewer` | 47 | 0 | 0 | 3 | 25 | Not tried | Leave |
 | `wasm` to `geometry` | 45 | 2 | 6 | 7 | 33 | Not tried | Leave |
 | Group `parametric/src/features` into folders | 22 | 6 | 10 | 22 | Not there yet | Not tried | Leave |
@@ -50,14 +50,28 @@ Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`
 | --- | --- |
 | `packages/app/src/bodys`, `packages/app/test/bodys` | `bodies` |
 | `packages/ui/src/property/colorPorperty.module.css` | `colorProperty.module.css` |
+| `caclueZoomFactor` | `calculateZoomFactor` |
+| `caculePerspectiveCameraMouse` | `calculatePerspectiveCameraMouse` |
+| `cancleProp` | `cancelProp` |
+| `conioc` | `conic` |
+| `defination` | `definition` |
 | `extenstions` | `extensions` |
+| `getDetcedtingIndex` | `getDetectingIndex` |
+| `getNearstPointAndDirection` | `getNearestPointAndDirection` |
 | `handleApplicaionBuilt` | `handleApplicationBuilt` |
 | `heigth` | `height` |
+| `isEuqals` | `isEquals` |
+| `neareast1`, `neareast2` | `nearest1`, `nearest2` |
+| `newMaterisl`, `oldMaterisl` | `newMaterial`, `oldMaterial` |
+| `nodel` | `node` |
+| `nodeMatiralMape` | `nodeMaterialMap` |
 | `readInputedFiles` | `readSelectedFiles` |
 | `registed`, `stoped` in log texts | `registered`, `stopped` |
 | `totleLength` | `totalLength` |
+| `totleMatrix` | `totalMatrix` |
+| `totleTransform` | `totalTransform` |
 
-The five code names are each used inside one file only, so no plugin or macro can reach them. The style file is also named in `colorProperty.test.ts`, which changes with it. None is stored in a saved document. The pull request proves it by opening a document saved before the change.
+Each code name is a local variable, a parameter, a private member, or a function or class that its file does not export, so no plugin or macro depends on it. The style file is also named in `colorProperty.test.ts`, which changes with it. None is stored in a saved document. The pull request proves it by opening a document saved before the change.
 
 All other misspellings stay. The main ones, with the reason:
 
@@ -67,5 +81,8 @@ All other misspellings stay. The main ones, with the reason:
 - `excute`, in the names of undo steps. It stands in 33 places in `app` and `parametric`.
 - `hilightEdgeMaterial`. Chili3D's `dev` uses it in a new file, so a new name here would break the build after that update.
 - `ThreeVisulFactory`, which `three` offers to other packages.
+- `contenxtPanel`, `facePreviewOpion`, `highlighState`, `RefelectData` and `updateCameraPosionTarget`, which a plugin can use or override in `core` or `element`.
+- `transfrom`, `setEdgesMateiralTemperary` and `setFacesMateiralTemperary`, which several files share.
+- `navigatioMap` and `bubbleSizeSeconday`. Correcting them adds two conflicts with today's `dev`.
 - `SweepedNode`, because saved documents hold that class name.
 - `cpp/src/helps.cpp`, because renaming it would need a new WebAssembly build to prove it.
