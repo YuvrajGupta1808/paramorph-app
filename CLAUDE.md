@@ -16,26 +16,7 @@ npx rstest -t "should handle error case"       # filter by name
 
 ## Monorepo Structure
 
-Browser-based parametric 3D CAD: OCCT C++ kernel compiled to WebAssembly, rendered with Three.js. npm workspace under `packages/`:
-
-```
-web ──> builder ──> app ──> core
-                  ──> i18n / three / wasm ──> core
-                  ──> ui ──> core + element
-                  ──> ai ──> core
-                  ──> parametric ──> core
-```
-
-- **`core`** — Everything abstract: shape interfaces, math, document model, reactive data (`Observable`, `Binding`, `PubSub`), `Result<T,E>`, undo, commands, serialization, plugins, services, UI abstractions
-- **`parametric`** — Parametric feature-list bodies (Onshape-style) plus the 2D sketch module (`src/sketch/`, wrapping the garlic constraint solver). A body stores no shapes — only an ordered feature list replayed through `registerFeature` handlers, so any upstream edit re-evaluates an active body's chain, while a dormant off-tree body catches up when it resumes; the bulk of the module is stable identity for sub-shapes across rebuilds (kernel history → tracked ids → stored `EdgeRef`/`ProfileRef`) and the timeline rules for which shape a reference resolves against.
-- **`wasm`** — Concrete `ShapeFactory` → OCCT via Emscripten; exports `initWasm()`
-- **`three`** — Three.js viewport, camera controller, visuals, highlighter, gizmo, mesh export
-- **`element`** — Custom reactive DOM elements (radio groups, expanders, data converters)
-- **`ui`** — App chrome: main window, ribbon, property panels, project tree, dialogs, toast, status bar
-- **`app`** — `Application`, body nodes (`bodys/`), command implementations, `CommandService`, `HotkeyService`
-- **`ai`** — The in-app assistant: the chat panel, the tools it acts through, the skills it loads on demand, and the capability engine that runs its `run_program` modeling ops; also the `?bridge=<port>` client (`src/bridge/`) that hands the same tool registry to a local process over a WebSocket, driven by the separate `@chili3d/mcp` package
-- **`builder`** — `AppBuilder` fluent chain (`.useIndexedDB().useWasmOcc().useParametric().useThree().useUI().build()`), default ribbon layout; `mergeRibbonProfiles` merges module contributions (`SketchRibbonProfiles` from `@chili3d/parametric`, `ParametricRibbonProfiles` from builder's own `ribbon.ts`) into `DefaultRibbon`
-- **`i18n`** / **`storage`** / **`web`** — Locale data (en, zh-cn, pt-br) / IndexedDB persistence / entry point (loading screen, `?plugin=`/`?url=`/`?model=` params)
+Browser-based parametric 3D CAD: OCCT C++ kernel compiled to WebAssembly, rendered with Three.js. npm workspace under `packages/`. Read `packages/README.md` before working in a package: it says what each package does, which packages it uses, and where its files are.
 
 Import via workspace names (`import { ... } from "@chili3d/core"`); one root `tsconfig.json` covers all packages.
 

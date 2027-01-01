@@ -89,32 +89,7 @@ The commercial **Chili3D Pro** edition extends this into a full direct-editing s
 
 ## Architecture
 
-Chili3D is an npm workspace monorepo under `packages/`. `core` defines the interfaces; every other package implements or wires them:
-
-```
-web ──> builder ──> app ──> core + wasm
-                  ──> parametric ──> core
-                  ──> i18n ──> core
-                  ──> three ──> core
-                  ──> storage ──> core
-                  ──> ui ──> core + element
-                        └─> ai ──> core + element (+ parametric, loaded on demand)
-
-element ──> core
-```
-
-- **`core`** — Abstract interfaces (`IShape`, `IShapeFactory`), math (`XYZ`, `Matrix4`, `Plane`), document model, reactive data (`Observable`, `Binding`, `PubSub`), `Result<T,E>`, transactions/undo/redo, commands, serialization, plugin system, service container, UI abstractions
-- **`element`** — Custom reactive DOM elements (radio groups, expanders, data converters)
-- **`wasm`** — Concrete `ShapeFactory` calling into OCCT via Emscripten bindings
-- **`parametric`** — Feature-list bodies and the 2D sketch module: ordered feature data + handlers replayed on rebuild, the garlic constraint solver wrapper, tracked sub-shape references (`EdgeRef`, `ProfileRef`, vertex refs), body timelines, reselect sessions and the parametric command set
-- **`three`** — Three.js viewport, camera controller, visual objects, highlighter, gizmo, mesh export
-- **`i18n`** — Locale data (en, zh-cn, pt-br)
-- **`storage`** — IndexedDB persistence layer
-- **`ai`** — In-app assistant: browser-direct LLM providers, tool registry, the `run_program` capability engine and on-demand skills; the parametric module is pulled in lazily on first `run_parametric`. Also the `?bridge=<port>` client (`src/bridge/`) that hands the same tool registry to a local process over a WebSocket
-- **`ui`** — Application chrome: main window, ribbon/toolbar, property panels, project tree, dialogs, toast, status bar, chat panel host
-- **`app`** — Concrete `Application`, direct-modeling body node classes, command implementations, `CommandService`, `HotkeyService`
-- **`builder`** — `AppBuilder` with a fluent `.useIndexedDB().useWasmOcc().useParametric().useThree().useUI().build()` chain and default ribbon layout
-- **`web`** — Entry point: calls `AppBuilder`, shows loading screen, parses URL parameters
+The code is an npm workspace with ten packages under `packages/`. [The guide to the packages](packages/README.md) says what each one does, when to open it, and which packages it uses.
 
 ## Technology Stack
 

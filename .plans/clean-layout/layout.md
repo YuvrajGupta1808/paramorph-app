@@ -37,7 +37,7 @@ Two other ideas are left out without a trial:
 
 - `packages/builder/src` becomes `packages/web/src/builder`, and `packages/storage/src` becomes `packages/web/src/storage`. Their tests move the same way.
 - `storage` stays loaded on demand, as now.
-- Each package that stays lists in its `package.json` the workspace packages that its source or its tests import, and no others. `web` takes over what `builder` listed.
+- Each package that stays lists in its `package.json` the workspace packages that its source or its tests import by name, and no others. Two tests of `wasm` import files of `parametric` by their path, as before, so `wasm` does not list it. `web` takes over what `builder` listed.
 - `npm install` writes `package-lock.json` again.
 - `npm run build:types` prepares the types of every package for publishing, so a TypeScript project outside this repo can import `@chili3d/builder` or `@chili3d/storage`. It has to drop that import, so this pull request is marked as breaking.
 - The new guide, `packages/README.md`, comes with this pull request. `guides.md` describes it.
