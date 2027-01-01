@@ -15,19 +15,20 @@ The app is built from ten packages. Each one has a single job, its code in `src`
 | `wasm`       | The link to OpenCascade, the C++ library that calculates shapes                                     | How a shape is calculated, imported or exported  | `core`                          |
 | `web`        | Starts the app: puts all packages together, arranges the ribbon, and saves documents in the browser | The start, the ribbon's layout, or storage       | All others                      |
 
-The tests of `app` and `parametric` also use `wasm`, because they calculate real shapes.
+The tests of `app` and `parametric` also use `wasm`, because they calculate real shapes. Two tests of `wasm`, `edgeRefRepro` and `parametricBooleanUndo`, load files of `parametric` by their path. Moving one of those files breaks these tests.
 
-A package imports another by its name, for example `import { XYZ } from "@chili3d/core"`, and lists it in its own `package.json`. Two packages never import each other: the build stops on such a circle.
+Everywhere else, a package imports another by its name, for example `import { XYZ } from "@chili3d/core"`, and lists it in its own `package.json`. The code in `src` of two packages never imports each other: the build stops on such a circle. It does not look at tests.
 
 ## More about each package
 
 - **`ai`**: the chat panel, the providers (`src/llm`), the tools it acts through (`src/tools`) and the guidance it loads when it needs it (`src/skills`). Its `run_program` tool runs through `src/tools/capabilityEngine.ts`. It loads `parametric` only when it first builds a parametric part. With `?bridge=<port>` in the address, `src/bridge` gives the same tools to a program on the same computer.
 - **`app`**: `Application`, the shapes of the Basic tools (`src/bodys`), the commands (`src/commands`), and the services that run commands and shortcut keys (`src/services`).
 - **`core`**: mostly descriptions that other packages fill in, such as `IShape` and `IShapeFactory`. It also holds the math types, `Observable` data, `Result`, transactions with undo and redo, saving, plugins and the screen's interfaces. Fakes for tests are in `test-utils`.
-- **`i18n`**: one file for each language, with the same keys in all of them. The keys are in `core/src/i18n/keys.ts`.
+- **`element`**: functions that create HTML elements (`src/elements.ts`), lists that follow their data (`src/collection.ts`), radio buttons, foldable sections (`src/expander`), and the converters between a value and the text in a field (`src/converters`).
+- **`i18n`**: one file for each language. The keys are in `core/src/i18n/keys.ts`. `en` and `zh-cn` have a text for every key. `pt-br` and `ru` have only some, and the app shows the others in English.
 - **`parametric`**: described below.
 - **`three`**: the view, the camera, the visible objects, the highlighter, the view gizmo and the mesh export, built on Three.js.
-- **`ui`**: one folder for each part of the window: `home`, `project`, `property`, `ribbon`, `statusbar`, `toast`, `viewport`.
+- **`ui`**: one folder for each part of the window: `home`, `project`, `property`, `ribbon`, `statusbar`, `toast`, `viewport`. The mouse pointers are in `cursor`.
 - **`wasm`**: `ShapeFactory` and the shape classes call the C++ code, and `initWasm()` loads it. The built C++ module is in `lib`, and its source is in `cpp/` at the root of the repo.
 - **`web`**: `src/index.ts` is where the app starts. `src/builder` puts it together step by step: `.useIndexedDB().useWasmOcc().useParametric().useThree().useUI().build()`. It also holds the ribbon layout, where `mergeRibbonProfiles` adds the Parametric and Sketch tabs. `src/storage` saves documents in the browser's IndexedDB and loads on demand. The rest is the loading screen, updates, and the address options `?plugin=`, `?url=` and `?model=`.
 
@@ -37,23 +38,36 @@ A parametric part saves no finished shape. It saves an ordered list of steps, ca
 
 Most of the package answers one question: after a rebuild, which face or edge is the one the user picked before? The kernel's history gives each face and edge a stable ID, and later steps store that ID in an `EdgeRef` or a `ProfileRef`. The timeline decides which version of a shape such a reference means.
 
+`src/parametricBodyNode.ts` is the part itself: it holds the steps and replays them. Next to it, `src/plane` holds the planes that a user adds, and `src/program` builds sketches and steps from a list in JSON, which is how the assistant makes a parametric part. `src/variableSync.ts` and `src/nodeWatch.ts` notice when a variable or another object changes that a part depends on.
+
 Three folders are large. Their files belong together like this:
 
 ### `src/features`: the steps
 
-| Group                                | Files                                                                                                                                                                                                 |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The base of every step               | `bodyTimeline`, `feature`, `featureDependencies`, `hostSpace`, `operation`, `transform`                                                                                                               |
-| Extrude                              | `extrude`, `extrudeDraft`, `extrudeEnd`, `extrudeToFace`                                                                                                                                              |
-| Other steps that add or cut material | `boolean`, `helix`, `hole`, `holeStandards`, `loft`, `primitive`, `revolve`, `rib`, `ribChain`, `sweep`, `sweepGeometry`, `sweepTracked`, `thicken`, `thickenTracked`                                 |
-| Steps that change faces and edges    | `draft`, `draftTracked`, `edgeCorner` (fillet and chamfer), `neutralPlane`, `offsetFace`, `pressPull`, `removeFeature`, `sew`, `shell`, `shellTracked`, `split`                                       |
-| Copies                               | `mergeCopies`, `mirror`, `pattern`, `patternPath`                                                                                                                                                     |
-| Sketch outlines used by a step       | `profileBuilder`, `profileEntities`, `profileGeometry`, `profileMatcher`, `profileRef`, `profileSeeds`                                                                                                |
-| Finding the same face or edge again  | `annotationAssociation`, `bodyTracking`, `edgeMatcher`, `edgeRef`, `historyCompletion`, `idDiagnostics`, `nodeRefRemap`, `operationIds`, `refGeometry`, `sourceFaceMatcher`, `trackedId`, `vertexRef` |
+| Group                                   | Files                                                                                                                                                                                                 |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The base of every step                  | `bodyTimeline`, `feature`, `featureDependencies`                                                                                                                                                      |
+| Used by several steps                   | `hostSpace`, `neutralPlane`, `operation`, `sweepGeometry`, `sweepTracked`                                                                                                                             |
+| Extrude                                 | `extrude`, `extrudeDraft`, `extrudeEnd`, `extrudeToFace`, `pressPull` (an extrude that starts from a face)                                                                                            |
+| Other steps that add or cut material    | `boolean`, `helix`, `hole`, `holeStandards`, `loft`, `primitive`, `revolve`, `rib`, `ribChain`, `sweep`, `thicken`, `thickenTracked`                                                                  |
+| Steps that change what is already there | `draft`, `draftTracked`, `edgeCorner` (fillet and chamfer), `offsetFace`, `removeFeature`, `sew`, `shell`, `shellTracked`, `split`                                                                    |
+| The step that moves the part            | `transform`                                                                                                                                                                                           |
+| Copies                                  | `mergeCopies`, `mirror`, `pattern`, `patternPath`                                                                                                                                                     |
+| Sketch outlines used by a step          | `profileBuilder`, `profileEntities`, `profileGeometry`, `profileMatcher`, `profileRef`, `profileSeeds`                                                                                                |
+| Finding the same face or edge again     | `annotationAssociation`, `bodyTracking`, `edgeMatcher`, `edgeRef`, `historyCompletion`, `idDiagnostics`, `nodeRefRemap`, `operationIds`, `refGeometry`, `sourceFaceMatcher`, `trackedId`, `vertexRef` |
 
 ### `src/commands`: the tools that create the steps
 
-A file named `<step>Command` is the tool for that step. The others help:
+A file whose name ends in `Command` is a tool. Most tools create the step in their name. These do something else:
+
+- `detachCommand` turns an instance into a copy of its own.
+- `modifyCornerCommand` changes the size of a fillet or chamfer.
+- `planeCommand` adds a plane.
+- `pressPullCommand` starts the tool that fits what the user picked.
+- `reselectCommand` lets the user pick a lost face or edge again.
+- `variableCommand` opens the variables.
+
+The other files help the tools:
 
 | Group                             | Files                                                                                                     |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------- |
