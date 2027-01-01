@@ -156,7 +156,7 @@ Unmerged branches do name the manual. `refactor/remove-plugins` (pull request #2
 
 ## Done when
 
-- Every button has an entry. A script outside the repo takes each tab, group and command from `packages/builder/src/ribbon.ts` and `packages/parametric/src/sketch/ribbon.ts`, translates it through `packages/i18n/src/en.ts`, and looks for that heading in the file of its group. The title bar and the two plugin buttons are compared by hand.
+- Every button has an entry. A script outside the repo takes each tab, group and command from `packages/web/src/builder/ribbon.ts` and `packages/parametric/src/sketch/ribbon.ts`, translates it through `packages/i18n/src/en.ts`, and looks for that heading in the file of its group. The title bar and the two plugin buttons are compared by hand.
 - Every entry was tried in the app at `http://localhost:8080`, or says that it was not.
 - The bracket and the phone stand were followed from an empty document to a STEP file, and the third example from the bracket's file. Each page states the volume. The exported file, opened again, has that volume within 0.1%.
 - Every link and every picture in `docs` exists, and every picture is used.
