@@ -13,7 +13,7 @@ The repo gets one plain guide to its packages, and every wrong or outdated instr
 | `CLAUDE.md` | One paragraph of about 960 words holds the rules of the C++ code | Move it to `cpp/README.md`, split under headings, with no fact lost. One line stays: read that file before changing `cpp/` |
 | `CLAUDE.md` | The Git section asks for emoji commits and a `dev` branch, and the code style asks for functions of about 30 lines. The Dev Bible below it says otherwise | Delete both |
 | `README.md` | The clone command, the discussions and issues links, and the support address are Chili3D's | Our repo and its issues, with one clear line that credits Chili3D and links to it. No private address replaces the old one |
-| `cpp/README.md`, `tsconfig.json` | They name `packages/chili-wasm/lib`, which does not exist | `packages/wasm/lib` in the guide. The `tsconfig.json` entry goes, if the type check stays the same |
+| `cpp/README.md` | It names `packages/chili-wasm/lib`, which does not exist | `packages/wasm/lib` |
 | `biome.json` | It ignores `occ-wasm`, which does not exist | Delete the entry |
 | Two comments in `parametric` | They point to `docs/parametric.md`, which does not exist | Delete the pointer |
 | `packages/parametric/test/sketch/solver.test.ts` | A comment is Chinese | English |
@@ -31,12 +31,14 @@ The comments are in these files:
 - `core`: `foundation/transaction.ts`, `foundation/utils/download.ts`, `modelManager.ts`, `text/contourRegions.ts`
 - `parametric`: `commands/extrudeCommand.ts`, `commands/pressPullStep.ts`, `features/feature.ts`, `sketch/commands/sketchTransform.ts`, `sketch/editor/sketchEventHandler.ts`
 - `three`: `threeView.ts`, `threeVisualContext.ts`
-- `ui`: `mainWindow.ts`, `permanent.ts`, `property/material/materialEditor.ts`
+- `ui`: `mainWindow.ts`, `permanent.ts`, `property/featureListProperty.module.css`, `property/material/materialEditor.ts`, `ribbon/commandContext.module.css`
+- `cpp/src/factory.cpp`
 
 Only the lines of the comment change, so a later Chili3D change conflicts only when it touches the same lines. The pull request shows a trial merge with Chili3D's `dev`.
 
 ## What stays
 
+- The entry for the same missing folder in `tsconfig.json`. It does no harm, and issue #25 changes the line above it.
 - The long comments in `parametric`. They explain why the geometry code does what it does.
 - Most comments with "no longer". They describe the running app, not the past.
 - The Chinese texts in `public/index.html`, `commandContext.ts` and `nodeSelectionEventHandler.ts`. Issue #25 has already translated them on its branches.

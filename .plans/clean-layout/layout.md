@@ -41,7 +41,7 @@ Two other ideas are left out without a trial:
 - `npm install` writes `package-lock.json` again.
 - The new guide, `packages/README.md`, comes with this pull request. `guides.md` describes it.
 
-Issue #25 has unmerged branches. A trial merge with its last one gives one conflict, in `ribbon.test.ts`.
+Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`, and in `README.md` and `CLAUDE.md`, where the package lists become a link to the new guide.
 
 ## Names: `refactor/fix-misspelled-names`
 
@@ -55,7 +55,7 @@ Issue #25 has unmerged branches. A trial merge with its last one gives one confl
 | `registed`, `stoped` in log texts | `registered`, `stopped` |
 | `totleLength` | `totalLength` |
 
-Each of the five names is used inside one file only, so no plugin or macro can reach it. None is stored in a saved document. The pull request proves it by opening a document saved before the change.
+The four code names are each used inside one file only, so no plugin or macro can reach them. The style file is also named in `colorProperty.test.ts`, which changes with it. None is stored in a saved document. The pull request proves it by opening a document saved before the change.
 
 These misspellings stay:
 

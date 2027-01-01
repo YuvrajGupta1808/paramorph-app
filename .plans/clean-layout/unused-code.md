@@ -29,7 +29,7 @@ A type does not exist at run time, so no plugin or macro can call one.
 
 - `pointAtLength` in `parametric`, and `forgetOutline` and `MAX_FONT_BYTES` in `core`: tests use them to check code that stays.
 - `IComplexCurve` in `core`: a script names it.
-- Unused imports in tests and plugins. Removing them in tests gave 5 conflicts after 90 days, and issue #25 deletes the plugins.
+- Unused imports in tests and plugins. Removing them in tests gave 5 conflicts after 90 days, and issue #25 deletes the plugins. The import of `AnnotationOptions` in `annotation.test.ts` is the exception, because it goes with the type.
 
 ## Saved files
 

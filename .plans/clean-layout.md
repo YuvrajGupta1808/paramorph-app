@@ -51,4 +51,4 @@ Each pull request, on its final commit:
 - 2027-01-01: No issue, because this plan holds the whole description.
 - 2027-01-01: Four small pull requests instead of one, so each can be reviewed and undone alone.
 - 2027-01-01: Packages keep Chili3D's names. The guide explains each one in plain words, which helps as much as a rename and costs nothing.
-- 2027-01-01: This work does not wait for issue #25, because its pull request has open findings and no date. It leaves out what would clash with that work. The one conflict that remains, in `ribbon.test.ts`, is solved by whoever merges second.
+- 2027-01-01: This work does not wait for issue #25, because its pull request has open findings and no date. It leaves out most of what would clash with that work. Conflicts remain in `ribbon.test.ts`, and in `README.md` and `CLAUDE.md`, where the package lists become a link. Whoever merges second solves them.
