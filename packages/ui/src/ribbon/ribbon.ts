@@ -18,7 +18,6 @@ import {
     type Ribbon,
     type RibbonGroup,
     type RibbonTab,
-    type RibbonTabKeys,
 } from "@chili3d/core";
 import { a, collection, createIcon, div, label, span, svg } from "@chili3d/element";
 import { buildSourceCodeUrl } from "../sourceCodeUrl";

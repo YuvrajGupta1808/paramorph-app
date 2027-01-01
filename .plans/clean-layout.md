@@ -31,7 +31,7 @@ We still take fixes from Chili3D, so each move was first tried on older Chili3D 
 
 ## Steps
 
-- [ ] Remove unused code: `refactor/remove-unused-code`
+- [x] Remove unused code: `refactor/remove-unused-code`
 - [ ] Join the three start-up packages and add the guide to the packages: `refactor/join-startup-packages`
 - [ ] Correct misspelled names: `refactor/fix-misspelled-names`
 - [ ] Correct the other guides and the comments, and move this plan to the archive: `docs/clear-guides`
@@ -41,7 +41,7 @@ We still take fixes from Chili3D, so each move was first tried on older Chili3D 
 Each pull request, on its final commit:
 
 - `npx tsc --noEmit`, `npm test` and `npm run build` pass on Node 24. Only tests of deleted code are gone, and the pull request names them.
-- `npm run test:scenarios` passes against a running `npm run dev`.
+- `npm run test:scenarios` passes against a running `npm run dev`. The first run after a fresh start of the app can hang, also on `develop` without these changes, so the second run counts.
 - `npx biome check .` reports no more errors and warnings than `develop`.
 - In the running app, these work: draw a box and a cylinder, cut, fillet, undo and redo, save and reopen, open a file saved before the change, export and import a STEP file, and open the assistant without a key. The volume after the cut matches a calculation by hand. The volume after the fillet is the same after reopening and after the STEP file.
 - A trial merge with Chili3D's `main` and `dev` has no conflict that `develop` does not have, except those named in this plan. The type check passes on the merge with `main`.

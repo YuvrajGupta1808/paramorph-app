@@ -7,7 +7,6 @@ export * from "./config";
 export * from "./constants";
 export * from "./dataExchange";
 export * from "./document";
-export * from "./editor";
 export * from "./eventHandlers";
 export * from "./foundation";
 export * from "./guide";

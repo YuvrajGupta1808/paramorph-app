@@ -95,12 +95,6 @@ export interface RefSegmentAnnotationOptions extends AnnotationOptionsBase {
     endPoint: XYZ;
 }
 
-export type AnnotationOptions =
-    | DimensionAnnotationOptions
-    | TextAnnotationOptions
-    | RefInfiniteLineAnnotationOptions
-    | RefSegmentAnnotationOptions;
-
 /** The point properties a resolved association writes as one change. */
 type DerivedPointKey =
     | "startPoint"

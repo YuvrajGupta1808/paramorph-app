@@ -39,3 +39,4 @@ A saved document names its classes, and `fuse.ts` registers one. The app opens o
 
 - When Chili3D changes a deleted file, git reports one conflict for it, and the answer is to delete it again.
 - The imports gave 1 conflict after 60 days, and 2 after 90 and after 180. Chili3D's `dev` branch gives 1 today, in `shapeNode.ts`.
+- The deleted types give 1 more with `dev`, in `packages/core/src/visual/index.ts`, where both sides change neighbouring lines.

@@ -5,7 +5,6 @@ import {
     type Continuity,
     gc,
     type IBezierSurface,
-    type IBoundedSurface,
     type IBSplineSurface,
     type ICompositeSurface,
     type IConicalSurface,
@@ -276,8 +275,6 @@ export class OccPlateSurface extends OccSurface implements IPlateSurface {
         this.plateSurface.setBounds(u1, u2, v1, v2);
     }
 }
-
-export class OccBoundedSurface extends OccSurface implements IBoundedSurface {}
 
 export class OccElementarySurface extends OccSurface implements IElementarySurface {
     constructor(private elementarySurface: Geom_ElementarySurface) {

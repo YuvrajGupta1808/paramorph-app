@@ -2,7 +2,6 @@
 // See LICENSE file in the project root for full license information.
 
 import {
-    type FeatureParameter,
     type IEdge,
     type IShape,
     LENGTH_UNITS,

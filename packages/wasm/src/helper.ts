@@ -6,23 +6,19 @@ import {
     type CurveType,
     gc,
     type JoinType,
-    type Line,
     Matrix4,
     type OffsetMode,
     type Orientation,
     Plane,
     type ShapeType,
     ShapeTypes,
-    type SurfaceType,
     XYZ,
 } from "@chili3d/core";
 import type {
     BRepOffset_Mode,
     Geom_Curve,
-    Geom_Surface,
     GeomAbs_JoinType,
     GeomAbs_Shape,
-    gp_Ax1,
     gp_Ax2,
     gp_Ax3,
     gp_Dir,
@@ -45,22 +41,6 @@ export function toDir(value: Vector3) {
 
 export function toPnt(value: Vector3) {
     return new wasm.gp_Pnt(value.x, value.y, value.z);
-}
-
-export function toVec(value: Vector3) {
-    return new wasm.gp_Vec(value.x, value.y, value.z);
-}
-
-export function toAx1(ray: Line): gp_Ax1 {
-    return gc((c) => {
-        return new wasm.gp_Ax1(c(toPnt(ray.point)), c(toDir(ray.direction)));
-    });
-}
-
-export function toAx2(plane: Plane): gp_Ax2 {
-    return gc((c) => {
-        return new wasm.gp_Ax2(c(toPnt(plane.origin)), c(toDir(plane.normal)), c(toDir(plane.xvec)));
-    });
 }
 
 export function toAx3(plane: Plane): gp_Ax3 {
@@ -195,29 +175,6 @@ export function getShapeEnum(shapeType: ShapeType): TopAbs_ShapeEnum {
     }
 }
 
-export function getActualShape(shape: TopoDS_Shape): TopoDS_Shape {
-    switch (shape.shapeType()) {
-        case wasm.TopAbs_ShapeEnum.TopAbs_COMPOUND:
-            return wasm.TopoDS.compound(shape);
-        case wasm.TopAbs_ShapeEnum.TopAbs_COMPSOLID:
-            return wasm.TopoDS.compsolid(shape);
-        case wasm.TopAbs_ShapeEnum.TopAbs_SOLID:
-            return wasm.TopoDS.solid(shape);
-        case wasm.TopAbs_ShapeEnum.TopAbs_SHELL:
-            return wasm.TopoDS.shell(shape);
-        case wasm.TopAbs_ShapeEnum.TopAbs_FACE:
-            return wasm.TopoDS.face(shape);
-        case wasm.TopAbs_ShapeEnum.TopAbs_WIRE:
-            return wasm.TopoDS.wire(shape);
-        case wasm.TopAbs_ShapeEnum.TopAbs_EDGE:
-            return wasm.TopoDS.edge(shape);
-        case wasm.TopAbs_ShapeEnum.TopAbs_VERTEX:
-            return wasm.TopoDS.vertex(shape);
-        default:
-            return shape;
-    }
-}
-
 export function getJoinType(joinType: JoinType): GeomAbs_JoinType {
     switch (joinType) {
         case "arc":
@@ -257,25 +214,6 @@ export function getCurveType(curve: Geom_Curve): CurveType {
     else if (isType("Geom_TrimmedCurve")) return "trimmedCurve";
 
     throw new Error("Unknown curve type");
-}
-
-export function getSurfaceType(surface: Geom_Surface): SurfaceType {
-    const isType = (type: string) => wasm.Transient.isInstance(surface, type);
-    if (isType("GeomPlate_Surface")) return "plate";
-    else if (isType("Geom_Plane")) return "plane";
-    else if (isType("Geom_SurfaceOfLinearExtrusion")) return "extrusion";
-    else if (isType("Geom_SurfaceOfRevolution")) return "revolution";
-    else if (isType("Geom_OffsetSurface")) return "offset";
-    else if (isType("Geom_BSplineSurface")) return "bspline";
-    else if (isType("Geom_BezierSurface")) return "bezier";
-    else if (isType("Geom_CylindricalSurface")) return "cylinder";
-    else if (isType("Geom_ConicalSurface")) return "conical";
-    else if (isType("Geom_SphericalSurface")) return "spherical";
-    else if (isType("Geom_RectangularTrimmedSurface")) return "rectangularTrimmed";
-    else if (isType("Geom_ToroidalSurface")) return "toroidal";
-    else if (isType("ShapeExtent_CompositeSurface")) return "composite";
-
-    throw new Error("Unknown surface type");
 }
 
 export function convertToContinuity(cni: GeomAbs_Shape) {

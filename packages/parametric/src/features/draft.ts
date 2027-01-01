@@ -16,7 +16,6 @@ import {
     type DraftFeatureData,
     type FeatureContext,
     type FeatureHandler,
-    type NeutralPlaneRef,
     planeRefNodeId,
     registerFeature,
 } from "./feature";

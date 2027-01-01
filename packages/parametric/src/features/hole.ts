@@ -3,7 +3,6 @@
 
 import {
     ANGLE_UNITS,
-    type FeatureParameter,
     type I18nKeys,
     type IDocument,
     type IEdge,

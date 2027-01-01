@@ -1234,42 +1234,6 @@ export function pointAtLength(entity: CurveEntity, s: number): [number, number] 
     return points[points.length - 1];
 }
 
-/** The drawn curve between arclengths s0 and s1 (s1 < s0 runs backwards) as a polyline. */
-export function samplePiece(entity: CurveEntity, s0: number, s1: number, segments = 32): [number, number][] {
-    const adapter = adapterOf(entity);
-    const total = entityArcLength(entity);
-    if (total < 1e-30) return [adapter.evaluate(adapter.domain[0])];
-    const points: [number, number][] = [];
-    for (let i = 0; i <= segments; i++) {
-        const s = Math.min(s0 + ((s1 - s0) * i) / segments, total);
-        points.push(adapter.evaluate(parameterAtLength(adapter, adapter.domain, s)));
-    }
-    return points;
-}
-
-/**
- * The natural parameter covering arclength `s` over `domain`, inverted by polyline
- * walking. Fine at these densities, and the pieces drawn from it (the trim's and the
- * extend's previews) share the tolerance.
- */
-function parameterAtLength(adapter: CurveAdapter, domain: [number, number], s: number): number {
-    const steps = 64;
-    const width = domain[1] - domain[0];
-    let covered = 0;
-    let previous = adapter.evaluate(domain[0]);
-    for (let i = 1; i <= steps; i++) {
-        const t = domain[0] + (width * i) / steps;
-        const point = adapter.evaluate(t);
-        const segment = Math.hypot(point[0] - previous[0], point[1] - previous[1]);
-        if (covered + segment >= s && segment > 1e-30) {
-            return t - ((covered + segment - s) / segment) * (width / steps);
-        }
-        covered += segment;
-        previous = point;
-    }
-    return domain[1];
-}
-
 // ------------------------------------------------------------------ Support-curve arclength
 
 /**
