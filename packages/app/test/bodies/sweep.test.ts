@@ -5,7 +5,7 @@ import type { IDocument } from "@chili3d/core";
 import { Result, ShapeTypes } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { SweepedNode } from "../../src/bodys/sweep";
+import { SweepedNode } from "../../src/bodies/sweep";
 import { createMockShape, createMockWire, setupShapeFactoryMock } from "./_utils";
 
 describe("SweepedNode", () => {

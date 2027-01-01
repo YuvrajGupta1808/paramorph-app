@@ -3,7 +3,7 @@
 
 import { Matrix4, ShapeTypes, VisualStates, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { RevolvedNode } from "../../../src/bodys/revolve";
+import { RevolvedNode } from "../../../src/bodies/revolve";
 import { Revolve } from "../../../src/commands/create/revolve";
 import {
     ensureGlobalStubApp,

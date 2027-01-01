@@ -12,7 +12,7 @@ import {
 } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { TextNode } from "../../src/bodys/text";
+import { TextNode } from "../../src/bodies/text";
 import { createMockShape, setupShapeFactoryMock } from "./_utils";
 
 /** A font whose one glyph is a square, so the shape has something to extrude. */

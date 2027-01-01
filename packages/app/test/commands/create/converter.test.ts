@@ -13,7 +13,7 @@ import {
     type VisualNode,
 } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, rs, test } from "@rstest/core";
-import { WireNode } from "../../../src/bodys/wire";
+import { WireNode } from "../../../src/bodies/wire";
 import {
     ConvertToCompound,
     ConvertToFace,

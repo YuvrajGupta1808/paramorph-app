@@ -11,7 +11,7 @@ import {
     Precision,
     type XYZ,
 } from "@chili3d/core";
-import { BoxNode } from "../../bodys";
+import { BoxNode } from "../../bodies";
 import { RectCommandBase } from "./rect";
 
 @command({

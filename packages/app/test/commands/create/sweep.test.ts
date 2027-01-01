@@ -3,7 +3,7 @@
 
 import { Matrix4, Result, ShapeTypes, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { SweepedNode } from "../../../src/bodys/sweep";
+import { SweepedNode } from "../../../src/bodies/sweep";
 import { Sweep } from "../../../src/commands/create/sweep";
 import { ensureGlobalStubApp, seedStepDatas, shapeStepResult, wireCommand } from "../commandTestUtils";
 

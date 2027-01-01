@@ -5,7 +5,7 @@ import type { IDocument } from "@chili3d/core";
 import { Result, Serializer, XYZ } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { ConeNode } from "../../src/bodys/cone";
+import { ConeNode } from "../../src/bodies/cone";
 import { createMockShape, setupShapeFactoryMock, setupSimpleShapeFactoryMock } from "./_utils";
 
 describe("ConeNode", () => {

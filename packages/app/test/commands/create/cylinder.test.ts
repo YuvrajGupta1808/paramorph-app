@@ -3,7 +3,7 @@
 
 import { Config, Plane, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { CylinderNode } from "../../../src/bodys/cylinder";
+import { CylinderNode } from "../../../src/bodies/cylinder";
 import { Cylinder } from "../../../src/commands/create/cylinder";
 import { ensureGlobalStubApp, pointStepResult, seedStepDatas, wireCommand } from "../commandTestUtils";
 

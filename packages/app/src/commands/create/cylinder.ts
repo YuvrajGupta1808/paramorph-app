@@ -14,7 +14,7 @@ import {
     type SnapLengthAtPlaneData,
     type XYZ,
 } from "@chili3d/core";
-import { CylinderNode } from "../../bodys";
+import { CylinderNode } from "../../bodies";
 import { CreateCommand } from "../createCommand";
 
 @command({

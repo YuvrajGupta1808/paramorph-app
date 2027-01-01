@@ -5,7 +5,7 @@ import type { IDocument } from "@chili3d/core";
 import { Result, Serializer } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { PyramidNode } from "../../src/bodys/pyramid";
+import { PyramidNode } from "../../src/bodies/pyramid";
 import { createMockShape, defaultPlane, setupShapeFactoryMock, setupSimpleShapeFactoryMock } from "./_utils";
 
 describe("PyramidNode", () => {

@@ -1092,7 +1092,7 @@ const PROFILE_PARAMS: Record<string, string> = { prism: "shape", revolve: "profi
  * The model hands a `polygon` (a wire) or a `circle` (an edge) to prism/revolve about as often as
  * it hands over a face, and the factory sweeps it as-is — into an open SHELL, silently, instead of
  * a solid. The app's own extrude/revolve bodies close the profile into a face at their call sites
- * for exactly this reason (`closedProfileToFace` in app's bodys/extrude.ts); this is that step for
+ * for exactly this reason (`closedProfileToFace` in app's bodies/extrude.ts); this is that step for
  * the ops. An open profile cannot become a face, so it is passed through unchanged.
  */
 function closeProfileParam(cap: ShapeCapability, op: Op, params: unknown[], factory: unknown): void {

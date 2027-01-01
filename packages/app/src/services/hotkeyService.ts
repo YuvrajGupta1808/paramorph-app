@@ -64,7 +64,7 @@ export class HotkeyService implements IService {
 
     register(app: IApplication): void {
         this.app = app;
-        Logger.info(`${HotkeyService.name} registed`);
+        Logger.info(`${HotkeyService.name} registered`);
     }
 
     start(): void {
@@ -80,7 +80,7 @@ export class HotkeyService implements IService {
         window.removeEventListener("keydown", this.eventHandlerKeyDown);
         window.removeEventListener("keydown", this.commandKeyDown);
         Config.instance.removePropertyChanged(this.handleConfigChanged);
-        Logger.info(`${HotkeyService.name} stoped`);
+        Logger.info(`${HotkeyService.name} stopped`);
     }
 
     private readonly executeCommand = (_commandName: CommandKeys) => {
@@ -152,9 +152,9 @@ export class HotkeyService implements IService {
 
     getCommand(keys: Keys): CommandKeys | undefined {
         const maxKeyLength = 20;
-        const totleLength = this.keys.length + keys.key.length;
-        if (totleLength > maxKeyLength) {
-            this.keys = this.keys.slice(totleLength - maxKeyLength);
+        const totalLength = this.keys.length + keys.key.length;
+        if (totalLength > maxKeyLength) {
+            this.keys = this.keys.slice(totalLength - maxKeyLength);
         }
         this.keys.push(keys.key);
 

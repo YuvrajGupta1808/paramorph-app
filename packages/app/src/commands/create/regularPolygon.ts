@@ -14,7 +14,7 @@ import {
     type SnapLengthAtPlaneData,
     type XYZ,
 } from "@chili3d/core";
-import { RegularPolygonNode } from "../../bodys";
+import { RegularPolygonNode } from "../../bodies";
 import { CreateFaceableCommand } from "../createCommand";
 
 @command({

@@ -3,7 +3,7 @@
 
 import { type IEdge, MathUtils, Precision, ShapeTypes, XYZ } from "@chili3d/core";
 import { describe, expect, test } from "@rstest/core";
-import { WireFilletBuilder } from "../../src/bodys/pipe";
+import { WireFilletBuilder } from "../../src/bodies/pipe";
 
 /**
  * Helpers to create mock IEdge objects for WireFilletBuilder tests.

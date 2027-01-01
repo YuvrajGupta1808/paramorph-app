@@ -16,7 +16,7 @@ import {
     XYZ,
 } from "@chili3d/core";
 import { describe, expect, rs, test } from "@rstest/core";
-import { BooleanNode } from "../../src/bodys/boolean";
+import { BooleanNode } from "../../src/bodies/boolean";
 import { BooleanCommon, BooleanCut, BooleanFuse } from "../../src/commands/boolean";
 import {
     ensureGlobalStubApp,

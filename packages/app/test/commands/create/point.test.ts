@@ -3,7 +3,7 @@
 
 import { XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { PointNode } from "../../../src/bodys/point";
+import { PointNode } from "../../../src/bodies/point";
 import { Point } from "../../../src/commands/create/point";
 import { ensureGlobalStubApp, seedStepDatas, wireCommand } from "../commandTestUtils";
 

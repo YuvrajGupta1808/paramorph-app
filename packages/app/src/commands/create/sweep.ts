@@ -20,7 +20,7 @@ import {
     type VisualShapeData,
     VisualStates,
 } from "@chili3d/core";
-import { SweepedNode } from "../../bodys";
+import { SweepedNode } from "../../bodies";
 import { CreateFromSelectionCommand } from "../createCommand";
 
 @command({

@@ -10,7 +10,7 @@ import {
     type Plane,
     type XYZ,
 } from "@chili3d/core";
-import { PyramidNode } from "../../bodys";
+import { PyramidNode } from "../../bodies";
 import { RectCommandBase } from "./rect";
 
 @command({

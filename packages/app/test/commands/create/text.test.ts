@@ -13,7 +13,7 @@ import {
     XYZ,
 } from "@chili3d/core";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { TextNode } from "../../../src/bodys/text";
+import { TextNode } from "../../../src/bodies/text";
 import { TextCommand } from "../../../src/commands/create/text";
 import {
     ensureGlobalStubApp,

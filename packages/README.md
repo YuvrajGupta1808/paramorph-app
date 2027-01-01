@@ -22,7 +22,7 @@ Apart from these, a package imports another by its name, for example `import { X
 ## More about each package
 
 - **`ai`**: the chat panel, the providers (`src/llm`), the tools it acts through (`src/tools`) and the guidance it loads when it needs it (`src/skills`). Its `run_program` tool runs through `src/tools/capabilityEngine.ts`. It loads `parametric` only when it first builds a parametric part. With `?bridge=<port>` in the address, `src/bridge` gives the same tools to a program on the same computer.
-- **`app`**: `Application`, the shapes of the Basic tools (`src/bodys`), the commands (`src/commands`), and the services that run commands and react to shortcut keys (`src/services`).
+- **`app`**: `Application`, the shapes of the Basic tools (`src/bodies`), the commands (`src/commands`), and the services that run commands and react to shortcut keys (`src/services`).
 - **`core`**: mostly descriptions that other packages fill in, such as `IShape` and `IShapeFactory`. It also holds the math types, `Observable` data, `Result`, transactions with undo and redo, saving, plugins and the screen's interfaces. The shortcut keys are set in `src/command/shortcutProfiles.ts`, and the mouse buttons that move the view in `src/navigation.ts`. Fakes for tests are in `test-utils`.
 - **`element`**: functions that create HTML elements (`src/elements.ts`), lists that follow their data (`src/collection.ts`), radio buttons, foldable sections (`src/expander`), and the converters between a value and the text in a field (`src/converters`).
 - **`i18n`**: one file for each language. The keys are in `core/src/i18n/keys.ts`. `en` and `zh-cn` have a text for every key. `pt-br` and `ru` have only some, and the app shows the others in English.

@@ -3,7 +3,7 @@
 
 import { EditableShapeNode, type IShape, PubSub, ShapeTypes, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, rs, test } from "@rstest/core";
-import { ExtrudeNode } from "../../../src/bodys/extrude";
+import { ExtrudeNode } from "../../../src/bodies/extrude";
 import { ExtrudeCommand } from "../../../src/commands/create/extrude";
 import {
     ensureGlobalStubApp,

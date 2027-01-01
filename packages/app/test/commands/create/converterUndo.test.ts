@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { EditableShapeNode, type IDocument, ShapeTypes, XYZ } from "@chili3d/core";
 import { createMockVisualWithDocument, TestDocument } from "@chili3d/core/test-utils";
 import { initWasm, ShapeFactory } from "@chili3d/wasm";
-import { WireNode } from "../../../src/bodys/wire";
+import { WireNode } from "../../../src/bodies/wire";
 import { ConvertToWire } from "../../../src/commands/create/converter";
 import { SelectionManager } from "../../../src/selectionManager";
 

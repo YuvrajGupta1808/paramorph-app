@@ -15,7 +15,7 @@ import {
     type ShapeMeshData,
     type XYZ,
 } from "@chili3d/core";
-import { PipeNode } from "../../bodys";
+import { PipeNode } from "../../bodies";
 
 @command({
     key: "create.pipe",

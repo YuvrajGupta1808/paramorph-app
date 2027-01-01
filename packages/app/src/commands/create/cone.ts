@@ -16,7 +16,7 @@ import {
     VisualConfig,
     type XYZ,
 } from "@chili3d/core";
-import { ConeNode } from "../../bodys";
+import { ConeNode } from "../../bodies";
 import { CreateCommand } from "../createCommand";
 
 @command({
