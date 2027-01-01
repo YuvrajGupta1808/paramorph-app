@@ -47,6 +47,7 @@ How each operation is made:
 Rules:
 
 - Each try starts from a new copy of the original, read from saved text. A shape that an earlier operation has used is never used again. The trial below shows what happens otherwise.
+- A blind hole keeps the place of its floor. When the face that it opens on moves, it gets deeper or shallower by the same way, and the receipt lists that under "changed along with it". In the tables the blind hole gets 8 mm deep when the top moves up by 3, and 3 mm when it moves down by 2.
 - A cylinder that cuts is exactly as long as the hole. A longer one can cut into another wall of the part.
 - Afterwards the faces on one surface are merged. The merged shape is taken only when it is valid and has the same volume. Otherwise the unmerged one is taken, which is right too and only shows an extra line.
 - A hole is a full circle: all inward cylinder faces with the same axis and the same diameter together.
@@ -89,7 +90,6 @@ The plate with four corners rounded at 5 mm, one through hole of 10 mm and the b
 | None | 22,937.168 |
 | Top up by 3, down by 2 | 29,799.469 and 18,362.301 |
 | Bottom down by 3, up by 2 | 29,837.168 and 18,337.168 |
-| Length 60 to 67, 60 to 59 | 25,037.168 and 22,637.168 |
 | Blind hole 4 to 6 | 22,858.628 |
 
 The bracket, L-shaped: base 60 × 40 × 10 mm, upright 10 mm thick and 60 mm high, a hole of 6 mm in the base and one of 10 mm in the upright:
@@ -105,6 +105,7 @@ The bracket, L-shaped: base 60 × 40 × 10 mm, upright 10 mm thick and 60 mm hig
 
 What went wrong in the trials, and is now a rule above:
 
+- The end face of the rounded plate was pushed and pulled too. Only the flat strip between two rounded corners moved, which made a tab and not a longer plate: 25,037.168 mm³ instead of 25,737.168 for a length of 67 mm. The engine called it a valid solid. This face runs smoothly into the corners, so it is not movable.
 - One shape was used for several changes with merging in between. Some later results were broken or had the wrong volume, such as 12,143.560 instead of 18,337.168 mm³.
 - Merging broke 1 of 13 good results, the rounded plate with its top moved up.
 - Without merging, the wall of a hole is two faces after "thicker".
@@ -114,7 +115,7 @@ Not tried: parts from other CAD programs, and the worker.
 
 #### Core and app together
 
-Core's tests use descriptions written by hand, and the app's tests do not use core. So after the first step, in a temporary folder, the app measures each part and change in the tables above, and core's quick check reads the result. It has to accept all of them, and has to call the three [wrong results](https://github.com/YuvrajGupta1808/paramorph-core/blob/develop/.plans/part-changes/ai-loop.md#the-quick-check) `fail`. This comes before the panel is started. Nothing from the app is copied into core.
+Core's tests use descriptions written by hand, and the app's tests do not use core. So after the step "Measure", in a temporary folder, the app measures each part and change in the tables above, and core's quick check reads the result. It has to accept all of them, and has to call the three [wrong results](https://github.com/YuvrajGupta1808/paramorph-core/blob/develop/.plans/part-changes/ai-loop.md#the-quick-check) `fail`. This comes before the panel is started. Nothing from the app is copied into core.
 
 ### The panel
 
@@ -123,7 +124,7 @@ New files `partChangeClient.ts` (the requests), `partChangeSession.ts` (one chan
 - A panel "Change this part" with a text box and one button. It works on the selected part, or on the only one in the file.
 - Before anything is sent, the app checks what the preview would refuse later: a part with history, a part with copies, more than one solid, more than 1,000 faces, or a place beyond ±100,000 mm. The person gets the reason, and no credit is used.
 - The session keeps the shape it started with. When the part has another shape at the end, because the person changed it meanwhile, no preview opens and the panel says so.
-- Under the box, before the first use and always visible: "Your words and the part's sizes go to [the AI company]. The file stays on this computer." (CHG-11) The server [sends the name](https://github.com/YuvrajGupta1808/paramorph-server/blob/develop/.plans/part-changes.md#routes), which comes from its settings. Without a name nothing can be sent.
+- Under the box, before the first use and always visible: "Your words and the part's sizes go to [the AI company]. The file stays on this computer." (CHG-11) The server [sends the name](https://github.com/YuvrajGupta1808/paramorph-server/blob/develop/.plans/part-changes.md#routes), which comes from its settings. Without a name nothing can be sent. The same answer holds the anti-forgery token for the requests.
 - While it runs: "Asking the AI", "Making the change", "Checking", and a button to stop.
 - Then the preview opens, and the panel shows the receipt: asked for, kept, and changed along with it. Above them stands: "Not proven yet. This is a quick check by the app."
 - Accept and Reject come from the preview. Adjust closes the preview and puts the words back into the box. Sending them again is a new change.
@@ -135,8 +136,10 @@ The chat panel of Chili3D stays beside it and does not change.
 
 ## Steps
 
-- [ ] Measure: measure a part and make the changes. Needs `paramorph-core` 0.2.0, which brings the change request
-- [ ] Panel: the place where a person types the change and reads the receipt. Needs the step before and the preview
+- [ ] Worker trial, in a temporary folder: the geometry engine runs in a [worker](#the-worker). If not, this plan changes first
+- [ ] Measure: measure a part and make the changes. Needs the release of `paramorph-core` that holds the change request
+- [ ] [Core and app together](#core-and-app-together), in a temporary folder: core accepts each result in the tables and finds the three wrong ones
+- [ ] Panel: the place where a person types the change and reads the receipt. Needs the steps before and the preview
 - [ ] Try: the whole way once in the browser, with the fake AI. Needs the server
 
 ## How it is tested
@@ -147,11 +150,11 @@ With `npm test`, which uses the real geometry engine:
 | --- | --- |
 | Measure | Each row of the three tables above, with volume, bounding box and leftover volume within named tolerances |
 | Measure | The description of each part: the number of holes and surfaces, and the right size and place for each |
-| Measure | After a thickness change the part still has the same holes |
-| Measure | A stepped hole and a countersink are found and are not editable. A face with a rounded edge is not movable |
+| Measure | After a thickness change the part has the same number of holes, each with its diameter and place, and with the new depth |
+| Measure | A stepped hole and a countersink are found and are not editable. A face with a rounded edge is not movable, and neither is the end face of the rounded plate |
 | Measure | The two holes near another wall in the bracket: the other wall is not touched |
 | Measure | A merge that breaks the shape is not taken |
-| Measure | Each of the four problems. After a time limit the next change works |
+| Measure | Each of the four problems that the app [reports to core](https://github.com/YuvrajGupta1808/paramorph-core/blob/develop/.plans/part-changes/ai-loop.md#tries): `geometryFailed`, `notOneSolid`, `timeLimit` and `tooManyFaces`. After a time limit the next change works |
 | Measure | One STEP file from another CAD program, with a license that allows it and its source noted |
 | Panel | The app's caller runs against a fake server with core's example files: each step that the server can send, each code, no connection, a wrong answer, and no answer within 130 seconds. That limit is longer than the server's 120, so the app shows the server's reason and not its own |
 | Panel | After Reject, after an error and after stopping, the saved file is the same as before |
@@ -159,9 +162,9 @@ With `npm test`, which uses the real geometry engine:
 | Panel | Each part that the preview would refuse is refused before a request goes out |
 | Panel | An AI text with HTML in it is shown as text. Without the setting there is no panel and no request |
 
-The app's CI runs only the tests and no type check of its own. So for both steps the builder also runs `npm run build`, which finds a wrong use of core's types.
+The app's CI runs only the tests and no type check of its own. So for "Measure" and "Panel" the builder also runs `npm run build`, which finds a wrong use of core's types.
 
-The last step is by hand, in Chrome, with the fake AI: open the plate, change a hole, a thickness and a length, accept each, save, open the saved file and measure it. Then reject one, ask for something impossible, and let the worker run into its time limit.
+The last step is by hand, in Chrome, with the fake AI: for a hole, a thickness and a length, open the original plate, make the change, accept it, save it as its own file, open that file and measure it. Then reject one, ask for something impossible, and let the worker run into its time limit.
 
 ## What can go wrong
 
@@ -172,7 +175,7 @@ The last step is by hand, in Chrome, with the fake AI: open the plate, change a 
 ## Done when
 
 - Every test above passes in CI.
-- With the fake AI, a person opens a STEP plate, changes a hole, a thickness and a length, accepts each, and saves. The saved files have the volumes in the tables above.
+- With the fake AI, a person changes a hole, a thickness and a length of the STEP plate. Each change starts from the original and is saved as its own file, and each file has the volume in the table above.
 - After Reject, the part has the same volume and the saved file is the same as before.
 
 ## Decisions
