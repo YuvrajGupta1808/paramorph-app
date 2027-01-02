@@ -68,7 +68,7 @@ Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`
 | `indiceStart`, `indiceEnd` | `indexStart`, `indexEnd` |
 | `initCommet` | `initComment` |
 | `isDisposabled` | `isDisposed` |
-| `isEuqals` | `isEquals` |
+| `isEuqals` | `areEqual` |
 | `lineWith` | `lineWidth` |
 | `MIN_CARME_TO_TARGET` | `MIN_CAMERA_TO_TARGET` |
 | `neareast1`, `neareast2` | `nearestOnThis`, `nearestOnRight` |
@@ -99,8 +99,8 @@ All other misspellings stay. The main ones, with the reason:
 - `ThreeVisulFactory`, which `three` offers to other packages.
 - `contenxtPanel`, `deserialValue`, `facePreviewOpion`, `highlighState`, `RefelectData`, `snapeType` (it means `shapeType`) and `updateCameraPosionTarget`, which a plugin can use or override in `core` or `element`.
 - `transfrom`, `removeTemperaryMaterial`, and `setEdgesMateiralTemperary`, `setFacesMateiralTemperary` and `setVertexsMateiralTemperary`, which several files share.
-- `bubbleSizeSeconday`, `lineDats` and `navigatioMap`, left alone to keep later Chili3D updates easy. The pull request gives the trial merge.
-- `body.bolean` and `toast.excuting{0}`, keys that `en.ts`, `ru.ts` and `zh-cn.ts` name. `pt-br.ts` takes them over from `en.ts`.
+- `actived`, `activedTab`, `bubbleSizeSeconday`, `lineDats` and `navigatioMap`, left alone to keep later Chili3D updates easy. The pull request gives the trial merge.
+- `body.bolean`, `toast.command.{0}excuting` and `toast.excuting{0}`, keys that `en.ts`, `ru.ts` and `zh-cn.ts` name. `pt-br.ts` takes them over from `en.ts`.
 - `Performace` in the title of the speed test's document, because the manual in `docs/manual` quotes that title and is out of scope here.
 - Irregular forms such as `datas`, `detecteds`, `matrixs`, `faceIndexs` and `vertexs`. They read as what they mean, and there are too many to change.
 - `SweepedNode`, because saved documents hold that class name.
