@@ -12,7 +12,7 @@ import { createMockDocument, expectEmptyObjectsThrow } from "./_helpers/property
 // Mock CSS modules before importing modules under test
 import "./_helpers/cssMocks";
 
-rs.mock("../src/property/colorPorperty.module.css", () => ({
+rs.mock("../src/property/colorProperty.module.css", () => ({
     color: "cp-color",
 }));
 

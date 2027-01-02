@@ -654,11 +654,11 @@ export class OccWire extends OccShape implements IWire {
         if (MathUtils.anyEqualZero(distance)) {
             return Result.err("Invalid distance");
         }
-        const offseted = wasm.Wire.offset(this.wire, distance, getJoinType(joinType));
-        if (offseted.isNull()) {
+        const offsetShape = wasm.Wire.offset(this.wire, distance, getJoinType(joinType));
+        if (offsetShape.isNull()) {
             return Result.err("Offset failed");
         }
-        return Result.ok(OccShape.wrap(offseted));
+        return Result.ok(OccShape.wrap(offsetShape));
     }
 }
 

@@ -5,7 +5,7 @@ import type { IDocument, IShape } from "@chili3d/core";
 import { Line, Result, XYZ } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { RevolvedNode } from "../../src/bodys/revolve";
+import { RevolvedNode } from "../../src/bodies/revolve";
 import {
     createMockShape,
     createMockWire,

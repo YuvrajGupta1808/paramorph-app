@@ -5,7 +5,7 @@ import type { IDocument, IShape } from "@chili3d/core";
 import { Result, ShapeTypes, XYZ } from "@chili3d/core";
 import { createMockDocument, createMockEdgeCurve } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { ExtrudeNode } from "../../src/bodys/extrude";
+import { ExtrudeNode } from "../../src/bodies/extrude";
 import { createMockEdge, createMockShape, createMockWire, setupShapeFactoryMock } from "./_utils";
 
 describe("ExtrudeNode", () => {

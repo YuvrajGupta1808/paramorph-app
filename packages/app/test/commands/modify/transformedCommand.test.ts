@@ -17,7 +17,7 @@ import {
 } from "@chili3d/core";
 import { TestDocument } from "@chili3d/core/test-utils";
 import { afterAll, beforeAll, describe, expect, rs, test } from "@rstest/core";
-import { BoxNode } from "../../../src/bodys/box";
+import { BoxNode } from "../../../src/bodies/box";
 import { Move } from "../../../src/commands/modify/move";
 import {
     ensureGlobalStubApp,

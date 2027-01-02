@@ -25,8 +25,8 @@ import {
     ShapeTypes,
     Transaction,
 } from "@chili3d/core";
-import { FaceNode } from "../../bodys/face";
-import { WireNode } from "../../bodys/wire";
+import { FaceNode } from "../../bodies/face";
+import { WireNode } from "../../bodies/wire";
 import { repairShape } from "../modify";
 
 abstract class ConvertCommand extends CancelableCommand {

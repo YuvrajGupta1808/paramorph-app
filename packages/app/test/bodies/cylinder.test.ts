@@ -5,7 +5,7 @@ import type { IDocument } from "@chili3d/core";
 import { Result, Serializer, XYZ } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { CylinderNode } from "../../src/bodys/cylinder";
+import { CylinderNode } from "../../src/bodies/cylinder";
 import { createMockShape, setupShapeFactoryMock, setupSimpleShapeFactoryMock } from "./_utils";
 
 describe("CylinderNode", () => {

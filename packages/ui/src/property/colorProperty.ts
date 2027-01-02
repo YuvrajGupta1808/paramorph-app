@@ -3,7 +3,7 @@
 
 import { Binding, type IDocument, Localize, type Property, PubSub, Transaction } from "@chili3d/core";
 import { ColorConverter, div, input, label } from "@chili3d/element";
-import colorStyle from "./colorPorperty.module.css";
+import colorStyle from "./colorProperty.module.css";
 import commonStyle from "./common.module.css";
 import { PropertyBase } from "./propertyBase";
 

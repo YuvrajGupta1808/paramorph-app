@@ -168,13 +168,13 @@ export class Component {
         offset: ComponentSize,
     ) => {
         for (const node of nodes) {
-            const totleTransform = node.transform.multiply(transform);
+            const totalTransform = node.transform.multiply(transform);
             if (node instanceof ShapeNode && node.shape.isOk) {
-                this.mergeShapeNode(visual, faceMaterialPair, node, totleTransform, offset);
+                this.mergeShapeNode(visual, faceMaterialPair, node, totalTransform, offset);
             } else if (node instanceof ComponentNode) {
-                this.mergeNodesMesh(visual, faceMaterialPair, node.component.nodes, totleTransform, offset);
+                this.mergeNodesMesh(visual, faceMaterialPair, node.component.nodes, totalTransform, offset);
             } else if (node instanceof MeshNode) {
-                this.mergeMeshNode(visual, node, totleTransform, offset);
+                this.mergeMeshNode(visual, node, totalTransform, offset);
             } else if (node instanceof Annotation) {
                 // Annotations render per instance (ThreeComponentObject), not in the merged mesh.
             } else {

@@ -5,7 +5,7 @@ import type { IDocument } from "@chili3d/core";
 import { Result, XYZ } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { RegularPolygonNode } from "../../src/bodys/regularPolygon";
+import { RegularPolygonNode } from "../../src/bodies/regularPolygon";
 import { createMockShape, setupShapeFactoryMock } from "./_utils";
 
 describe("RegularPolygonNode", () => {

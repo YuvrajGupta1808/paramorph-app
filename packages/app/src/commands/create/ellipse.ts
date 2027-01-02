@@ -13,7 +13,7 @@ import {
     type SnapLengthAtPlaneData,
     type XYZ,
 } from "@chili3d/core";
-import { EllipseNode } from "../../bodys/ellipse";
+import { EllipseNode } from "../../bodies/ellipse";
 import { CreateFaceableCommand } from "../createCommand";
 
 @command({

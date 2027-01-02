@@ -406,10 +406,10 @@ export class CommandContext extends HTMLElement implements IDisposable {
     private initContext() {
         const groupMap = new Map<I18nKeys, HTMLDivElement>();
         const isCancelable = isCancelableCommand(this.command);
-        const cancleProp: keyof ICancelableCommand = "cancel";
+        const cancelProp: keyof ICancelableCommand = "cancel";
 
         PropertyUtils.getProperties(this.command).forEach((property) => {
-            if (isCancelable && property.name === cancleProp) return;
+            if (isCancelable && property.name === cancelProp) return;
 
             const group = this.findGroup(groupMap, property);
             const item = this.createItem(this.command, property);

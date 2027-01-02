@@ -3,7 +3,7 @@
 
 import { Config, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { ArcNode } from "../../../src/bodys/arc";
+import { ArcNode } from "../../../src/bodies/arc";
 import { Arc2Point } from "../../../src/commands/create/arc2point";
 import { ensureGlobalStubApp, pointStepResult, seedStepDatas, wireCommand } from "../commandTestUtils";
 

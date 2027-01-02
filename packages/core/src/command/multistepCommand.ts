@@ -69,12 +69,12 @@ export abstract class MultistepCommand extends CancelableCommand {
         start: XYZ,
         end: XYZ,
         color = VisualConfig.defaultEdgeColor,
-        lineWith?: number,
+        lineWidth?: number,
         lineType: LineType = "solid",
     ) {
         const data = MeshDataUtils.createEdgeMesh(start, end, color, lineType);
-        if (lineWith !== undefined) {
-            data.lineWidth = lineWith;
+        if (lineWidth !== undefined) {
+            data.lineWidth = lineWidth;
         }
         return data;
     }

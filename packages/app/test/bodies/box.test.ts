@@ -5,7 +5,7 @@ import type { IDocument, IShape } from "@chili3d/core";
 import { Plane, Result, Serializer, XYZ } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { BoxNode } from "../../src/bodys/box";
+import { BoxNode } from "../../src/bodies/box";
 import { createMockShape, defaultPlane, setupShapeFactoryMock, setupSimpleShapeFactoryMock } from "./_utils";
 
 describe("BoxNode", () => {

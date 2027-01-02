@@ -68,7 +68,7 @@ export class Observable implements IPropertyChanged {
         equals?: IEqualityComparer<this[K]>,
     ): boolean {
         const oldValue = this[property];
-        if (this.isEuqals(oldValue, newValue, equals)) return false;
+        if (this.areEqual(oldValue, newValue, equals)) return false;
 
         this.setPrivateValue(property, newValue);
         onPropertyChanged?.(property, oldValue);
@@ -76,7 +76,7 @@ export class Observable implements IPropertyChanged {
         return true;
     }
 
-    private isEuqals<K extends keyof this>(
+    private areEqual<K extends keyof this>(
         oldValue: this[K],
         newValue: this[K],
         equals?: IEqualityComparer<this[K]>,

@@ -28,7 +28,7 @@ export abstract class GeometryBaseNode<
     implements IDisposable
 {
     protected visualId?: number;
-    private isDisposabled = false;
+    private isDisposed = false;
 
     private _visibility = true;
     get visibility() {
@@ -59,9 +59,9 @@ export abstract class GeometryBaseNode<
     }
 
     dispose(): void {
-        if (!this.isDisposabled) {
+        if (!this.isDisposed) {
             this.removeVisual();
-            this.isDisposabled = true;
+            this.isDisposed = true;
         }
     }
 
@@ -81,7 +81,7 @@ export abstract class GeometryBaseNode<
     updateVisual(inputs: IShape | IShape[]) {
         this.removeVisual();
 
-        if (this._visibility && !this.isDisposabled) {
+        if (this._visibility && !this.isDisposed) {
             const shapes = flatTree(inputs);
             const mesh = this.mesh(shapes);
 

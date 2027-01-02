@@ -435,12 +435,12 @@ describe("ShapeFactory — curves & wires", () => {
         // offset curve (near-coincident endpoints used to break the old wire ordering).
         const bandEdges = (): IEdge[] => {
             const bottom = lineEdge(0, 0, 200, 0);
-            const offseted = bottom.offset(-12, XYZ.unitZ);
-            if (!offseted.isOk) throw new Error(`offset failed: ${offseted.error}`);
-            const curve = offseted.value.curve;
+            const offsetEdge = bottom.offset(-12, XYZ.unitZ);
+            if (!offsetEdge.isOk) throw new Error(`offset failed: ${offsetEdge.error}`);
+            const curve = offsetEdge.value.curve;
             const p1 = curve.parameter({ x: 78, y: 12, z: 0 }, curve.length() * 0.5);
             const p2 = curve.parameter({ x: 200, y: 12, z: 0 }, curve.length());
-            const inner = offseted.value.trim(p1!, p2!);
+            const inner = offsetEdge.value.trim(p1!, p2!);
             if (inner === undefined) throw new Error("trim failed");
             return [
                 bottom,

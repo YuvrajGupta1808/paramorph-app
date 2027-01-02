@@ -3,7 +3,7 @@
 
 import { Config, Plane, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { RegularPolygonNode } from "../../../src/bodys";
+import { RegularPolygonNode } from "../../../src/bodies";
 import { RegularPolygon } from "../../../src/commands/create/regularPolygon";
 import { ensureGlobalStubApp, pointStepResult, seedStepDatas, wireCommand } from "../commandTestUtils";
 

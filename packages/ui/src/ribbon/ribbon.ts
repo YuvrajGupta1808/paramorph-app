@@ -57,7 +57,7 @@ class ViewActiveConverter implements IConverter<IView> {
     }
 }
 
-class ActivedRibbonTabConverter implements IConverter<RibbonTab> {
+class ActiveRibbonTabConverter implements IConverter<RibbonTab> {
     constructor(
         readonly tab: RibbonTab,
         readonly style: string,
@@ -121,7 +121,7 @@ export class RibbonUI extends HTMLElement {
         return collection({
             sources: this.dataContent.tabs,
             template: (tab: RibbonTab) => {
-                const converter = new ActivedRibbonTabConverter(tab, style.tabHeader, style.activedTab);
+                const converter = new ActiveRibbonTabConverter(tab, style.tabHeader, style.activedTab);
                 return label({
                     className: new Binding(this.dataContent, "activeTab", converter),
                     textContent: new Localize(tab.tabName),

@@ -3,7 +3,7 @@
 
 import { Config, Plane, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { RectNode } from "../../../src/bodys/rect";
+import { RectNode } from "../../../src/bodies/rect";
 import { getReactData, Rect } from "../../../src/commands/create/rect";
 import { ensureGlobalStubApp, pointStepResult, seedStepDatas, wireCommand } from "../commandTestUtils";
 

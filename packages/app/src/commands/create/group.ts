@@ -267,7 +267,7 @@ export class GroupCommand extends MultistepCommand {
 class PickInsertPointCommand implements ICommand {
     constructor(
         readonly document: IDocument,
-        readonly defination: GroupDefinition,
+        readonly definition: GroupDefinition,
     ) {}
 
     async execute(application: IApplication): Promise<void> {
@@ -276,7 +276,7 @@ class PickInsertPointCommand implements ICommand {
         const result = await pickPointStep.execute(this.document, controller);
 
         if (result?.point) {
-            this.defination.insert = result.point;
+            this.definition.insert = result.point;
         }
     }
 }

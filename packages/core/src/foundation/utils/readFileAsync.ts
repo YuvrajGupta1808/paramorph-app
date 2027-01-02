@@ -51,7 +51,7 @@ export async function readFileAsync(
     method: "readAsText" | "readAsDataURL" = "readAsText",
 ): Promise<Result<FileData[]>> {
     const filesResult = await readFilesAsync(accept, multiple);
-    return filesResult.isOk ? readInputedFiles(filesResult.value, method) : filesResult.parse();
+    return filesResult.isOk ? readSelectedFiles(filesResult.value, method) : filesResult.parse();
 }
 
 export async function readBinaryFileAsync(
@@ -72,7 +72,7 @@ export async function readBinaryFileAsync(
     }).catch((error) => Result.err((error as Error).message));
 }
 
-async function readInputedFiles(
+async function readSelectedFiles(
     files: FileList,
     method: "readAsText" | "readAsDataURL",
 ): Promise<Result<FileData[]>> {

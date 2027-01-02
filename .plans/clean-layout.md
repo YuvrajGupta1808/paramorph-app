@@ -36,7 +36,7 @@ We still take fixes from Chili3D, so each move was first tried on older Chili3D 
 
 - [x] Remove unused code: `refactor/remove-unused-code`
 - [x] Join the three start-up packages and add the guide to the packages: `refactor/join-startup-packages`
-- [ ] Correct misspelled names: `refactor/fix-misspelled-names`
+- [x] Correct misspelled names: `refactor/fix-misspelled-names`
 - [ ] Correct the other guides and the comments, and move this plan to the archive: `docs/clear-guides`
 
 ## Done when

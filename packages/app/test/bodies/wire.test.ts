@@ -5,7 +5,7 @@ import type { IDocument } from "@chili3d/core";
 import { Result } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { WireNode } from "../../src/bodys/wire";
+import { WireNode } from "../../src/bodies/wire";
 import { createMockEdge, createMockWire, setupShapeFactoryMock } from "./_utils";
 
 describe("WireNode", () => {

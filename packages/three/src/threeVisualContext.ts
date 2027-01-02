@@ -318,8 +318,8 @@ export class ThreeVisualContext implements IVisualContext {
         return this.visualShapes.children.length;
     }
 
-    getVisual(nodel: INode): IVisualObject | undefined {
-        return this._NodeVisualMap.get(nodel);
+    getVisual(node: INode): IVisualObject | undefined {
+        return this._NodeVisualMap.get(node);
     }
 
     visuals(): IVisualObject[] {

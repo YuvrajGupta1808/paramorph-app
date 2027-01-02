@@ -39,9 +39,9 @@ export class Line {
     }
 
     distanceTo(right: Line): number {
-        const neareast1 = this.nearestTo(right);
-        const neareast2 = right.nearestToPoint(neareast1);
-        return neareast1.distanceTo(neareast2);
+        const nearestOnThis = this.nearestTo(right);
+        const nearestOnRight = right.nearestToPoint(nearestOnThis);
+        return nearestOnThis.distanceTo(nearestOnRight);
     }
 
     nearestTo(right: Line): XYZ {

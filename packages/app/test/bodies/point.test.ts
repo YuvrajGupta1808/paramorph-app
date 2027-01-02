@@ -5,7 +5,7 @@ import type { IDocument } from "@chili3d/core";
 import { Result, XYZ } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { PointNode } from "../../src/bodys/point";
+import { PointNode } from "../../src/bodies/point";
 import { createMockShape, setupShapeFactoryMock } from "./_utils";
 
 describe("PointNode", () => {

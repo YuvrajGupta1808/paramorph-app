@@ -116,9 +116,9 @@ export class SnapPointOnCurveEventHandler extends SnapEventHandler<SnapPointOnCu
     constructor(document: IDocument, controller: AsyncController, pointData: SnapPointOnCurveData) {
         const objectSnap = new ObjectSnap(Config.instance.snapType);
         const snap = new PointOnCurveSnap(pointData);
-        const surfaceSnape = new SurfaceSnap();
+        const surfaceSnap = new SurfaceSnap();
         const workplaneSnap = new WorkplaneSnap();
-        super(document, controller, [objectSnap, snap, surfaceSnape, workplaneSnap], pointData);
+        super(document, controller, [objectSnap, snap, surfaceSnap, workplaneSnap], pointData);
     }
 
     protected override getPointFromInput(view: IView, text: string): SnapResult {

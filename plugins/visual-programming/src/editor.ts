@@ -199,7 +199,7 @@ export class Editor implements INodeEditor {
         this.initContextMenu(render);
         //this.initMinimap(render);
         this.initPreset(render);
-        this.initCommet(this.selector, selectorAccumulating);
+        this.initComment(this.selector, selectorAccumulating);
         this.initRouter(render, this.selector, selectorAccumulating);
         this.view.addEventListener("click", this.handleViewClick);
         this.view.addEventListener("mousemove", this.handleViewMouseMove);
@@ -299,7 +299,7 @@ export class Editor implements INodeEditor {
         );
     }
 
-    private initCommet(selector: Selector<any>, selectorAccumulating: any) {
+    private initComment(selector: Selector<any>, selectorAccumulating: any) {
         const comment = new CommentPlugin();
         this.area.use(comment as any);
         CommentExtensions.selectable(comment, selector, selectorAccumulating);

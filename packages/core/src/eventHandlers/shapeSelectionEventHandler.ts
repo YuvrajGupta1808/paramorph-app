@@ -111,7 +111,7 @@ export abstract class ShapeSelectionHandler extends SelectionHandler {
     protected highlightNext(view: IView) {
         if (this._detectAtMouse && this._detectAtMouse.length > 1) {
             const index = this._lockDetected
-                ? (this.getDetcedtingIndex() + 1) % this._detectAtMouse.length
+                ? (this.getDetectingIndex() + 1) % this._detectAtMouse.length
                 : 1;
             this._lockDetected = this._detectAtMouse[index].shape;
             const detected = this.getDetecting();
@@ -125,13 +125,13 @@ export abstract class ShapeSelectionHandler extends SelectionHandler {
 
     private getDetecting() {
         if (this._detectAtMouse) {
-            const index = this._lockDetected ? this.getDetcedtingIndex() : 0;
+            const index = this._lockDetected ? this.getDetectingIndex() : 0;
             return this._detectAtMouse[index];
         }
         return undefined;
     }
 
-    private getDetcedtingIndex() {
+    private getDetectingIndex() {
         return this._detectAtMouse?.findIndex((x) => this._lockDetected === x.shape) ?? -1;
     }
 }

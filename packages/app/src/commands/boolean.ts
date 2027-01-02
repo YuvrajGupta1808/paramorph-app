@@ -19,7 +19,7 @@ import {
     type VisualShapeData,
     VisualStates,
 } from "@chili3d/core";
-import { BooleanNode } from "../bodys/boolean";
+import { BooleanNode } from "../bodies/boolean";
 
 export abstract class BooleanOperate extends MultistepCommand {
     private tempVisual?: number;
