@@ -10,7 +10,7 @@ A move was applied to an older Chili3D version, then all later Chili3D work up t
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `builder` and `storage` into `web` | 11 | 0 | 2 | 4 | 3 | 6 | Do |
 | `bodys` to `bodies` | 49 | 0 | 0 | 2 | 8 | 0 | Do |
-| Names inside one file, and log texts | 0 | 0 | 1 | 3 | 5 | 1 | Do |
+| Names inside one file, and log texts | 0 | Not tried | 0 | 1 | 2 | 1 | Do |
 | `three` to `viewer` | 47 | 0 | 0 | 3 | 25 | Not tried | Leave |
 | `wasm` to `geometry` | 45 | 2 | 6 | 7 | 33 | Not tried | Leave |
 | Group `parametric/src/features` into folders | 22 | 6 | 10 | 22 | Not there yet | Not tried | Leave |
@@ -50,6 +50,7 @@ Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`
 | --- | --- |
 | `packages/app/src/bodys`, `packages/app/test/bodys` | `bodies` |
 | `packages/ui/src/property/colorPorperty.module.css` | `colorProperty.module.css` |
+| `axies` | `axes` |
 | `caclueZoomFactor` | `calculateZoomFactor` |
 | `caculePerspectiveCameraMouse` | `calculatePerspectiveCameraMouse` |
 | `cancleProp` | `cancelProp` |
@@ -60,7 +61,9 @@ Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`
 | `getNearstPointAndDirection` | `getNearestPointAndDirection` |
 | `handleApplicaionBuilt` | `handleApplicationBuilt` |
 | `heigth` | `height` |
+| `indiceStart`, `indiceEnd` | `indexStart`, `indexEnd` |
 | `isEuqals` | `isEquals` |
+| `MIN_CARME_TO_TARGET` | `MIN_CAMERA_TO_TARGET` |
 | `neareast1`, `neareast2` | `nearest1`, `nearest2` |
 | `newMaterisl`, `oldMaterisl` | `newMaterial`, `oldMaterial` |
 | `nodel` | `node` |
@@ -71,18 +74,20 @@ Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`
 | `totleMatrix` | `totalMatrix` |
 | `totleTransform` | `totalTransform` |
 
-Each code name is a local variable, a parameter, a private member, or a function or class that its file does not export, so no plugin or macro depends on it. The style file is also named in `colorProperty.test.ts`, which changes with it. None is stored in a saved document. The pull request proves it by opening a document saved before the change.
+Each code name is a local variable, a parameter, a private member, or a constant, function or class that its file does not export, so no plugin or macro depends on it. The cost table counts only `extensions`, `handleApplicationBuilt`, `height`, `readSelectedFiles`, `totalLength` and the log texts. The pull request gives the cost of all of them. The style file is also named in `colorProperty.test.ts`, which changes with it. None is stored in a saved document. The pull request proves it by opening a document saved before the change.
 
 All other misspellings stay. The main ones, with the reason:
 
 - `getComandData`, which a plugin or macro can call.
 - `snaped`, in 190 places. Correcting it gave 7 conflicts after 90 days.
-- `canExcute` and `transformdFirstShape`, protected methods in `core` that a plugin's command can use or override.
+- `canExcute`, `transformdFirstShape` and `transformdShapes`, protected methods in `core` that a plugin's command can use or override.
 - `excute`, in the names of undo steps. It stands in 33 places in `app` and `parametric`.
 - `hilightEdgeMaterial`. Chili3D's `dev` uses it in a new file, so a new name here would break the build after that update.
 - `ThreeVisulFactory`, which `three` offers to other packages.
 - `contenxtPanel`, `facePreviewOpion`, `highlighState`, `RefelectData` and `updateCameraPosionTarget`, which a plugin can use or override in `core` or `element`.
-- `transfrom`, `setEdgesMateiralTemperary` and `setFacesMateiralTemperary`, which several files share.
-- `navigatioMap` and `bubbleSizeSeconday`. Correcting them adds two conflicts with today's `dev`.
+- `transfrom`, `removeTemperaryMaterial`, and `setEdgesMateiralTemperary`, `setFacesMateiralTemperary` and `setVertexsMateiralTemperary`, which several files share.
+- `bubbleSizeSeconday`, `lineDats` and `navigatioMap`, which stand in lines that Chili3D's `dev` changes.
+- `body.bolean` and `toast.excuting{0}`, keys that every language file uses.
+- `Performace` in the title of the speed test's document, because #25 lists that test for removal.
 - `SweepedNode`, because saved documents hold that class name.
 - `cpp/src/helps.cpp`, because renaming it would need a new WebAssembly build to prove it.

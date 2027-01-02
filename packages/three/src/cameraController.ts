@@ -38,7 +38,7 @@ const PAN_SPEED_FACTOR = 0.002;
 const CAMERA_FOV = 50;
 const CAMERA_NEAR = 0.1;
 const CAMERA_FAR = 1e6;
-const MIN_CARME_TO_TARGET = 50;
+const MIN_CAMERA_TO_TARGET = 50;
 const SHAPE_EMPTY_SIZE = 800;
 // A frame that arrives late (a background tab waking up) must not skip the whole fly-to.
 const MAX_TRANSITION_STEP_MS = 100;
@@ -360,10 +360,10 @@ export class CameraController extends Observable implements ICameraController {
         const targetMoveVector = this._target.clone().sub(mouse).multiplyScalar(scale);
         this._target.add(targetMoveVector);
         this._position.copy(this._target.clone().sub(vector.clone().multiplyScalar(1 + scale)));
-        if (vector.length() < MIN_CARME_TO_TARGET) {
+        if (vector.length() < MIN_CAMERA_TO_TARGET) {
             this._target = this._position
                 .clone()
-                .add(vector.clone().normalize().multiplyScalar(MIN_CARME_TO_TARGET));
+                .add(vector.clone().normalize().multiplyScalar(MIN_CAMERA_TO_TARGET));
         }
 
         this.updateLens();
