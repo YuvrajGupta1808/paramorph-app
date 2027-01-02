@@ -46,7 +46,7 @@ These tools are in the group Modify of the tab Basic. Click the group name Modif
 2. Click the field Material in the panel. The material editor opens.
 3. Click `+` and choose Blank or a ready-made surface. Then **click the new square** to choose it.
 4. Change the Name and the Color, and click Confirm.
-5. Click the parts and press Enter.
+5. Click the part and press Enter. For more parts at once, hold Shift and click them before you press Enter.
 
 ![The material editor with two materials, LightGray and DeepGray](../images/material-editor.png)
 

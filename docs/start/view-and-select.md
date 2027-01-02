@@ -37,7 +37,8 @@ Click the text at the top left of the drawing, such as "[ Solid And Wireframe ]"
 ## Select
 
 - Click a part in the drawing or its name under Items. It gets a green outline.
-- Hold Shift and click to add more parts.
+- In the drawing, hold Shift and click to add more parts.
+- Under Items, Shift and click selects all lines from the last one you clicked to this one. On Windows and Linux, Ctrl and click adds one part. On a Mac, add parts in the drawing.
 - Click an empty place to select nothing.
 - While a tool runs, the status bar says what it wants: a part, a face, an edge or a point.
 

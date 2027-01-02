@@ -28,7 +28,7 @@ To remove an annotation, select it under Items and press Delete.
 
 **Steps:** click Radius, click the round edge, and click the place for the text.
 
-**Example:** the edge of a cylinder with radius 20 shows 20.
+**Example:** the edge of a cylinder with radius 20 shows R20.
 
 ## Diameter
 
@@ -38,7 +38,7 @@ To remove an annotation, select it under Items and press Delete.
 
 **Steps:** click Diameter, click the round edge, and click the place for the text.
 
-**Example:** a hole made with radius 3 shows 6.
+**Example:** a hole made with radius 3 shows Ø6.
 
 ## Angle
 

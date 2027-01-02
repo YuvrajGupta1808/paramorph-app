@@ -23,7 +23,7 @@ Click the group name Tools to find Repair Shape and Check Shape.
 
 **When you need it:** parts belong together, and you want to move them in one go.
 
-**Steps:** click Group, click the parts and press Enter. Give the group a name in the window and click Confirm.
+**Steps:** click Group, click the first part, hold Shift and click the others, and press Enter. Give the group a name in the window and click Confirm.
 
 **Example:** four table legs in a group "Legs".
 

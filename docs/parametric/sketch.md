@@ -25,7 +25,7 @@ A sketch is a flat drawing on a surface. Almost every parametric part starts wit
 
 **Example:** for a plate of 60 × 40 mm, click the blue plane and draw a [Rectangle](../sketch/draw.md#rectangle) of `60,40`.
 
-To draw on a surface above or below a plane, tick Specify Plane Offset before you click the plane. Then type the distance and press Enter.
+To draw on a surface above or below a plane, tick Specify Plane Offset before you click the plane. Then type the distance and press Enter twice. For a surface below the plane, put a minus in front of the number.
 
 **Watch out:** zoom in before you draw. When you are far away, short lines are refused with "The start and end points are too close."
 

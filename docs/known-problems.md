@@ -4,6 +4,7 @@ Read this page before you show the app to somebody. We found these problems when
 
 ## You can lose work
 
+- The app never saves by itself: [Files](start/files.md)
 - Save Document keeps the drawing in this browser only, and Cancel at the question when you close a drawing throws your changes away: [Files](start/files.md)
 - The `×` under Recent Projects deletes a saved drawing, and an older `.cd` file can replace a newer drawing: [Files](start/files.md)
 - The Basic Fillet deletes all steps of a parametric part without a warning: [Parametric or Basic](start/parametric-or-basic.md#same-name-different-tool)

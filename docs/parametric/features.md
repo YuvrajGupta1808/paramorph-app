@@ -7,6 +7,7 @@ These tools change a parametric body. Each one adds a step to the [list of steps
 Two rules hold for the whole page:
 
 - Type the number in the **field in the panel** at the top, not in the drawing. Numbers typed in the drawing are ignored, and Enter then uses the number in the panel. These tools are exceptions: Press Pull, Draft (a typed number changes the Angle), Linear pattern (a typed number changes the Spacing) and Circular pattern (a typed number changes the Angle). The Count must be typed in the panel.
+- After you type a number in the panel, press Enter **twice**. The first Enter takes the number, the second finishes the tool. The green check works too.
 - These tools do not accept a part from a STEP file. Use the [Basic tools](../basic/edit-shapes.md) for that.
 
 All examples start from a box of 60 × 40 × 20 mm with a volume of 48000.
@@ -21,7 +22,8 @@ All examples start from a box of 60 × 40 × 20 mm with a volume of 48000.
 
 1. Click Press Pull, or press `Q`.
 2. Click the face.
-3. Move the pointer out of the part or into it, type the distance and press Enter.
+3. Type the distance and press Enter. A plain number makes the part thicker. To cut into the part, put a minus in front. You can also drag the arrow.
+4. Press Enter again, or click the green check, to finish.
 
 **Example:** pull the top of the box up by `10`. The volume becomes 72000.
 

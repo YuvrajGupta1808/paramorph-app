@@ -85,7 +85,7 @@ The commercial **Chili3D Pro** edition extends this into a full direct-editing s
 - **Documents**: create, open and save documents with a full transaction-based undo/redo stack; import and export STEP, IGES, BREP and STL
 - **Interface**: Office-style contextual ribbon, hierarchical assembly tree, dynamic workplanes, turntable/trackball camera with position recall, and a command panel docked in the viewport
 - **Plugins**: load plugins at runtime with `?plugin=<url>`; the `plugins/` directory has a macro editor and a Rete.js visual-programming editor
-- **Localization**: built-in i18n for English, Chinese (zh-cn) and Portuguese (Brazil); further locales welcome
+- **Localization**: built-in i18n for English, Chinese (zh-cn), Portuguese (Brazil) and Russian; further locales welcome
 
 ## Architecture
 

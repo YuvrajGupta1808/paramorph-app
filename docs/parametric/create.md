@@ -24,7 +24,7 @@ Most tools on this page have the option Operation. It decides what happens to th
 1. Click Plane.
 2. Choose the Plane type.
 3. Click what the status bar asks for.
-4. Type the distance or angle in the panel, then press Enter.
+4. Type the distance or angle in the panel, then press Enter twice.
 
 | Plane type | Click | The plane is |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Most tools on this page have the option Operation. It decides what happens to th
 | Mid plane | Two faces | In the middle between them |
 | Curve point | An edge, then a corner | Square to the edge at that corner |
 
-**Example:** on a box, choose Offset, click the top face, type Distance `30` and press Enter. Now New Sketch accepts this plane.
+**Example:** on a box, choose Offset, click the top face, type Distance `30` and press Enter twice. Now New Sketch accepts this plane.
 
 ## Box
 
@@ -146,7 +146,7 @@ More options: Symmetric pulls the full depth to both sides, so `5` gives 10 mm i
 
 1. Draw two or more closed sketches at different heights. Use Specify Plane Offset in [New Sketch](sketch.md#new-sketch).
 2. Click Loft.
-3. Click the outlines in order, from bottom to top.
+3. Click inside each outline, in order from bottom to top.
 4. Press Enter.
 
 **Example:** a large square on the floor and a small square 30 mm higher make a foot for a lamp.
@@ -177,7 +177,7 @@ More options: Symmetric pulls the full depth to both sides, so `5` gives 10 mm i
 
 1. Click Thicken and click the face.
 2. Type the Thickness in the panel.
-3. Press Enter.
+3. Press Enter twice.
 
 **Example:** the 60 × 40 top of a box with Thickness `5` gives a new plate with a volume of 12000.
 
@@ -192,7 +192,7 @@ More options: Symmetric pulls the full depth to both sides, so `5` gives 10 mm i
 1. Draw one slanted line between two walls in a sketch.
 2. Click Rib and click the line.
 3. Type the Thickness in the panel.
-4. Press Enter.
+4. Press Enter twice.
 
 **Example:** a line from the upright wall of a bracket down to its plate, with Thickness `4`, becomes a triangle that keeps the wall from bending.
 

@@ -37,7 +37,7 @@ These tools change lines that are already in the sketch.
 1. Click Offset.
 2. Click every line of the outline.
 3. Type the Distance in the panel. The red line shows where the new outline will be. If it is on the wrong side, put a minus in front of the number.
-4. Press Enter.
+4. Press Enter twice.
 
 ![Offset of a rectangle by 5 mm. The new outline is red](../images/sketch-offset.png)
 
@@ -59,7 +59,7 @@ These tools change lines that are already in the sketch.
 
 **When you need it:** a line ends too early.
 
-**Steps:** click Extend, click the line near its short end, then click the line it must reach.
+**Steps:** click Extend, click the line near its short end, then click the line it must reach. Press Esc when you are done.
 
 **Example:** close the gap in an outline.
 
@@ -71,7 +71,7 @@ These tools change lines that are already in the sketch.
 
 **When you need it:** two halves of a line need different sizes.
 
-**Steps:** click Break and click the line at the place of the cut. A circle needs a second click.
+**Steps:** click Break and click the line at the place of the cut. A circle needs a second click. Press Esc when you are done.
 
 **Example:** break the long side of a plate where a step begins.
 
@@ -92,14 +92,14 @@ These tools change lines that are already in the sketch.
 
 ## Transform
 
-**What it does:** moves or turns lines with handles.
+**What it does:** moves, turns or resizes lines with handles.
 
 **When you need it:** a shape sits in the wrong place.
 
 **Steps:**
 
 1. Click Transform and click the lines.
-2. Drag an arrow to move, or the ring to turn. You can type a number in the small box.
+2. Drag an arrow or the small square to move, the round knob to turn, or the triangle to make the lines larger or smaller. You can type a number in the small box.
 3. Click the green check.
 
 **Example:** move a circle `10` to the right.

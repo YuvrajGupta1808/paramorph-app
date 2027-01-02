@@ -65,7 +65,7 @@ A round inner corner makes the bracket stronger.
 1. Click Fillet.
 2. Click the edge where the wall meets the plate.
 3. In the panel, type `5` in the field Radius.
-4. Press Enter.
+4. Press Enter twice.
 
 Volume: 21214.60.
 

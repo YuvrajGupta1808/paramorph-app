@@ -25,6 +25,7 @@ A size that you type while drawing becomes a dimension by itself. You need these
 2. Click a line, or two things.
 3. Click where the number must stand.
 4. Type the size and press Enter.
+5. Press Esc when you are done.
 
 **Example:** click the top line of an outline, click above it, and type `60`.
 

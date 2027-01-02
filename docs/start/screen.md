@@ -12,6 +12,7 @@ You see this page when you open the app.
 | --- | --- |
 | New Document | Starts an empty drawing |
 | Open Document | Opens a `.cd` file from your computer |
+| Back | Returns to your open drawing. You see it only while a drawing is open |
 | Recent Projects | Drawings you saved in this browser. Click one to open it. The `×` on a card [deletes the drawing](files.md) |
 | Language | The language of the app |
 | Theme | Light, Dark, or the same as your computer (System) |
@@ -34,7 +35,7 @@ You see this page when you open the app.
 
 ## More tools than you can see
 
-- A small triangle next to or under a button opens more tools. Under Box you find Sphere, Cylinder, Cone and Pyramid.
+- A small triangle next to or under a button opens more tools. In the Basic tab, you find Sphere, Cylinder, Cone and Pyramid under Box.
 - In the Basic tab, the group names Sketch, Modify and Tools have a triangle too. They hide Point, Pline, Bezier, Helix, Pipe, Text, Break, Paint Bucket, the brushes, Repair Shape and Check Shape.
 - On a narrow screen the last groups are cut off at the right. Scroll the toolbar sideways, or make the window wider.
 

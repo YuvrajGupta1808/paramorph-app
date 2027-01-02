@@ -59,7 +59,7 @@ Volume: 77818.41. If yours is smaller, the hole is too low and also cuts into th
 
 1. Click Fillet.
 2. Click the upper front edge of the lip.
-3. Type `2` in the field Radius and press Enter.
+3. Type `2` in the field Radius and press Enter twice.
 
 Volume: 77758.32.
 

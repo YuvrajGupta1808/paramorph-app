@@ -10,7 +10,7 @@ Three things to know first:
 - Click the first point, or type its place in the drawing, such as `#0,0,0` for the origin. The origin is where the red and the green line cross, and Snap helps you hit it. Only Point and Text need a click.
 - Type the sizes. A typed size becomes a [dimension](dimensions.md), and you can change it later.
 
-Blue lines can still move. Black lines are fixed by sizes and rules. A yellow sign or size is a rule too many. A red one is against another rule. The status bar shows how much can still move, such as "Degrees of freedom: 3". "Fully constrained" means that nothing can move by accident. A sketch does not have to be fully constrained, but it is safer.
+Blue lines can still move. Black lines (almost white in the dark theme) are fixed by sizes and rules. A yellow sign or size is a rule too many. A red one is against another rule. The status bar shows how much can still move, such as "Degrees of freedom: 3". "Fully constrained" means that nothing can move by accident. A sketch does not have to be fully constrained, but it is safer.
 
 To make a solid, the outline must be **closed**: the last line ends exactly where the first one starts.
 
@@ -169,6 +169,6 @@ For a slanted line, type the sideways and the upward distance, such as `26,84`. 
 2. Click where the text starts.
 3. Click the top of the letters. This sets their height.
 
-**Example:** to engrave a letter T in a plate, write `T`, leave the sketch and click Extrude. Zoom in and click inside the letter. Choose Operation Cut, tick Opposite Direction, type Depth `1` and press Enter.
+**Example:** to engrave a letter T in a plate, write `T`, leave the sketch and click Extrude. Zoom in and click inside the letter. Choose Operation Cut, tick Opposite Direction, type Depth `1` and press Enter twice.
 
 **Watch out:** each letter is an outline of its own, so engrave them one at a time. A click next to the letter picks the whole face.
