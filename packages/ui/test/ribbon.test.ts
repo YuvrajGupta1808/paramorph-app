@@ -2,7 +2,7 @@
 // See LICENSE file in the project root for full license information.
 
 import type { CommandKeys, IApplication, PushButton, Ribbon } from "@chili3d/core";
-import { CommandStore, PubSub, RibbonGroup, RibbonTab } from "@chili3d/core";
+import { APP_NAME, CommandStore, PubSub, RibbonGroup, RibbonTab } from "@chili3d/core";
 import { afterEach, beforeEach, describe, expect, test } from "@rstest/core";
 
 // CSS modules under test (plus those of the ribbon buttons pulled in transitively)
@@ -152,7 +152,7 @@ describe("RibbonUI", () => {
         expect(ui.querySelector(".r-title-bar")).not.toBeNull();
 
         const appName = mustQuery(ui, "#appName");
-        expect(appName.textContent).toContain("Chili3D - v");
+        expect(appName.textContent).toBe(`${APP_NAME} - v${__APP_VERSION__}`);
     });
 
     test("should link to the source of the commit the app was built from", () => {

@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import type { Locale } from "@chili3d/core";
+import { APP_NAME, type Locale } from "@chili3d/core";
 import en from "./en";
 
 export default {
@@ -24,7 +24,7 @@ export default {
         "ai.contextTrimmed": "As mensagens mais antigas acima não são mais enviadas ao modelo.",
         "ai.copy": "Copiar",
         "ai.effortDefault": "Padrão",
-        "ai.emptyAsk": "Ou pergunte como usar o Chili3D — ex.: “como faço um chanfro em uma aresta?”",
+        "ai.emptyAsk": `Ou pergunte como usar o ${APP_NAME} — ex.: “como faço um chanfro em uma aresta?”`,
         "ai.emptyExample": "ex.: crie uma caixa 10×20×5 e depois um filete de 2mm",
         "ai.emptyHint": "Crie e edite modelos 3D com linguagem natural",
         "ai.emptyTitle": "Assistente de Modelagem IA",

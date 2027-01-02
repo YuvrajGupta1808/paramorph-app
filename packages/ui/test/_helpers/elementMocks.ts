@@ -1,6 +1,9 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
+// From the file itself, because many tests that load this helper mock `@chili3d/core`.
+import { APP_ICON } from "@chili3d/core/src/appIdentity";
+
 // Shared factory implementations for the `@chili3d/element` mocks used by UI tests.
 // Test files import `mockElement` (default) or `mockElementRealEvents` BEFORE
 // importing the module under test; those modules register the hoisted
@@ -50,7 +53,7 @@ function applyProps(el: HTMLElement, props: any, opts: ElementMockOptions): void
     if (props.textContent !== undefined) {
         // What the real `setProperties` does with a binding: it follows the property it was
         // given, so a test can watch a control that is meant to stay in step. Recognised by
-        // what it can do rather than by its class, since this helper takes no imports.
+        // what it can do rather than by its class: tests mock `@chili3d/core`, and its classes with it.
         if (typeof (props.textContent as { setBinding?: unknown })?.setBinding === "function") {
             props.textContent.setBinding(el, "textContent");
         } else if (typeof props.textContent !== "object") {
@@ -124,10 +127,10 @@ function createSvg(props: any): SVGElement {
 }
 
 // Mock for `createIcon`: string icons become an <svg> carrying the icon name in an
-// `icon` attribute (mirrors `createSvg`), non-string icons fall back to "icon-chili".
+// `icon` attribute (mirrors `createSvg`), non-string icons fall back to `APP_ICON`.
 // biome-ignore lint/suspicious/noExplicitAny: test mock for icon factory
 function createIconMock(icon: any): SVGElement {
-    return createSvg({ icon: typeof icon === "string" ? icon : "icon-chili" });
+    return createSvg({ icon: typeof icon === "string" ? icon : APP_ICON });
 }
 
 // Mock for `setSVGIcon`: updates the `icon` attribute so tests can assert icon swaps.
