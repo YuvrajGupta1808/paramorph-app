@@ -6,7 +6,7 @@
 
 ## Goal
 
-The app is called Paramorph Studio and has its own icon. It is in English only, and the videos, the version label and the WeChat button are gone. Each of these six changes can be taken back alone.
+The app is called Paramorph Studio and has its own icon. It is in English only, and the videos, the version label and the WeChat button are gone. Each of these six changes can be taken back alone. Once the Basic tab is removed (`remove-basic-tab.md`), the WeChat button comes back only after that removal is taken back.
 
 ## Out of scope
 
