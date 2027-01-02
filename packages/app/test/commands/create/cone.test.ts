@@ -3,7 +3,7 @@
 
 import { Config, Plane, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { ConeNode } from "../../../src/bodys/cone";
+import { ConeNode } from "../../../src/bodies/cone";
 import { Cone } from "../../../src/commands/create/cone";
 import { ensureGlobalStubApp, pointStepResult, seedStepDatas, wireCommand } from "../commandTestUtils";
 

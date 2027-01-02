@@ -2,7 +2,7 @@
 // See LICENSE file in the project root for full license information.
 
 import { command, type GeometryNode, type IStep, PointStep } from "@chili3d/core";
-import { PointNode } from "../../bodys";
+import { PointNode } from "../../bodies";
 import { CreateCommand } from "../createCommand";
 
 @command({

@@ -5,7 +5,7 @@ import type { IDocument, XYZLike } from "@chili3d/core";
 import { Plane, Result, XYZ } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { RectNode } from "../../src/bodys/rect";
+import { RectNode } from "../../src/bodies/rect";
 import { createMockShape, createMockWireShape, setupShapeFactoryMock } from "./_utils";
 
 describe("RectNode", () => {

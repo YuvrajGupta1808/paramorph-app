@@ -3,7 +3,7 @@
 
 import { AsyncController, type IDocument, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { PolygonNode } from "../../../src/bodys";
+import { PolygonNode } from "../../../src/bodies";
 import { Polygon } from "../../../src/commands/create/polygon";
 import { ensureGlobalStubApp, pointStepResult, seedStepDatas, wireCommand } from "../commandTestUtils";
 

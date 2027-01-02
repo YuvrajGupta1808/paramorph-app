@@ -854,7 +854,7 @@ describe("ObjectSnap", () => {
             const snap = new ObjectSnap(ObjectSnapTypes.intersection);
             const data = createMouseAndDetected(view, { shapes: [vertexShape] });
 
-            // Non-edge current shape → getIntersections returns empty → snapeInvisible path
+            // Non-edge current shape → getIntersections returns empty → snapInvisible path
             const result = snap.snap(data);
             expect(result).toBeUndefined();
         });
@@ -963,10 +963,10 @@ describe("ObjectSnap", () => {
     });
 
     // ========================================================================
-    // snapeInvisible — detecting previously shown invisible snaps
+    // snapInvisible — detecting previously shown invisible snaps
     // ========================================================================
 
-    describe("snapeInvisible", () => {
+    describe("snapInvisible", () => {
         test("should detect invisible snap when mouse is close", () => {
             Config.instance.snapType = ObjectSnapTypes.center as ObjectSnapType;
 
@@ -998,7 +998,7 @@ describe("ObjectSnap", () => {
             const dataWithEdge = createMouseAndDetected(view, { shapes: [edgeShape] });
             snap.snap(dataWithEdge);
 
-            // Second call without shapes: tries snapeInvisible path
+            // Second call without shapes: tries snapInvisible path
             // Center is at (5,0,0) → screen (405, 300)
             // Mouse at (405,300) → distance 0 < 10
             const dataNoEdge = createMouseAndDetected(view, { mx: 405, my: 300, shapes: [] });

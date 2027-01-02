@@ -16,7 +16,7 @@ import {
     type SnapLengthAtPlaneData,
     type XYZ,
 } from "@chili3d/core";
-import { ArcNode } from "../../bodys/arc";
+import { ArcNode } from "../../bodies/arc";
 import { CreateCommand } from "../createCommand";
 
 @command({

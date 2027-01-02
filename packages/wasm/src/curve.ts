@@ -278,26 +278,26 @@ export class OccLine extends OccCurve implements ILine {
 }
 
 export class OccConic extends OccCurve implements IConic {
-    constructor(private conioc: Geom_Conic) {
-        super(conioc);
+    constructor(private conic: Geom_Conic) {
+        super(conic);
     }
     get axis(): XYZ {
         return gc((c) => {
-            return toXYZ(c(c(this.conioc.axis()).direction()));
+            return toXYZ(c(c(this.conic.axis()).direction()));
         });
     }
     get xAxis(): XYZ {
         return gc((c) => {
-            return toXYZ(c(c(this.conioc.xAxis()).direction()));
+            return toXYZ(c(c(this.conic.xAxis()).direction()));
         });
     }
     get yAxis(): XYZ {
         return gc((c) => {
-            return toXYZ(c(c(this.conioc.yAxis()).direction()));
+            return toXYZ(c(c(this.conic.yAxis()).direction()));
         });
     }
     eccentricity(): number {
-        return this.conioc.eccentricity();
+        return this.conic.eccentricity();
     }
 }
 

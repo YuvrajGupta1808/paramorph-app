@@ -3,7 +3,7 @@
 
 import { Config, Plane, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { CircleNode } from "../../../src/bodys/circle";
+import { CircleNode } from "../../../src/bodies/circle";
 import { Circle } from "../../../src/commands/create/circle";
 import { ensureGlobalStubApp, pointStepResult, seedStepDatas, wireCommand } from "../commandTestUtils";
 

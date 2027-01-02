@@ -41,7 +41,7 @@ import {
     textShape,
     type XYZ,
 } from "@chili3d/core";
-import { TextNode } from "../../bodys";
+import { TextNode } from "../../bodies";
 import { CreateCommand } from "../createCommand";
 
 const PLACEMENTS = ["option.text.placement.point", "option.text.placement.path"] as const;

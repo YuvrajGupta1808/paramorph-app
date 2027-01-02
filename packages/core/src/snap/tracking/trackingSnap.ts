@@ -145,8 +145,8 @@ export class TrackingSnap implements ISnap {
     private detectTracking(view: IView, x: number, y: number) {
         const data: TrackingData[] = [];
         if (this.referencePoint) {
-            const axies = this._axisTracking.getAxes(view, this.referencePoint());
-            data.push(...this.getSnapedFromAxes(axies, view, x, y, "axis"));
+            const axes = this._axisTracking.getAxes(view, this.referencePoint());
+            data.push(...this.getSnapedFromAxes(axes, view, x, y, "axis"));
         }
         const objectTrackingRays = this._objectTracking.getTrackingRays(view);
         objectTrackingRays.forEach((a) => {

@@ -17,7 +17,7 @@ import {
     ShapeTypes,
     VisualStates,
 } from "@chili3d/core";
-import { RevolvedNode } from "../../bodys";
+import { RevolvedNode } from "../../bodies";
 import { CreateFromSelectionCommand } from "../createCommand";
 
 @command({

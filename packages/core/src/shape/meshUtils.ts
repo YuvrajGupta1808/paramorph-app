@@ -271,13 +271,13 @@ export class MeshUtils {
 
         const indices = mesh.index.slice(group.start, group.start + group.count);
         const { min, max } = MathUtils.minMax(indices)!;
-        const [indiceStart, indiceEnd] = [min, max + 1];
+        const [indexStart, indexEnd] = [min, max + 1];
 
         return {
-            position: mesh.position.slice(indiceStart * 3, indiceEnd * 3),
-            normal: mesh.normal.slice(indiceStart * 3, indiceEnd * 3),
-            index: indices.map((i) => i - indiceStart),
-            uv: mesh.uv.slice(indiceStart * 2, indiceEnd * 2),
+            position: mesh.position.slice(indexStart * 3, indexEnd * 3),
+            normal: mesh.normal.slice(indexStart * 3, indexEnd * 3),
+            index: indices.map((i) => i - indexStart),
+            uv: mesh.uv.slice(indexStart * 2, indexEnd * 2),
             range: [],
             color: mesh.color,
             groups: [],

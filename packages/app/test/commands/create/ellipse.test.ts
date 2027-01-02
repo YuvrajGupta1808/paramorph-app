@@ -3,7 +3,7 @@
 
 import { Config, Plane, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { EllipseNode } from "../../../src/bodys/ellipse";
+import { EllipseNode } from "../../../src/bodies/ellipse";
 import { Ellipse } from "../../../src/commands/create/ellipse";
 import { ensureGlobalStubApp, pointStepResult, seedStepDatas, wireCommand } from "../commandTestUtils";
 

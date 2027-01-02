@@ -88,7 +88,7 @@ export class ObjectSnap extends BaseSnap {
             this.showInvisibleSnaps(data.view, shapes[0]);
             snap = this.snapOnShape(data.view, data.mx, data.my, shapes);
         } else {
-            snap = this.snapeInvisible(data.view, data.mx, data.my);
+            snap = this.snapInvisible(data.view, data.mx, data.my);
         }
         if (this.referencePoint && snap?.point) {
             snap.distance = this.referencePoint().distanceTo(snap.point);
@@ -235,7 +235,7 @@ export class ObjectSnap extends BaseSnap {
         this._hintVertex = [view.document.visual.context, view.document.visual.context.displayMesh([data])];
     }
 
-    private snapeInvisible(view: IView, x: number, y: number): SnapResult | undefined {
+    private snapInvisible(view: IView, x: number, y: number): SnapResult | undefined {
         const { minDistance, snap } = this.getNearestInvisibleSnap(view, x, y);
         if (minDistance < Config.instance.SnapDistance) {
             this.highlight(snap!.shapes);

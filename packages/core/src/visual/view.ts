@@ -85,7 +85,7 @@ export interface IView extends IPropertyChanged, IDisposable {
     worldToScreen(point: XYZ): XY;
     isolate(nodes: INode[]): void;
     unisolate(): void;
-    resize(width: number, heigth: number): void;
+    resize(width: number, height: number): void;
     setDom(element: HTMLElement): void;
     htmlText(text: string, point: XYZLike, options?: HtmlTextOptions): IHtmlText;
     close(): void;

@@ -107,7 +107,7 @@ export class OffsetCommand extends MultistepCommand {
             face = (shape as IWire).toFace().value;
         }
         const normal = face.normal(0, 0)[1];
-        const { nearest, direction } = this.getNearstPointAndDirection(shape, start, normal);
+        const { nearest, direction } = this.getNearestPointAndDirection(shape, start, normal);
         return {
             point: nearest.point,
             normal,
@@ -127,7 +127,7 @@ export class OffsetCommand extends MultistepCommand {
         };
     }
 
-    private getNearstPointAndDirection(shape: IShape, start: XYZ, normal: XYZ) {
+    private getNearestPointAndDirection(shape: IShape, start: XYZ, normal: XYZ) {
         const wire = shape.shapeType === ShapeTypes.face ? (shape as IFace).outerWire() : (shape as IWire);
 
         const nearest = GeometryUtils.nearestPoint(wire, start);

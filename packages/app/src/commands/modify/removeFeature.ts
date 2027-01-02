@@ -30,16 +30,16 @@ export class RemoveFaceCommand extends MultistepCommand {
 
         Transaction.execute(this.document, `excute ${Object.getPrototypeOf(this).data.name}`, () => {
             const node = this.stepDatas[0].shapes[0].owner.node as ShapeNode;
-            const filetShape = shapeFactory.removeFeature(node.shape.value, faces);
-            if (!filetShape.isOk) {
-                PubSub.default.pub("displayError", filetShape.error);
+            const healedShape = shapeFactory.removeFeature(node.shape.value, faces);
+            if (!healedShape.isOk) {
+                PubSub.default.pub("displayError", healedShape.error);
                 return;
             }
 
             const model = new EditableShapeNode({
                 document: this.document,
                 name: node.name,
-                shape: filetShape,
+                shape: healedShape,
                 materialId: node.materialId,
             });
             model.transform = node.transform;

@@ -5,7 +5,7 @@ import type { IDocument, IEdge, IWire } from "@chili3d/core";
 import { Result, ShapeTypes, XYZ } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { PipeNode } from "../../src/bodys/pipe";
+import { PipeNode } from "../../src/bodies/pipe";
 import { createMockEdge, createMockWireWithEdgeLoop, setupShapeFactoryMock } from "./_utils";
 
 /**

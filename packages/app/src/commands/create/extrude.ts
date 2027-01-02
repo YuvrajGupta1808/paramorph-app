@@ -15,7 +15,7 @@ import {
     type ShapeType,
     ShapeTypes,
 } from "@chili3d/core";
-import { closedProfileToFace, ExtrudeNode } from "../../bodys";
+import { closedProfileToFace, ExtrudeNode } from "../../bodies";
 import { CreateFromSelectionCommand } from "../createCommand";
 
 @command({

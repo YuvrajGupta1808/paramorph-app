@@ -16,7 +16,7 @@ import {
     ViewUtils,
     type XYZ,
 } from "@chili3d/core";
-import { RectNode } from "../../bodys";
+import { RectNode } from "../../bodies";
 import { CreateCommand } from "../createCommand";
 
 export interface RectData {

@@ -16,7 +16,7 @@ import {
     type SnapResult,
     type XYZ,
 } from "@chili3d/core";
-import { PolygonNode } from "../../bodys";
+import { PolygonNode } from "../../bodies";
 import { CreateFaceableCommand } from "../createCommand";
 
 @command({

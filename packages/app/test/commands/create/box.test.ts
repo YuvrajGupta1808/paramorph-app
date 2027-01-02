@@ -3,7 +3,7 @@
 
 import { Config, Plane, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { BoxNode } from "../../../src/bodys/box";
+import { BoxNode } from "../../../src/bodies/box";
 import { Box } from "../../../src/commands/create/box";
 import {
     ensureGlobalStubApp,

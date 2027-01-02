@@ -3,7 +3,7 @@
 
 import { Config, Plane, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { PyramidNode } from "../../../src/bodys/pyramid";
+import { PyramidNode } from "../../../src/bodies/pyramid";
 import { Pyramid } from "../../../src/commands/create/pyramid";
 import {
     ensureGlobalStubApp,

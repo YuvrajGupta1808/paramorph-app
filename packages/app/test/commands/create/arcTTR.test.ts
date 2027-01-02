@@ -3,7 +3,7 @@
 
 import { type ICircle, type ICurve, type ILine, type IShape, ShapeTypes, XYZ } from "@chili3d/core";
 import { afterAll, beforeAll, describe, expect, test } from "@rstest/core";
-import { ArcNode } from "../../../src/bodys/arc";
+import { ArcNode } from "../../../src/bodies/arc";
 import { ArcTTR } from "../../../src/commands/create/arcTTR";
 import {
     basisCurveOf,

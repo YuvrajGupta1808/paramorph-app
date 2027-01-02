@@ -5,7 +5,7 @@ import type { IDocument, IEdge, IWire, ShapeType } from "@chili3d/core";
 import { Result, ShapeTypes, XYZ } from "@chili3d/core";
 import { createMockDocument, createMockEdgeCurve } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { FaceNode } from "../../src/bodys/face";
+import { FaceNode } from "../../src/bodies/face";
 import { createMockEdge, createMockShape, createMockWire, setupShapeFactoryMock } from "./_utils";
 
 function mockLineEdge(x1: number, y1: number, x2: number, y2: number): IEdge {

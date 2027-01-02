@@ -12,7 +12,7 @@ import {
     property,
     type XYZ,
 } from "@chili3d/core";
-import { LineNode } from "../../bodys";
+import { LineNode } from "../../bodies";
 import { CreateCommand } from "../createCommand";
 
 @command({

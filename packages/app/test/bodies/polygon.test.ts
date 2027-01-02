@@ -5,7 +5,7 @@ import type { IDocument } from "@chili3d/core";
 import { Result, XYZ } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { PolygonNode } from "../../src/bodys/polygon";
+import { PolygonNode } from "../../src/bodies/polygon";
 import { createMockShape, createMockWireShape, setupShapeFactoryMock } from "./_utils";
 
 describe("PolygonNode", () => {

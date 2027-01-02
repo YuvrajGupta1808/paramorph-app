@@ -5,7 +5,7 @@ import type { IDocument, IEdge } from "@chili3d/core";
 import { Result, XYZ } from "@chili3d/core";
 import { createMockDocument } from "@chili3d/core/test-utils";
 import { beforeEach, describe, expect, rs, test } from "@rstest/core";
-import { CircleNode } from "../../src/bodys/circle";
+import { CircleNode } from "../../src/bodies/circle";
 import { createMockShape, createMockWireShape, setupShapeFactoryMock } from "./_utils";
 
 describe("CircleNode", () => {

@@ -11,7 +11,7 @@ import {
     type SnapLengthAtPlaneData,
     type XYZ,
 } from "@chili3d/core";
-import { CircleNode } from "../../bodys";
+import { CircleNode } from "../../bodies";
 import { CreateFaceableCommand } from "../createCommand";
 
 @command({

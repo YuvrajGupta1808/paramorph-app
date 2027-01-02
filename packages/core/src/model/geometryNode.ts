@@ -68,9 +68,9 @@ export abstract class GeometryNode extends VisualNode {
         return this.getPrivateValue("faceMaterialPair", []);
     }
     set faceMaterialPair(value: FaceMaterialPair[]) {
-        const oldMaterisl = Array.isArray(this.materialId) ? [...this.materialId] : this.materialId;
+        const oldMaterialId = Array.isArray(this.materialId) ? [...this.materialId] : this.materialId;
         const Face = [...this.faceMaterialPair];
-        this.setProperty("faceMaterialPair", value, () => this.updateVisual(oldMaterisl, Face));
+        this.setProperty("faceMaterialPair", value, () => this.updateVisual(oldMaterialId, Face));
     }
 
     constructor(options: GeometryNodeOptions) {
@@ -150,16 +150,16 @@ export abstract class GeometryNode extends VisualNode {
     }
 
     private copyOldValue() {
-        const oldMaterial = Array.isArray(this.materialId) ? [...this.materialId] : this.materialId;
+        const oldMaterialId = Array.isArray(this.materialId) ? [...this.materialId] : this.materialId;
         const oldFacePair = [...this.faceMaterialPair];
         return {
             oldFacePair,
-            oldMaterial,
+            oldMaterialId,
         };
     }
 
     addFaceMaterial(pairs: { faceIndex: number; materialId: string }[]) {
-        const { oldFacePair, oldMaterial } = this.copyOldValue();
+        const { oldFacePair, oldMaterialId } = this.copyOldValue();
         pairs.forEach(({ faceIndex, materialId }) => {
             if (this.materialId === materialId) {
                 return;
@@ -184,11 +184,11 @@ export abstract class GeometryNode extends VisualNode {
                 this.faceMaterialPair.push(new FaceMaterialPair({ faceIndex, materialIndex: index }));
             }
         });
-        this.updateVisual(oldMaterial, oldFacePair);
+        this.updateVisual(oldMaterialId, oldFacePair);
     }
 
     removeFaceMaterial(faceIndexs: number[]) {
-        const { oldFacePair, oldMaterial } = this.copyOldValue();
+        const { oldFacePair, oldMaterialId } = this.copyOldValue();
         const toDelete = this.faceMaterialPair.filter((x) => faceIndexs.includes(x.faceIndex));
         this.setPrivateValue(
             "faceMaterialPair",
@@ -216,21 +216,21 @@ export abstract class GeometryNode extends VisualNode {
             }
         });
 
-        this.updateVisual(oldMaterial, oldFacePair);
+        this.updateVisual(oldMaterialId, oldFacePair);
     }
 
     clearFaceMaterial() {
-        const { oldFacePair, oldMaterial } = this.copyOldValue();
+        const { oldFacePair, oldMaterialId } = this.copyOldValue();
 
         if (Array.isArray(this.materialId)) {
             this.setPrivateValue("materialId", this.materialId[0]);
         }
         this.setPrivateValue("faceMaterialPair", []);
 
-        this.updateVisual(oldMaterial, oldFacePair);
+        this.updateVisual(oldMaterialId, oldFacePair);
     }
 
-    private readonly updateVisual = (oldMaterisl: string | string[], oldFacePair: FaceMaterialPair[]) => {
+    private readonly updateVisual = (oldMaterialId: string | string[], oldFacePair: FaceMaterialPair[]) => {
         // Only the merge needs a mesh to write into. No raw faces yet, or a mesh a `refreshMesh`
         // dropped, means nothing to merge: the next `createMesh` merges from `_originFaceMesh`
         // with the pairs as they stand, so the paint is not lost — writing into a missing `_mesh`
@@ -255,12 +255,12 @@ export abstract class GeometryNode extends VisualNode {
             }
         }
 
-        this.emitPropertyChanged("materialId", oldMaterisl);
+        this.emitPropertyChanged("materialId", oldMaterialId);
         this.emitPropertyChanged("faceMaterialPair", oldFacePair);
-        const newMaterisl = Array.isArray(this.materialId) ? [...this.materialId] : this.materialId;
+        const newMaterialId = Array.isArray(this.materialId) ? [...this.materialId] : this.materialId;
         Transaction.add(
             this.document,
-            new PropertyHistoryRecord(this, "materialId", oldMaterisl, newMaterisl),
+            new PropertyHistoryRecord(this, "materialId", oldMaterialId, newMaterialId),
         );
         Transaction.add(
             this.document,
