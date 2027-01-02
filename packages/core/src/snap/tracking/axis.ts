@@ -13,7 +13,7 @@ export class Axis extends Line {
         super({ point: location, direction });
     }
 
-    static getAxiesAtPlane(location: XYZ, plane: Plane, containsZ: boolean) {
+    static getAxesAtPlane(location: XYZ, plane: Plane, containsZ: boolean) {
         const createAxis = (direction: XYZ, name: I18nKeys) =>
             new Axis(location, direction, I18n.translate(name));
 

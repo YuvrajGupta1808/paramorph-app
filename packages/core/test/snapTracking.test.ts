@@ -31,11 +31,11 @@ describe("Axis", () => {
         });
     });
 
-    describe("getAxiesAtPlane", () => {
+    describe("getAxesAtPlane", () => {
         test("should return x and y axes when containsZ is false", () => {
             const plane = Plane.XY;
             const origin = XYZ.zero;
-            const axes = Axis.getAxiesAtPlane(origin, plane, false);
+            const axes = Axis.getAxesAtPlane(origin, plane, false);
             expect(axes.length).toBe(4);
             expect(axes[0].name).toBe("axis.x");
             expect(axes[0].direction.isEqualTo(plane.xvec)).toBe(true);
@@ -51,7 +51,7 @@ describe("Axis", () => {
         test("should return x, y and z axes when containsZ is true", () => {
             const plane = Plane.XY;
             const origin = new XYZ({ x: 1, y: 2, z: 3 });
-            const axes = Axis.getAxiesAtPlane(origin, plane, true);
+            const axes = Axis.getAxesAtPlane(origin, plane, true);
             expect(axes.length).toBe(6);
             const zAxes = axes.filter((a) => a.name === "axis.z");
             expect(zAxes.length).toBe(2);

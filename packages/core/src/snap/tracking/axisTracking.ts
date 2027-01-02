@@ -23,7 +23,7 @@ export class AxisTracking extends TrackingBase {
 
     private initAxes(plane: Plane, referencePoint: XYZ, angle: number | undefined): Axis[] {
         if (angle === undefined) {
-            return Axis.getAxiesAtPlane(referencePoint, plane, this.trackingZ);
+            return Axis.getAxesAtPlane(referencePoint, plane, this.trackingZ);
         }
 
         const result: Axis[] = [];
