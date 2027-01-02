@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import type { Locale } from "@chili3d/core";
+import { APP_NAME, type Locale } from "@chili3d/core";
 import en from "./en";
 
 export default {
@@ -354,7 +354,7 @@ export default {
         "home.videos.recent": "Обновления",
         "home.videos.cases": "Примеры",
         "home.videos.more": "Больше",
-        "home.welcome": "Добро пожаловать в chili3d",
+        "home.welcome": `Добро пожаловать в ${APP_NAME}`,
         "home.welcome.subtitle": "Проектируйте и моделируйте в 3D прямо в браузере.",
         "items.header": "Компоненты",
         "items.tool.delete": "Удалить",

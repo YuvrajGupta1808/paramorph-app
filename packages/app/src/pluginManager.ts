@@ -2,6 +2,7 @@
 // See LICENSE file in the project root for full license information.
 
 import {
+    APP_NAME,
     AppGuideStore,
     CommandStore,
     Config,
@@ -303,7 +304,9 @@ export class PluginManager implements IPluginManager {
         if (manifest.engines?.chili3d) {
             const currentVersion = __APP_VERSION__;
             if (!this.satisfiesVersion(currentVersion, manifest.engines.chili3d)) {
-                errors.push(`Chili3D version ${currentVersion} does not satisfy ${manifest.engines.chili3d}`);
+                errors.push(
+                    `${APP_NAME} version ${currentVersion} does not satisfy ${manifest.engines.chili3d}`,
+                );
             }
         }
 

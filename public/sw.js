@@ -8,7 +8,6 @@ const CACHE_NAME = `${CACHE_PREFIX}${"__BUILD_HASH__"}`;
 const LEGACY_CACHE = /^chili3d-[0-9a-f]+$/;
 const PRECACHE_URLS = "__PRECACHE_MANIFEST__";
 const STATIC_DESTINATIONS = new Set(["font", "image", "manifest", "script", "style", "worker"]);
-const OPTIONAL_URLS = new Set(["images/wechat.jpg", "videos.json"]);
 const CONTENT_HASH = /(?:^|\/|\.)[0-9a-f]{8,}\./;
 let development = false;
 
@@ -16,8 +15,14 @@ function assetUrl(path) {
     return new URL(path, self.registration.scope).href;
 }
 
+// Data that can change without a new release of the app.
+function isRuntimeData(path) {
+    return path === "videos.json" || path.startsWith("plugins/");
+}
+
+// The app starts without these files, so a missing one must not stop the installation.
 function isOptional(path) {
-    return OPTIONAL_URLS.has(path) || path.startsWith("plugins/");
+    return path === "images/wechat.jpg" || isRuntimeData(path);
 }
 
 function assetRequest(path) {
@@ -153,7 +158,7 @@ function shouldCache(request, url) {
     if (STATIC_DESTINATIONS.has(request.destination) || url.pathname.endsWith(".wasm")) return true;
     const scopePath = new URL(self.registration.scope).pathname;
     const path = url.pathname.startsWith(scopePath) ? url.pathname.slice(scopePath.length) : "";
-    return path === "videos.json" || path.startsWith("plugins/");
+    return isRuntimeData(path);
 }
 
 self.addEventListener("fetch", (event) => {
