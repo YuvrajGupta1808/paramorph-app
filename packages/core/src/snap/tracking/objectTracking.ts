@@ -14,7 +14,7 @@ export interface ObjectTrackingAxis {
     objectName: string | undefined;
 }
 
-interface SnapeInfo {
+interface SnapInfo {
     snap: SnapResult;
     shapeId: number;
 }
@@ -22,7 +22,7 @@ interface SnapeInfo {
 export class ObjectTracking extends TrackingBase {
     private timer?: number;
     private snapping?: SnapResult;
-    private readonly trackings: Map<IDocument, SnapeInfo[]> = new Map();
+    private readonly trackings: Map<IDocument, SnapInfo[]> = new Map();
 
     constructor(trackingZ: boolean) {
         super(trackingZ);
@@ -73,7 +73,7 @@ export class ObjectTracking extends TrackingBase {
         document.visual.update();
     }
 
-    private removeTrackingPoint(document: IDocument, s: SnapeInfo, snaps: SnapeInfo[]) {
+    private removeTrackingPoint(document: IDocument, s: SnapInfo, snaps: SnapInfo[]) {
         document.visual.context.removeMesh(s.shapeId);
         this.trackings.set(
             document,
@@ -81,7 +81,7 @@ export class ObjectTracking extends TrackingBase {
         );
     }
 
-    private addTrackingPoint(snap: SnapResult, document: IDocument, snaps: SnapeInfo[]) {
+    private addTrackingPoint(snap: SnapResult, document: IDocument, snaps: SnapInfo[]) {
         const pointId = this.displayPoint(
             document,
             snap,

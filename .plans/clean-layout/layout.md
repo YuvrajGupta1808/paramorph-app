@@ -50,6 +50,7 @@ Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`
 | --- | --- |
 | `packages/app/src/bodys`, `packages/app/test/bodys` | `bodies` |
 | `packages/ui/src/property/colorPorperty.module.css` | `colorProperty.module.css` |
+| `ActivedRibbonTabConverter` | `ActiveRibbonTabConverter` |
 | `axies` | `axes` |
 | `caclueZoomFactor` | `calculateZoomFactor` |
 | `caculePerspectiveCameraMouse` | `calculatePerspectiveCameraMouse` |
@@ -57,19 +58,29 @@ Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`
 | `conioc` | `conic` |
 | `defination` | `definition` |
 | `extenstions` | `extensions` |
+| `filetShape` | `filletShape` |
 | `getDetcedtingIndex` | `getDetectingIndex` |
 | `getNearstPointAndDirection` | `getNearestPointAndDirection` |
+| `getSubShapeFromInsection` | `getSubShapeFromIntersection` |
 | `handleApplicaionBuilt` | `handleApplicationBuilt` |
 | `heigth` | `height` |
 | `indiceStart`, `indiceEnd` | `indexStart`, `indexEnd` |
+| `initCommet` | `initComment` |
+| `isDisposabled` | `isDisposed` |
 | `isEuqals` | `isEquals` |
+| `lineWith` | `lineWidth` |
 | `MIN_CARME_TO_TARGET` | `MIN_CAMERA_TO_TARGET` |
 | `neareast1`, `neareast2` | `nearest1`, `nearest2` |
 | `newMaterisl`, `oldMaterisl` | `newMaterial`, `oldMaterial` |
 | `nodel` | `node` |
 | `nodeMatiralMape` | `nodeMaterialMap` |
+| `offseted` | `offsetWire` |
 | `readInputedFiles` | `readSelectedFiles` |
 | `registed`, `stoped` in log texts | `registered`, `stopped` |
+| `SnapeInfo` | `SnapInfo` |
+| `snapeInvisible` | `snapInvisible` |
+| `splitedShape` | `splitShape` |
+| `surfaceSnape` | `surfaceSnap` |
 | `totleLength` | `totalLength` |
 | `totleMatrix` | `totalMatrix` |
 | `totleTransform` | `totalTransform` |
@@ -83,11 +94,13 @@ All other misspellings stay. The main ones, with the reason:
 - `canExcute`, `transformdFirstShape` and `transformdShapes`, protected methods in `core` that a plugin's command can use or override.
 - `excute`, in the names of undo steps. It stands in 33 places in `app` and `parametric`.
 - `hilightEdgeMaterial`. Chili3D's `dev` uses it in a new file, so a new name here would break the build after that update.
+- `reserve` of a shape, which means `reverse`: it turns the shape around. Plugins, macros and the AI assistant can call it.
 - `ThreeVisulFactory`, which `three` offers to other packages.
-- `contenxtPanel`, `facePreviewOpion`, `highlighState`, `RefelectData` and `updateCameraPosionTarget`, which a plugin can use or override in `core` or `element`.
+- `contenxtPanel`, `deserialValue`, `facePreviewOpion`, `getAxiesAtPlane`, `highlighState`, `RefelectData`, `snapeType` (it means `shapeType`) and `updateCameraPosionTarget`, which a plugin can use or override in `core` or `element`.
 - `transfrom`, `removeTemperaryMaterial`, and `setEdgesMateiralTemperary`, `setFacesMateiralTemperary` and `setVertexsMateiralTemperary`, which several files share.
 - `bubbleSizeSeconday`, `lineDats` and `navigatioMap`, which stand in lines that Chili3D's `dev` changes.
 - `body.bolean` and `toast.excuting{0}`, keys that every language file uses.
-- `Performace` in the title of the speed test's document, because #25 lists that test for removal.
+- `Performace` in the title of the speed test's document, because the manual in `docs/manual` quotes that title and is out of scope here.
+- Irregular forms such as `datas`, `detecteds`, `matrixs`, `faceIndexs` and `vertexs`. They read as what they mean, and there are too many to change.
 - `SweepedNode`, because saved documents hold that class name.
 - `cpp/src/helps.cpp`, because renaming it would need a new WebAssembly build to prove it.

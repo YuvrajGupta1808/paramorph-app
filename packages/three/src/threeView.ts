@@ -1106,7 +1106,7 @@ export class ThreeView extends Observable implements IView {
         for (const intersected of intersections) {
             const visualShape = intersected.object.parent;
             if (visualShape instanceof ThreeVisualObject) {
-                const { shape, indexes, transform } = this.getSubShapeFromInsection(
+                const { shape, indexes, transform } = this.getSubShapeFromIntersection(
                     shapeType,
                     visualShape,
                     intersected,
@@ -1134,7 +1134,7 @@ export class ThreeView extends Observable implements IView {
         return result;
     }
 
-    private getSubShapeFromInsection(
+    private getSubShapeFromIntersection(
         shapeType: ShapeType,
         parent: ThreeVisualObject,
         intersection: Intersection,
