@@ -65,19 +65,19 @@ export class RemoveBrushCommand extends MultistepCommand {
     }
 
     protected override executeMainTask(): void {
-        const nodeMaterialMap = new Map<GeometryNode, number[]>();
+        const nodeFaceIndexMap = new Map<GeometryNode, number[]>();
 
         this.stepDatas[0].shapes.forEach((x) => {
             if (x.owner.node instanceof GeometryNode) {
-                if (!nodeMaterialMap.has(x.owner.node)) {
-                    nodeMaterialMap.set(x.owner.node, []);
+                if (!nodeFaceIndexMap.has(x.owner.node)) {
+                    nodeFaceIndexMap.set(x.owner.node, []);
                 }
-                nodeMaterialMap.get(x.owner.node)!.push((x.shape as ISubFaceShape).index);
+                nodeFaceIndexMap.get(x.owner.node)!.push((x.shape as ISubFaceShape).index);
             }
         });
 
         Transaction.execute(this.document, "remove face material", () => {
-            nodeMaterialMap.forEach((value, key) => {
+            nodeFaceIndexMap.forEach((value, key) => {
                 key.removeFaceMaterial(value);
             });
         });

@@ -58,7 +58,7 @@ Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`
 | `conioc` | `conic` |
 | `defination` | `definition` |
 | `extenstions` | `extensions` |
-| `filetShape` | `filletShape` |
+| `filetShape` | `healedShape`, because it is the body after its faces are removed |
 | `getDetcedtingIndex` | `getDetectingIndex` |
 | `getNearstPointAndDirection` | `getNearestPointAndDirection` |
 | `getSubShapeFromInsection` | `getSubShapeFromIntersection` |
@@ -70,11 +70,11 @@ Issue #25 has unmerged branches. Trial merges give conflicts in `ribbon.test.ts`
 | `isEuqals` | `isEquals` |
 | `lineWith` | `lineWidth` |
 | `MIN_CARME_TO_TARGET` | `MIN_CAMERA_TO_TARGET` |
-| `neareast1`, `neareast2` | `nearest1`, `nearest2` |
-| `newMaterisl`, `oldMaterisl` | `newMaterial`, `oldMaterial` |
+| `neareast1`, `neareast2` | `nearestOnThis`, `nearestOnRight` |
+| `newMaterisl`, `oldMaterisl` | `newMaterialId`, `oldMaterialId` |
 | `nodel` | `node` |
-| `nodeMatiralMape` | `nodeMaterialMap` |
-| `offseted` | `offsetWire` |
+| `nodeMatiralMape` | `nodeMaterialMap` where the brush adds a material, `nodeFaceIndexMap` where it removes one |
+| `offseted` | `offsetShape` in `packages/wasm/src/shape.ts`, `offsetEdge` in `factory.test.ts` |
 | `readInputedFiles` | `readSelectedFiles` |
 | `registed`, `stoped` in log texts | `registered`, `stopped` |
 | `SnapeInfo` | `SnapInfo` |
@@ -98,7 +98,7 @@ All other misspellings stay. The main ones, with the reason:
 - `ThreeVisulFactory`, which `three` offers to other packages.
 - `contenxtPanel`, `deserialValue`, `facePreviewOpion`, `getAxiesAtPlane`, `highlighState`, `RefelectData`, `snapeType` (it means `shapeType`) and `updateCameraPosionTarget`, which a plugin can use or override in `core` or `element`.
 - `transfrom`, `removeTemperaryMaterial`, and `setEdgesMateiralTemperary`, `setFacesMateiralTemperary` and `setVertexsMateiralTemperary`, which several files share.
-- `bubbleSizeSeconday`, `lineDats` and `navigatioMap`, which stand in lines that Chili3D's `dev` changes.
+- `bubbleSizeSeconday`, `lineDats` and `navigatioMap`, left alone to keep later Chili3D updates easy. The pull request gives the trial merge.
 - `body.bolean` and `toast.excuting{0}`, keys that every language file uses.
 - `Performace` in the title of the speed test's document, because the manual in `docs/manual` quotes that title and is out of scope here.
 - Irregular forms such as `datas`, `detecteds`, `matrixs`, `faceIndexs` and `vertexs`. They read as what they mean, and there are too many to change.
