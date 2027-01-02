@@ -59,7 +59,7 @@ Do not try to hit a size with the mouse. Click the start, move the pointer in th
 | `60,40` Enter | 60 mm by 40 mm | Size of a rectangle |
 | `#0,0,0` Enter | An exact place in the drawing. Works in the Basic tab, and for the first point in a sketch | First corner at the origin |
 
-For a tool with a number field in its panel, such as the Parametric Fillet, click that field and type there. Numbers typed in the drawing are ignored by those tools.
+Some tools ignore numbers typed in the drawing, such as the Parametric Fillet. For those, click the number field in the panel and type there. The rule is on the page [Features](../parametric/features.md).
 
 **Watch out:**
 

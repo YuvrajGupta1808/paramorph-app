@@ -34,9 +34,13 @@ Read this page before you show the app to somebody. We found these problems when
 - Fuse of parts that do not touch can give an empty part: [Fuse](parametric/boolean.md#fuse)
 - Some points must be clicked and cannot be typed: [3-Point Arc](basic/draw-lines.md#3-point-arc), [Ellipse](sketch/draw.md#ellipse)
 - A 2-Point Arc with no height gives an error: [2-Point Arc](basic/draw-lines.md#2-point-arc)
-- Imported parts lose their name, IGES files arrive as loose faces, and damaged files give a misleading message: [Import](start/files.md#import)
+- Export loses the name of the part inside the file: [Export](start/files.md#export)
+- IGES files arrive as loose faces, and damaged files give a misleading message: [Import](start/files.md#import)
 - The app cannot open its own `.ply` and `.obj` files: [Export](start/files.md#export)
 - The app still says Chili3D, and some parts are in Chinese: [Extras](other/extras.md)
+- The AI chat is saved in the `.cd` file, so everybody who gets the file can read it: [AI Assistant](other/ai-assistant.md)
+- Array with Group ticked, which is how it starts, shows a message about linked instances, and Along Curve makes one part more than the Count: [Array](basic/move-and-copy.md#array)
+- After you tick a box in the command panel, a typed number is ignored until you click the field or the drawing: [Type exact sizes](start/view-and-select.md#type-exact-sizes)
 
 ## Not tried
 
@@ -44,3 +48,4 @@ Read this page before you show the app to somebody. We found these problems when
 - The Plugin tab, because it does not appear when the app is started with `npm run dev`: [Extras](other/extras.md#plugin-tab)
 - The option Up to vertex of Extrude: [Extrude](parametric/create.md#extrude)
 - Repair Shape on a broken file: [Repair Shape](basic/tools.md#repair-shape)
+- The mouse buttons of the Creo and Solidworks styles: [Shortcuts](start/shortcuts.md#mouse-styles)

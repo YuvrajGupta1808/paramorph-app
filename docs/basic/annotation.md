@@ -18,7 +18,7 @@ To remove an annotation, select it under Items and press Delete.
 
 ![A box with a yellow size line along one side](../images/annotation.png)
 
-**Example:** the 40 mm side of a box.
+**Example:** the 60 mm side of a box, with Text height `8`.
 
 ## Radius
 

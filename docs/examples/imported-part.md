@@ -13,7 +13,7 @@ Use the file `Bracket.step` from the [bracket example](bracket.md) as the custom
 3. Drag `Bracket.step` from your computer onto the drawing. Or click Import in the group Import/Export.
 4. Click Fit Content.
 
-The part is dark grey and is called "Open CASCADE STEP translator". Both are normal.
+The part is dark grey and is called "Open CASCADE STEP translator". Both are normal. The file was exported by this app, which does not write the name of the part into it.
 
 Volume: 20931.86.
 

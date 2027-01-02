@@ -6,7 +6,7 @@ These tools change a parametric body. Each one adds a step to the [list of steps
 
 Two rules hold for the whole page:
 
-- Type the number in the **field in the panel** at the top, not in the drawing. Numbers typed in the drawing are ignored, and Enter then uses the number in the panel. Press Pull is the exception.
+- Type the number in the **field in the panel** at the top, not in the drawing. Numbers typed in the drawing are ignored, and Enter then uses the number in the panel. These tools are exceptions: Press Pull, Draft (a typed number changes the Angle), Linear pattern (a typed number changes the Spacing) and Circular pattern (a typed number changes the Angle). The Count must be typed in the panel.
 - These tools do not accept a part from a STEP file. Use the [Basic tools](../basic/edit-shapes.md) for that.
 
 All examples start from a box of 60 × 40 × 20 mm with a volume of 48000.

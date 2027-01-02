@@ -47,7 +47,7 @@ Click the group name Tools to find Repair Shape and Check Shape.
 
 **Steps:** click Offset and click the outline or face. Move the pointer to the side where the new outline must be, then type the distance and press Enter.
 
-**Example:** a 60 × 40 rectangle, the pointer outside it and `5` give a 70 × 50 rectangle. With the pointer inside, it is 50 × 30.
+**Example:** a 60 × 40 rectangle, the pointer outside it and `5` give a 70 × 50 outline with round outer corners. To keep the corners sharp, set Join Type to Intersection in the panel before you click the outline. With the pointer inside, the new outline is 50 × 30.
 
 ## Copy Shape
 

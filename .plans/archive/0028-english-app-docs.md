@@ -30,7 +30,7 @@ Every tool has the same four parts, so a reader can find the same thing in the s
 
 A tool with a fault or a surprise gets a fifth part, **Watch out**. It says what goes wrong and what to do instead. The fault is described there only. `known-problems.md` lists all of them with links.
 
-A tool that is in two tabs, such as Dimension or Import, is described once. The other page links to it. Move, Rotate, Mirror and Array get a short entry on both pages, because on a parametric part they add a step to the list, and on a basic shape they change it directly.
+A tool that is in two tabs, such as Dimension or Import, is described once. The other page links to it. Move, Rotate and Mirror get a short entry on both pages, because on a parametric part they add a step to the list, and on a basic shape they change it directly. Array makes linked copies and adds no step. Its entry on the Parametric page, like Paint Bucket and Delete Node, links to the Basic page for the steps and the example.
 
 ### How each tool is checked
 
@@ -48,7 +48,7 @@ A tool that does not finish is tried a second way before it is called broken. A 
 | `docs/start/parametric-or-basic.md` | The difference, a comparison table, which one to pick |
 | `docs/start/view-and-select.md` | View buttons, axis bubbles, display modes, turning, moving and zooming, selecting, snapping, typing exact sizes |
 | `docs/start/shortcuts.md` | Keyboard shortcuts and mouse styles |
-| `docs/start/files.md` | New, Save Document, Save To File, open, Undo, Redo, Import, Export, dropping a file on the window, file formats, and the two ways to lose work |
+| `docs/start/files.md` | New, Save Document, Save To File, open, Undo, Redo, Import, Export, dropping a file on the window, file formats, and the four ways to lose work |
 | `docs/parametric/sketch.md` | Parametric tab, Sketch: New Sketch, Edit Sketch |
 | `docs/parametric/create.md` | Create: Plane, Box, Cylinder, Sphere, Cone, Extrude, Revolve, Loft, Sweep, Thicken, Rib, Helix |
 | `docs/parametric/features.md` | Features: Press Pull, Fillet, Chamfer, Modify Fillet, Modify Chamfer, Draft, Shell, Offset Face, Split, Hole, Remove Feature, three patterns, Mirror |

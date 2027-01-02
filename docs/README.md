@@ -40,7 +40,7 @@ Use the other pages to look up one tool at a time. Before you show the app to a 
 - [The list of steps](parametric/feature-list.md): change, rename, switch off or delete a step
 - [Variables](parametric/variables.md): give a size a name
 
-The groups Annotation, Import/Export and Other are the same as in the Basic tab.
+The groups Annotation and Import/Export are the same as in the Basic tab. The group Other has one more button in Parametric: [Variable](parametric/variables.md).
 
 ## Sketch tab
 

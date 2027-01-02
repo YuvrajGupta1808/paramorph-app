@@ -4,6 +4,8 @@ These tools move, copy, paint or delete a whole part. "Node" is the app's word f
 
 Move, Rotate, Mirror and Array work as in the Basic tab. Their pages have more examples: [Move and copy](../basic/move-and-copy.md).
 
+On a parametric part, Move, Rotate and Mirror without Clone add a step called Transform to the [list of steps](feature-list.md). You can change its numbers there later.
+
 ## Move
 
 **What it does:** puts a part somewhere else. The steps of the part are kept.
@@ -40,7 +42,7 @@ Tick Clone to leave the original and move a copy.
 
 **Example:** a left bracket with Clone ticked gives you the right bracket.
 
-To mirror as a step in the list, use [Mirror in Features](features.md#mirror).
+To keep the part and add its mirror image to it, use [Mirror in Features](features.md#mirror).
 
 ## Detach
 
@@ -59,13 +61,11 @@ Detach works only on linked copies.
 
 ## Delete Node
 
-**What it does:** deletes whole parts.
+**What it does:** removes a complete part from the drawing.
 
-**When you need it:** a part is no longer needed.
+**When you need it:** you have a part with no further use, such as a test piece.
 
-**Steps:** select the part and press Delete. Or click Delete Node, click the part and press Enter.
-
-**Example:** the app answers "Deleted 1 objects". Undo brings the part back.
+**Steps and example:** see [Delete Node](../basic/delete-and-paint.md#delete-node) in the Basic tab. It is the same tool.
 
 ## Paint Bucket
 

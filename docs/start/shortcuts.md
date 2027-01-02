@@ -44,6 +44,8 @@ If you know another CAD app, pick its name on the home page under 3D Navigation.
 | Creo | Shift + wheel button | Wheel button | |
 | Solidworks | Ctrl + wheel button | Wheel button | |
 
+In the styles Creo and Solidworks, the mouse wheel zooms in the opposite direction to the other styles.
+
 **Watch out:** in the Revit style, R then O should start Rotate, but it starts Offset. Click the button Rotate.
 
 We tried the keys of the Chili3d, Revit and Blender styles. The mouse buttons of the other styles are taken from the app's source code.

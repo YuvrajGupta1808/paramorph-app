@@ -50,7 +50,7 @@ They do not remember what you did. To take a change back, use Undo. Do not use t
 
 **Example:** a large upright circle through the middle of a 60 × 40 × 20 box gives two halves of 24000. To draw upright, use [Set](working-plane.md#set).
 
-**Watch out:** only a surface can cut. A line cannot.
+**Watch out:** only a surface can cut a solid. A line can divide a flat shape.
 
 ## Fillet
 

@@ -115,7 +115,7 @@ The option End condition decides how far it goes:
 - Up to face: until it reaches a face you click.
 - Up to vertex: until it reaches a corner you click. We did not try this one.
 
-More options: Symmetric pulls to both sides. Start Offset starts at a distance from the sketch. Draft angle makes the sides slope.
+More options: Symmetric pulls the full depth to both sides, so `5` gives 10 mm in total. Start Offset starts at a distance from the sketch. Draft angle makes the sides slope.
 
 **Example:** a sketch of 60 × 40 with a depth of `5` gives a plate with a volume of 12000.
 

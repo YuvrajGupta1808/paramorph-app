@@ -61,7 +61,7 @@ Undo takes back your last change. Redo brings it back. Use the two arrows in the
 
 **Watch out:**
 
-- The part arrives in a folder with the file's name. The part itself is called "Open CASCADE STEP translator". Give it a better name under Properties.
+- The part arrives in a folder with the file's name. A part keeps the name that is in its file. Only files exported by this app arrive with the part name "Open CASCADE STEP translator", because Export does not write the name of the part into the file. Give such a part a better name under Properties.
 - It has no list of steps, so use the tools of the Basic tab on it.
 - It can be dark grey. Use Paint Bucket to change that.
 - An IGES file arrives as loose faces: our box came in as 6. [Sew](../basic/edit-shapes.md#sew) makes one solid of them again. Or ask for a STEP file.
@@ -80,6 +80,8 @@ Undo takes back your last change. Redo brings it back. Use the two arrows in the
 3. Choose the Format.
 4. Click the part, then press Enter. Your browser downloads the file.
 
+Hold Shift and click to choose more than one part. The option Merge is ticked at the start. With it, the chosen parts go into one file with the name of the first part. Without it, they come as one `.zip` with a file for each part.
+
 ![The Export panel with the format .step and the bracket selected](../images/export.png)
 
 | Format | Use it for |
@@ -91,3 +93,5 @@ Undo takes back your last change. Redo brings it back. Use the two arrows in the
 | `.ply`, `.ply binary`, `.obj` | Pictures and animation. This app cannot open them again |
 
 **Example:** the finished [bracket](../examples/bracket.md) exported as `.step` and imported again has the same volume, 20931.86.
+
+**Watch out:** the file gets the name of the part, but the name inside the file is lost. A factory sees "Open CASCADE STEP translator" there.
